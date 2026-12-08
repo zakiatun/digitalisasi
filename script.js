@@ -39,17 +39,20 @@ const eyebrowOf = s => {
   return eb ? eb.textContent.trim() : '';
 };
 
-function isMobileMode() {
-  return window.innerWidth <= 768;
+function isFluidMode() {
+  return window.innerWidth < 1024 || window.innerHeight < 520;
 }
 
 function fit() {
-  if (isMobileMode()) {
+  const fluid = isFluidMode();
+  document.documentElement.dataset.layout = fluid ? 'fluid' : 'stage';
+  if (fluid) {
     stage.style.transform = '';
     return;
   }
   const W = vp.clientWidth;
   const H = vp.clientHeight;
+  if (!W || !H) return;
   const k = Math.min(W / 1920, H / 1080);
   stage.style.transform = `translate(${(W - 1920 * k) / 2}px, ${(H - 1080 * k) / 2}px) scale(${k})`;
 }
@@ -92,7 +95,7 @@ function go(i) {
   const s = slides[cur];
   void s.offsetWidth;
   s.classList.add('active');
-  if (isMobileMode()) vp.scrollTop = 0;
+  if (isFluidMode()) vp.scrollTop = 0;
 
   document.getElementById('i-title').textContent = titleOf(s);
   document.getElementById('i-num').textContent = `Slide ${cur + 1} dari ${slides.length}`;
@@ -420,6 +423,7 @@ document.addEventListener('keydown', e => {
   if (['input', 'select', 'textarea'].includes(tag) || e.target.isContentEditable) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
+  if (k === ' ' && isFluidMode()) return;
   if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
   else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
   else if (k === 'Home') { e.preventDefault(); go('beranda'); }
@@ -452,6 +456,8 @@ stage.addEventListener('touchend', e => {
 }, { passive: true });
 
 window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 window.addEventListener('hashchange', () => {
   const id = location.hash.replace('#s-', '');
   if (ids.includes(id) && id !== ids[cur]) go(id);
