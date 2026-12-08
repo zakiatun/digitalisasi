@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Flashcard / Kartu Pintar 3D — Kosakata Indonesia–Inggris</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-h:#E67600;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:22px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:13px;font-weight:700;color:var(--soft)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);cursor:pointer}
+.tbtn:hover{border-color:var(--orange);color:var(--orange-ink)}
+main{flex:1;max-width:780px;width:100%;margin:0 auto;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.prog{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pbar{flex:1;height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.pfill{height:100%;background:var(--orange);width:0%;transition:width .25s}
+.pstat{font-weight:800;font-size:14.5px;color:var(--orange-ink);white-space:nowrap}
+.scene{width:100%;height:330px;perspective:1200px;cursor:pointer}
+.fc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.fc.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:30px;padding:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;box-shadow:0 18px 44px rgba(13,12,12,.08)}
+.front{background:var(--white);border:2px solid var(--line)}
+.back{background:var(--ink);color:#fff;transform:rotateY(180deg);border:2px solid var(--orange)}
+.side-lbl{font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange-ink)}
+.back .side-lbl{color:#FFE1BF}
+.emoji{font-size:52px;line-height:1}
+.word{font-family:var(--disp);font-size:clamp(34px,5vw,52px);font-weight:700}
+.back .word{font-style:italic;color:var(--orange)}
+.ex{font-size:16.5px;color:var(--soft);max-width:520px;line-height:1.45}
+.back .ex{color:#E4E4E7}
+.tap-hint{margin-top:8px;font-size:13px;font-weight:700;color:var(--soft);background:var(--peach);padding:6px 14px;border-radius:999px}
+.acts{display:flex;gap:14px;width:100%;justify-content:center;flex-wrap:wrap}
+.abtn{height:54px;padding:0 28px;border-radius:999px;font:800 16px var(--sans);cursor:pointer;border:2px solid transparent;transition:.15s}
+.abtn.again{background:var(--peach);border-color:var(--peach-b);color:var(--orange-ink)}
+.abtn.again:hover{border-color:var(--orange)}
+.abtn.ok{background:var(--mint);border-color:#12B76A;color:#065F46}
+.abtn.ok:hover{background:#12B76A;color:#fff}
+.done-box{display:none;text-align:center;background:var(--white);border:1.5px solid var(--line);border-radius:28px;padding:38px;width:100%;box-shadow:0 16px 40px rgba(13,12,12,.06)}
+.done-box.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.done-box h2{font-family:var(--disp);font-size:38px}
+.done-box h2 i{color:var(--orange);font-style:italic}
+.btn{height:48px;padding:0 26px;border-radius:999px;border:none;background:var(--orange);color:#fff;font:800 15px var(--sans);cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">07 · FLASHCARD 3D</span>
+    <div>
+      <h1>Kartu Pintar: <i>Kosakata Sehari-hari</i></h1>
+      <div class="meta">Contoh MPI Interaktif · Bahasa Inggris Dasar · Sentuh Kartu untuk Membalik</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tbtn" id="btn-shuf">🔀 Acak Kartu</button>
+    <button class="tbtn" id="btn-reset">↺ Ulang</button>
+    <button class="tbtn" id="btn-fs">⛶ Layar Penuh</button>
+  </div>
+</header>
+
+<main>
+  <div class="prog">
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="pstat" id="pstat">0 / 8 Dikuasai</div>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="fc" id="fc">
+      <div class="face front">
+        <span class="side-lbl">Bahasa Indonesia</span>
+        <div class="emoji" id="f-ic">📚</div>
+        <div class="word" id="f-word">Perpustakaan</div>
+        <span class="tap-hint">👆 Sentuh kartu untuk melihat Bahasa Inggrisnya</span>
+      </div>
+      <div class="face back">
+        <span class="side-lbl">Bahasa Inggris</span>
+        <div class="word" id="b-word">Library</div>
+        <div class="ex" id="b-ex">“I like reading books in the school library.”</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acts" id="acts">
+    <button class="abtn again" id="btn-again">↺ Perlu Diulang</button>
+    <button class="abtn ok" id="btn-ok">✓ Sudah Paham</button>
+  </div>
+
+  <div class="done-box" id="done">
+    <div style="font-size:56px">🎉</div>
+    <h2>Semua 8 Kartu <i>Sudah Dikuasai!</i></h2>
+    <p style="color:var(--soft);font-size:16px">Hebat! Anda bisa mengacak ulang kartu untuk berlatih cepat bersama siswa lain.</p>
+    <button class="btn" id="btn-restart">Mainkan Lagi ↺</button>
+  </div>
+</main>
+
+<script>
+const DECK = [
+  { ic:'📚', id:'Perpustakaan', en:'Library', ex:'“We borrow story books from the school library.”' },
+  { ic:'☀️', id:'Matahari', en:'Sunlight', ex:'“Plants need sunlight to grow healthy.”' },
+  { ic:'🌱', id:'Lingkungan', en:'Environment', ex:'“Let us keep our school environment clean.”' },
+  { ic:'🤝', id:'Kerja Sama', en:'Collaboration', ex:'“Good collaboration makes group projects fun.”' },
+  { ic:'💡', id:'Kreativitas', en:'Creativity', ex:'“Students show their creativity through interactive media.”' },
+  { ic:'⏰', id:'Disiplin Waktu', en:'Punctual', ex:'“Arriving on time means being punctual.”' },
+  { ic:'🧭', id:'Tujuan', en:'Goal', ex:'“Every lesson has a clear learning goal.”' },
+  { ic:'🏆', id:'Prestasi', en:'Achievement', ex:'“Hard work leads to great achievement.”' }
+];
+let queue=[...DECK], mastered=0;
+const fc=document.getElementById('fc');
+function render(){
+  const pct=Math.round(mastered/DECK.length*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pstat').textContent=`${mastered} / ${DECK.length} Dikuasai`;
+  const finished=queue.length===0;
+  document.getElementById('scene').style.display=finished?'none':'block';
+  document.getElementById('acts').style.display=finished?'none':'flex';
+  document.getElementById('done').classList.toggle('show',finished);
+  if(finished) return;
+  fc.classList.remove('flipped');
+  const c=queue[0];
+  document.getElementById('f-ic').textContent=c.ic;
+  document.getElementById('f-word').textContent=c.id;
+  document.getElementById('b-word').textContent=c.en;
+  document.getElementById('b-ex').textContent=c.ex;
+}
+document.getElementById('scene').onclick=()=>fc.classList.toggle('flipped');
+document.getElementById('btn-again').onclick=()=>{
+  const c=queue.shift(); queue.push(c); render();
+};
+document.getElementById('btn-ok').onclick=()=>{
+  queue.shift(); mastered++; render();
+};
+document.getElementById('btn-shuf').onclick=()=>{
+  queue.sort(()=>Math.random()-0.5); render();
+};
+function reset(){ queue=[...DECK]; mastered=0; render(); }
+document.getElementById('btn-reset').onclick=reset;
+document.getElementById('btn-restart').onclick=reset;
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+render();
+</script>
+</body>
+</html>

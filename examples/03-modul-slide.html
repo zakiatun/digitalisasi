@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Modul / Slide Interaktif — Wujud Benda</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-h:#E67600;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:21px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:12.5px;font-weight:700;color:var(--soft)}
+.drawbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bg);border:1.5px solid var(--line);padding:5px 10px;border-radius:999px}
+.dbtn{height:34px;padding:0 12px;border-radius:999px;border:1.5px solid transparent;background:var(--white);font:700 12.5px var(--sans);color:var(--ink);cursor:pointer}
+.dbtn.on{border-color:var(--orange);background:var(--peach);color:var(--orange-ink)}
+main{flex:1;max-width:1080px;width:100%;margin:0 auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tab{height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13.5px var(--sans);color:var(--soft);cursor:pointer}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slide-box{position:relative;flex:1;min-height:420px;background:var(--white);border:1.5px solid var(--line);border-radius:28px;padding:34px 38px;box-shadow:0 16px 38px rgba(13,12,12,.06);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#inkCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:none;z-index:5}
+#inkCanvas.drawing{pointer-events:auto;cursor:crosshair}
+.slide{display:none;flex-direction:column;gap:18px;position:relative;z-index:2}
+.slide.active{display:flex}
+.kicker{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--orange-ink)}
+.slide h2{font-family:var(--disp);font-size:clamp(28px,4vw,42px);line-height:1.15}
+.slide h2 i{color:var(--orange);font-style:italic}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{padding:20px;border-radius:20px;border:1.5px solid var(--mint-b);background:var(--mint);display:flex;flex-direction:column;gap:8px}
+.mini:nth-child(2){background:var(--peach);border-color:var(--peach-b)}
+.mini:nth-child(3){background:var(--lav);border-color:var(--lav-b)}
+.mini .ic{font-size:34px}
+.mini h3{font-family:var(--disp);font-size:22px}
+.mini p{font-size:15px;color:var(--soft);line-height:1.45;font-weight:500}
+.pts{list-style:none;display:flex;flex-direction:column;gap:12px}
+.pts li{padding:14px 18px;border-radius:16px;background:var(--peach);border:1.5px solid var(--peach-b);font-size:17px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.pts li b{color:var(--orange-ink)}
+.chk-opts{display:flex;gap:12px;flex-wrap:wrap}
+.cbtn{height:52px;padding:0 22px;border-radius:16px;border:2px solid var(--line);background:var(--white);font:700 16px var(--sans);cursor:pointer}
+.cbtn:hover{border-color:var(--orange);background:var(--peach)}
+.cbtn.ok{background:var(--mint);border-color:#12B76A;color:#065F46}
+.cbtn.no{background:#FEF3F2;border-color:#F04438;color:#912018}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nbtn{height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);font:800 15px var(--sans);color:var(--ink);cursor:pointer}
+.nbtn.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.nbtn:disabled{opacity:.35;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">03 · MODUL / SLIDE</span>
+    <div>
+      <h1>Slide Ajar: <i>Wujud Benda</i></h1>
+      <div class="meta">Contoh MPI Interaktif · IPA Dasar · Dilengkapi Pena Coretan Stylus PID</div>
+    </div>
+  </div>
+  <div class="drawbar">
+    <button class="dbtn on" data-tool="off">👆 Mode Klik</button>
+    <button class="dbtn" data-tool="orange">🖊 Pena Oranye</button>
+    <button class="dbtn" data-tool="black">🖊 Pena Hitam</button>
+    <button class="dbtn" data-tool="hi">🖍 Stabilo</button>
+    <button class="dbtn" id="btn-clr">🗑 Bersihkan</button>
+    <button class="dbtn" id="btn-fs">⛶</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="slide-box" id="box">
+    <canvas id="inkCanvas"></canvas>
+
+    <div class="slide active">
+      <div class="kicker">Slide 1 · Pengantar</div>
+      <h2>Mengenal 3 <i>Wujud Benda</i> di Sekitar Kita</h2>
+      <div class="grid3">
+        <div class="mini"><span class="ic">🧊</span><h3>Benda Padat</h3><p>Bentuk dan volumenya tetap, partikelnya tersusun sangat rapat. Contoh: buku, batu, meja.</p></div>
+        <div class="mini"><span class="ic">💧</span><h3>Benda Cair</h3><p>Mengikuti bentuk wadahnya, mengalir dari tinggi ke rendah. Contoh: air, minyak, sirup.</p></div>
+        <div class="mini"><span class="ic">🎈</span><h3>Benda Gas</h3><p>Mengisi seluruh ruang wadah, partikel bergerak sangat bebas. Contoh: udara, uap air.</p></div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="kicker">Slide 2 · Benda Padat</div>
+      <h2>Ciri Utama <i>Benda Padat</i></h2>
+      <ul class="pts">
+        <li><b>1. Bentuk Tetap:</b> Pensil yang dipindahkan ke gelas atau kotak tetap berbentuk pensil.</li>
+        <li><b>2. Volume Tetap:</b> Ukurannya tidak berubah hanya karena dipindahkan tempatnya.</li>
+        <li><b>3. Bisa Diubah dengan Gaya:</b> Tanah liat atau kayu dapat dibentuk jika ditekan, dipotong, atau dipanaskan.</li>
+      </ul>
+    </div>
+
+    <div class="slide">
+      <div class="kicker">Slide 3 · Benda Cair</div>
+      <h2>Ciri Utama <i>Benda Cair</i></h2>
+      <ul class="pts">
+        <li><b>1. Mengikuti Wadah:</b> Air dalam botol berbentuk botol, dituang ke mangkuk berbentuk mangkuk.</li>
+        <li><b>2. Permukaan Selalu Datar:</b> Saat tenang, permukaan air selalu rata secara horizontal.</li>
+        <li><b>3. Meresap Melalui Celah Kecil:</b> Terlihat pada tisu yang menyerap air (kapilaritas).</li>
+      </ul>
+    </div>
+
+    <div class="slide">
+      <div class="kicker">Slide 4 · Benda Gas &amp; Perubahan Wujud</div>
+      <h2>Sifat <i>Gas</i> &amp; Perubahan Wujud</h2>
+      <ul class="pts">
+        <li><b>Menekan ke Segala Arah:</b> Balon mengembang merata saat ditiup udara.</li>
+        <li><b>Mencair &amp; Membeku:</b> Es batu dipanaskan mencair; air didinginkan membeku jadi es.</li>
+        <li><b>Menguap &amp; Mengembun:</b> Air mendidih berubah jadi uap; uap dingin berubah jadi titik air.</li>
+      </ul>
+    </div>
+
+    <div class="slide">
+      <div class="kicker">Slide 5 · Cek Pemahaman Singkat</div>
+      <h2>Saat Es Batu Dibiarkan di Ruang Terbuka, Terjadi Proses...</h2>
+      <p style="font-size:16px;color:var(--soft)">Sentuh jawaban yang tepat (atau lingkari dulu dengan Pena Oranye di atas!):</p>
+      <div class="chk-opts">
+        <button class="cbtn" onclick="cek(this,false)">Membeku</button>
+        <button class="cbtn" onclick="cek(this,true)">Mencair</button>
+        <button class="cbtn" onclick="cek(this,false)">Menyublim</button>
+      </div>
+      <div id="chk-msg" style="font-size:16px;font-weight:700;color:var(--orange-ink);min-height:24px"></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nbtn" id="prev">← Sebelumnya</button>
+    <span id="pg" style="font-weight:800;font-size:15px;color:var(--soft)">Slide 1 / 5</span>
+    <button class="nbtn pri" id="next">Berikutnya →</button>
+  </div>
+</main>
+
+<script>
+const labels=['1. Ringkasan','2. Padat','3. Cair','4. Gas & Ubah','5. Cek Paham'];
+const slides=[...document.querySelectorAll('.slide')];
+const tabs=document.getElementById('tabs');
+let cur=0;
+labels.forEach((l,i)=>{
+  const b=document.createElement('button'); b.className='tab'; b.textContent=l;
+  b.onclick=()=>go(i); tabs.appendChild(b);
+});
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur));
+  [...tabs.children].forEach((t,idx)=>t.classList.toggle('active',idx===cur));
+  document.getElementById('pg').textContent=`Slide ${cur+1} / ${slides.length}`;
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===slides.length-1;
+  clearInk();
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+function cek(b,ok){
+  document.querySelectorAll('.cbtn').forEach(x=>x.classList.remove('ok','no'));
+  b.classList.add(ok?'ok':'no');
+  document.getElementById('chk-msg').textContent=ok?'✅ Tepat sekali! Padat berubah menjadi cair karena menerima panas disebut mencair.':'❌ Belum tepat, coba perhatikan wujud awal es batu (padat) berubah menjadi air (cair).';
+}
+
+// Stylus / Touch Ink Canvas
+const cv=document.getElementById('inkCanvas'), ctx=cv.getContext('2d'), box=document.getElementById('box');
+let tool='off', down=false;
+function sizeCv(){ cv.width=box.clientWidth; cv.height=box.clientHeight; }
+window.addEventListener('resize',sizeCv); sizeCv();
+function clearInk(){ ctx.clearRect(0,0,cv.width,cv.height); }
+document.querySelectorAll('.dbtn[data-tool]').forEach(b=>b.onclick=()=>{
+  tool=b.dataset.tool;
+  document.querySelectorAll('.dbtn[data-tool]').forEach(x=>x.classList.toggle('on',x===b));
+  cv.classList.toggle('drawing',tool!=='off');
+});
+document.getElementById('btn-clr').onclick=clearInk;
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+function pt(e){ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+cv.addEventListener('pointerdown',e=>{
+  if(tool==='off') return; down=true; cv.setPointerCapture(e.pointerId);
+  const p=pt(e); ctx.beginPath(); ctx.moveTo(p.x,p.y);
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  if(tool==='orange'){ ctx.strokeStyle='#FF8800'; ctx.lineWidth=4; ctx.globalAlpha=1; }
+  else if(tool==='black'){ ctx.strokeStyle='#0D0C0C'; ctx.lineWidth=4; ctx.globalAlpha=1; }
+  else if(tool==='hi'){ ctx.strokeStyle='#FACC15'; ctx.lineWidth=20; ctx.globalAlpha=0.32; }
+});
+cv.addEventListener('pointermove',e=>{ if(!down) return; const p=pt(e); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+cv.addEventListener('pointerup',()=>{ down=false; });
+go(0);
+</script>
+</body>
+</html>

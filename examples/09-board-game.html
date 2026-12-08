@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Papan Permainan Split-Screen — Roda Putar Nusantara</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-h:#E67600;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:21px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:12.5px;font-weight:700;color:var(--soft)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tbtn{height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.tbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+
+.split{flex:1;display:grid;gap:14px;align-items:stretch}
+.split[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){.split[data-cols="3"],.split[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.split[data-cols="2"],.split[data-cols="3"],.split[data-cols="4"]{grid-template-columns:1fr}}
+
+.lane{background:var(--white);border:2px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 12px 30px rgba(13,12,12,.05);display:flex;flex-direction:column;gap:12px;align-items:center}
+.lane.l0{border-top:6px solid var(--orange)}
+.lane.l1{border-top:6px solid var(--ink)}
+.lane.l2{border-top:6px solid #12B76A}
+.lane.l3{border-top:6px solid #6366F1}
+.lhead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+.lname{font-family:var(--disp);font-size:21px;font-weight:700}
+.lmeta{display:flex;gap:6px;align-items:center}
+.lrd{font-size:12px;font-weight:800;color:var(--soft);background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.lscore{background:var(--orange);color:#fff;padding:4px 12px;border-radius:999px;font-weight:800;font-size:14px}
+.lane.l1 .lscore{background:var(--ink)}
+.lane.l2 .lscore{background:#12B76A}
+.lane.l3 .lscore{background:#6366F1}
+
+.wheel-wrap{position:relative;width:210px;height:210px;flex:none}
+.split[data-cols="3"] .wheel-wrap{width:180px;height:180px}
+.split[data-cols="4"] .wheel-wrap{width:155px;height:155px}
+.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--ink);z-index:4}
+.wsvg{width:100%;height:100%;transition:transform 2.4s cubic-bezier(.16,.86,.18,1)}
+.spin-btn{height:44px;padding:0 22px;border-radius:999px;border:none;background:var(--orange);color:#fff;font:800 14.5px var(--sans);cursor:pointer;touch-action:manipulation;box-shadow:0 6px 16px rgba(255,136,0,.26)}
+.lane.l1 .spin-btn{background:var(--ink);box-shadow:0 6px 16px rgba(13,12,12,.22)}
+.lane.l2 .spin-btn{background:#12B76A;box-shadow:0 6px 16px rgba(18,183,106,.24)}
+.lane.l3 .spin-btn{background:#6366F1;box-shadow:0 6px 16px rgba(99,102,241,.24)}
+.spin-btn:disabled{opacity:.4;cursor:not-allowed}
+
+.czone{width:100%;flex:1;min-height:175px;padding:14px;border-radius:18px;background:var(--lav);border:1.5px solid var(--lav-b);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.lane.l0 .czone{background:var(--peach);border-color:var(--peach-b)}
+.lane.l2 .czone{background:var(--mint);border-color:var(--mint-b)}
+.ck{font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--orange-ink)}
+.cq{font-family:var(--disp);font-size:18px;line-height:1.25;font-weight:700}
+.split[data-cols="4"] .cq{font-size:15.5px}
+.copts{display:flex;flex-direction:column;gap:6px}
+.copt{padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--white);font:700 14px var(--sans);color:var(--ink);cursor:pointer;text-align:left;touch-action:manipulation}
+.split[data-cols="4"] .copt{font-size:12.5px;padding:8px 10px}
+.copt:hover:not(:disabled){border-color:var(--orange);background:var(--peach)}
+.copt.ok{background:var(--mint);border-color:#12B76A;color:#065F46}
+.copt.no{background:#FEF3F2;border-color:#F04438;color:#912018}
+.cmsg{font-size:13px;font-weight:700;min-height:18px}
+
+.podium-bar{display:none;background:var(--ink);color:#fff;border-radius:20px;padding:16px 24px;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.podium-bar.show{display:flex}
+.podium-bar b{font-family:var(--disp);font-size:24px;color:var(--orange);font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">09 · PAPAN PERMAINAN SPLIT-SCREEN</span>
+    <div>
+      <h1>Roda Putar: <i>Tantangan Nusantara</i></h1>
+      <div class="meta">Contoh MPI Interaktif · Setiap Pemain Punya Roda &amp; Kolom Sendiri (Main Serentak di PID)</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tbtn on" data-n="2">2 Pemain</button>
+    <button class="tbtn" data-n="3">3 Pemain</button>
+    <button class="tbtn" data-n="4">4 Pemain</button>
+    <button class="tbtn" id="btn-reset">↺ Ulang</button>
+    <button class="tbtn" id="btn-fs">⛶</button>
+  </div>
+</header>
+
+<main>
+  <div class="podium-bar" id="podium">
+    <div>🏆 <b id="win-txt">Juara 1!</b></div>
+    <button class="tbtn" style="background:var(--orange);border-color:var(--orange);color:#fff" onclick="initBoard(numPlayers)">Main Lagi ↺</button>
+  </div>
+  <div class="split" id="split" data-cols="2"></div>
+</main>
+
+<script>
+const SEGS = [
+  { label:'Budaya', col:'#FF8800', txt:'#fff', q:'Alat musik bambu Angklung berasal dari provinsi...', o:['Jawa Barat','Bali','Sumatera Barat'], a:0 },
+  { label:'Alam', col:'#FFE1BF', txt:'#0D0C0C', q:'Pulau terbesar yang seluruh wilayahnya di Indonesia adalah...', o:['Jawa','Sumatera','Bali'], a:1 },
+  { label:'Kuliner', col:'#0D0C0C', txt:'#fff', q:'Makanan khas Palembang berbahan ikan & sagu adalah...', o:['Pempek','Gudeg','Papeda'], a:0 },
+  { label:'Sejarah', col:'#ECFDF3', txt:'#0D0C0C', q:'Hari Kemerdekaan RI diperingati setiap tanggal...', o:['20 Mei','17 Agustus','28 Oktober'], a:1 },
+  { label:'Lampung', col:'#F4F3FF', txt:'#0D0C0C', q:'Kain tradisional khas Provinsi Lampung bersulam emas disebut...', o:['Ulos','Tapis','Tenun Ikat'], a:1 },
+  { label:'Bonus +30', col:'#FEC463', txt:'#0D0C0C', q:'Semboyan persatuan bangsa Indonesia adalah...', o:['Bhinneka Tunggal Ika','Tut Wuri Handayani','Garuda Pancasila'], a:0, pts:30 }
+];
+const MAX_ROUNDS = 5;
+const PNAMES = ['Pemain 1','Pemain 2','Pemain 3','Pemain 4'];
+let numPlayers = 2, lanes = [];
+
+function buildWheelSvg(svg){
+  const n=SEGS.length, step=360/n;
+  svg.innerHTML='';
+  SEGS.forEach((s,i)=>{
+    const a0=(i*step-90)*Math.PI/180, a1=((i+1)*step-90)*Math.PI/180;
+    const x0=160+150*Math.cos(a0), y0=160+150*Math.sin(a0);
+    const x1=160+150*Math.cos(a1), y1=160+150*Math.sin(a1);
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M160,160 L${x0},${y0} A150,150 0 0,1 ${x1},${y1} Z`);
+    p.setAttribute('fill',s.col); p.setAttribute('stroke','#0D0C0C'); p.setAttribute('stroke-width','2.5');
+    svg.appendChild(p);
+    const am=((i+0.5)*step-90)*Math.PI/180;
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',160+94*Math.cos(am)); t.setAttribute('y',160+94*Math.sin(am)+5);
+    t.setAttribute('text-anchor','middle'); t.setAttribute('fill',s.txt);
+    t.setAttribute('font-size','14'); t.setAttribute('font-weight','800');
+    t.textContent=s.label;
+    svg.appendChild(t);
+  });
+  const hub=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  hub.setAttribute('cx','160'); hub.setAttribute('cy','160'); hub.setAttribute('r','20');
+  hub.setAttribute('fill','#fff'); hub.setAttribute('stroke','#0D0C0C'); hub.setAttribute('stroke-width','4');
+  svg.appendChild(hub);
+}
+
+function initBoard(n){
+  numPlayers=n;
+  document.getElementById('podium').classList.remove('show');
+  const split=document.getElementById('split');
+  split.dataset.cols=String(n);
+  lanes=Array.from({length:n},(_,i)=>({ id:i, name:PNAMES[i], score:0, round:0, rot:0, busy:false, done:false }));
+  split.innerHTML=lanes.map(l=>`
+    <div class="lane l${l.id}">
+      <div class="lhead">
+        <span class="lname">${l.name}</span>
+        <div class="lmeta">
+          <span class="lrd" id="rd-${l.id}">0/${MAX_ROUNDS}</span>
+          <span class="lscore" id="sc-${l.id}">0</span>
+        </div>
+      </div>
+      <div class="wheel-wrap">
+        <div class="ptr"></div>
+        <svg class="wsvg" id="wh-${l.id}" viewBox="0 0 320 320"></svg>
+      </div>
+      <button class="spin-btn" id="sp-${l.id}">🎯 Putar Roda!</button>
+      <div class="czone" id="cz-${l.id}">
+        <div class="ck" id="ck-${l.id}">SIAP MAIN SERENTAK</div>
+        <div class="cq" id="cq-${l.id}">Sentuh <i>Putar Roda</i> di atas!</div>
+        <div class="copts" id="co-${l.id}"></div>
+        <div class="cmsg" id="cm-${l.id}"></div>
+      </div>
+    </div>
+  `).join('');
+  lanes.forEach(l=>{
+    buildWheelSvg(document.getElementById(`wh-${l.id}`));
+    document.getElementById(`sp-${l.id}`).addEventListener('pointerdown',e=>{ e.preventDefault(); spin(l); });
+  });
+}
+
+function spin(l){
+  if(l.busy || l.done) return;
+  l.busy=true;
+  const spBtn=document.getElementById(`sp-${l.id}`);
+  spBtn.disabled=true;
+  const pick=Math.floor(Math.random()*SEGS.length);
+  const step=360/SEGS.length;
+  const target=360-(pick+0.5)*step;
+  l.rot+=360*3 + ((target-(l.rot%360)+360)%360);
+  document.getElementById(`wh-${l.id}`).style.transform=`rotate(${l.rot}deg)`;
+  document.getElementById(`ck-${l.id}`).textContent='MEMUTAR RODA...';
+  document.getElementById(`cq-${l.id}`).textContent='Tunggu tantangan muncul...';
+  document.getElementById(`co-${l.id}`).innerHTML='';
+  document.getElementById(`cm-${l.id}`).textContent='';
+
+  setTimeout(()=>{ showCard(l,SEGS[pick]); },2450);
+}
+
+function showCard(l,seg){
+  const pts=seg.pts||20;
+  document.getElementById(`ck-${l.id}`).textContent=`${seg.label} · +${pts} POIN`;
+  document.getElementById(`cq-${l.id}`).textContent=seg.q;
+  const co=document.getElementById(`co-${l.id}`); co.innerHTML='';
+  seg.o.forEach((txt,oi)=>{
+    const b=document.createElement('button'); b.className='copt'; b.textContent=txt;
+    b.addEventListener('pointerdown',e=>{
+      e.preventDefault();
+      if(b.disabled) return;
+      co.querySelectorAll('.copt').forEach((x,xi)=>{
+        x.disabled=true;
+        if(xi===seg.a) x.classList.add('ok');
+        else if(xi===oi) x.classList.add('no');
+      });
+      const cm=document.getElementById(`cm-${l.id}`);
+      if(oi===seg.a){ l.score+=pts; cm.style.color='#065F46'; cm.textContent=`✅ +${pts} poin!`; }
+      else { cm.style.color='#912018'; cm.textContent=`❌ Jawaban: ${seg.o[seg.a]}`; }
+      l.round++;
+      document.getElementById(`sc-${l.id}`).textContent=l.score;
+      document.getElementById(`rd-${l.id}`).textContent=`${l.round}/${MAX_ROUNDS}`;
+      l.busy=false;
+      if(l.round>=MAX_ROUNDS){
+        l.done=true;
+        document.getElementById(`sp-${l.id}`).textContent='✅ Selesai!';
+        checkAllDone();
+      } else {
+        document.getElementById(`sp-${l.id}`).disabled=false;
+      }
+    });
+    co.appendChild(b);
+  });
+}
+
+function checkAllDone(){
+  if(!lanes.every(x=>x.done)) return;
+  const sorted=[...lanes].sort((a,b)=>b.score-a.score);
+  const top=sorted[0];
+  const ties=sorted.filter(x=>x.score===top.score);
+  document.getElementById('win-txt').textContent=ties.length>1
+    ?`Hasil Seri (${ties.map(x=>x.name).join(' & ')}) · ${top.score} Poin!`
+    :`Juara 1: ${top.name} (${top.score} Poin)!`;
+  document.getElementById('podium').classList.add('show');
+}
+
+document.querySelectorAll('.tbtn[data-n]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tbtn[data-n]').forEach(x=>x.classList.toggle('on',x===b));
+  initBoard(+b.dataset.n);
+});
+document.getElementById('btn-reset').onclick=()=>initBoard(numPlayers);
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+initBoard(2);
+</script>
+</body>
+</html>

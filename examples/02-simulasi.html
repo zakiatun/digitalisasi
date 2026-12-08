@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Simulasi / Animasi Interaktif — Fotosintesis Tanaman</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--ink);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:22px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:13px;font-weight:700;color:var(--soft)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);color:var(--ink);cursor:pointer}
+.tbtn:hover{border-color:var(--orange);color:var(--orange-ink)}
+main{flex:1;max-width:1180px;width:100%;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:stretch}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--white);border:1.5px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 14px 34px rgba(13,12,12,.05);display:flex;flex-direction:column;gap:16px}
+.stage{flex:1;min-height:360px;border-radius:20px;border:1.5px solid var(--line);overflow:hidden;position:relative;background:linear-gradient(180deg,#E0F2FE 0%,#FFF7ED 74%,#D6C3A5 74%,#B09169 100%)}
+.stage svg{width:100%;height:100%;display:block}
+.note-bar{background:var(--mint);border:1.5px solid var(--mint-b);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.45;font-weight:600;color:#065F46}
+.note-bar b{color:var(--ink)}
+h2{font-family:var(--disp);font-size:26px}
+h2 i{color:var(--orange);font-style:italic}
+.ctrl{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.ctrl-top{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.ctrl-val{color:var(--orange-ink)}
+input[type=range]{width:100%;accent-color:var(--orange);height:10px;cursor:pointer}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.pbtn{flex:1;min-width:95px;height:44px;border-radius:12px;border:1.5px solid var(--peach-b);background:var(--peach);font:700 13.5px var(--sans);color:var(--ink);cursor:pointer;transition:.14s}
+.pbtn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mbox{padding:14px;border-radius:16px;background:var(--lav);border:1.5px solid var(--lav-b);text-align:center}
+.mbox span{font-size:12.5px;font-weight:700;color:var(--soft);display:block}
+.mbox b{font-family:var(--disp);font-size:32px;color:var(--ink)}
+@keyframes riseBubble{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.o2b{animation:riseBubble var(--dur,2.4s) linear infinite}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">02 · SIMULASI / ANIMASI</span>
+    <div>
+      <h1>Simulasi <i>Fotosintesis</i> Tanaman</h1>
+      <div class="meta">Contoh MPI Interaktif · IPA · Geser Variabel &amp; Lihat Efek Real-Time</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tbtn" id="btn-reset">↺ Reset</button>
+    <button class="tbtn" id="btn-fs">⛶ Layar Penuh</button>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+        <rect id="sky" width="600" height="300" fill="#E0F2FE"/>
+        <g id="sun" transform="translate(495,78)">
+          <circle id="sun-glow" r="64" fill="#FF8800" opacity="0.22"/>
+          <circle r="36" fill="#FF8800"/>
+        </g>
+        <g id="rain" opacity="0.7" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round">
+          <line x1="120" y1="80" x2="112" y2="118"/><line x1="165" y1="95" x2="157" y2="133"/>
+          <line x1="210" y1="75" x2="202" y2="113"/><line x1="145" y1="150" x2="137" y2="188"/>
+          <line x1="195" y1="145" x2="187" y2="183"/>
+        </g>
+        <g id="cloud" transform="translate(95,46)">
+          <circle cx="30" cy="24" r="22" fill="#FFFFFF"/><circle cx="60" cy="18" r="28" fill="#FFFFFF"/><circle cx="92" cy="26" r="22" fill="#FFFFFF"/>
+        </g>
+        <rect y="295" width="600" height="105" fill="#C4A484"/>
+        <rect y="295" width="600" height="14" fill="#8B6F4E"/>
+        <!-- Pot -->
+        <polygon points="245,280 355,280 340,348 260,348" fill="#D97706" stroke="#0D0C0C" stroke-width="2.5"/>
+        <rect x="236" y="268" width="128" height="18" rx="6" fill="#FF8800" stroke="#0D0C0C" stroke-width="2.5"/>
+        <!-- Plant Group scaled dynamically -->
+        <g id="plant" transform="translate(300,268)">
+          <path id="stem" d="M0,0 Q-6,-70 0,-140" fill="none" stroke="#15803D" stroke-width="11" stroke-linecap="round"/>
+          <ellipse id="leafL" cx="-34" cy="-76" rx="34" ry="16" transform="rotate(-24 -34 -76)" fill="#16A34A" stroke="#0D0C0C" stroke-width="2"/>
+          <ellipse id="leafR" cx="36" cy="-98" rx="36" ry="17" transform="rotate(24 36 -98)" fill="#22C55E" stroke="#0D0C0C" stroke-width="2"/>
+          <g id="flower" transform="translate(0,-144)">
+            <circle cx="-14" cy="-8" r="12" fill="#FFE1BF" stroke="#0D0C0C" stroke-width="1.5"/>
+            <circle cx="14" cy="-8" r="12" fill="#FFE1BF" stroke="#0D0C0C" stroke-width="1.5"/>
+            <circle cx="-12" cy="12" r="12" fill="#FFE1BF" stroke="#0D0C0C" stroke-width="1.5"/>
+            <circle cx="12" cy="12" r="12" fill="#FFE1BF" stroke="#0D0C0C" stroke-width="1.5"/>
+            <circle r="11" fill="#FF8800" stroke="#0D0C0C" stroke-width="1.8"/>
+          </g>
+        </g>
+        <!-- O2 Bubbles -->
+        <g id="bubbles" fill="#ECFDF3" stroke="#12B76A" stroke-width="2">
+          <g class="o2b" style="--dur:2.2s"><circle cx="355" cy="180" r="13"/><text x="355" y="184" text-anchor="middle" font-size="10" font-weight="800" fill="#065F46" stroke="none">O₂</text></g>
+          <g class="o2b" style="--dur:2.8s;animation-delay:.7s"><circle cx="245" cy="195" r="12"/><text x="245" y="199" text-anchor="middle" font-size="10" font-weight="800" fill="#065F46" stroke="none">O₂</text></g>
+          <g class="o2b" style="--dur:2.5s;animation-delay:1.3s"><circle cx="322" cy="145" r="14"/><text x="322" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="#065F46" stroke="none">O₂</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="note-bar" id="note">Geser pengatur cahaya, air, dan CO₂ di sebelah kanan untuk mengamati laju fotosintesis.</div>
+  </div>
+
+  <div class="panel">
+    <div>
+      <h2>Kontrol <i>Variabel</i></h2>
+      <p style="font-size:14.5px;color:var(--soft);margin-top:4px">Sentuh dan geser slider atau pilih skenario cepat.</p>
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-top"><span>☀️ Cahaya Matahari</span><span class="ctrl-val" id="v-sun">75%</span></div>
+      <input type="range" id="r-sun" min="0" max="100" value="75">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-top"><span>💧 Ketersediaan Air</span><span class="ctrl-val" id="v-water">70%</span></div>
+      <input type="range" id="r-water" min="0" max="100" value="70">
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-top"><span>💨 Kadar Karbon Dioksida (CO₂)</span><span class="ctrl-val" id="v-co2">70%</span></div>
+      <input type="range" id="r-co2" min="0" max="100" value="70">
+    </div>
+
+    <div>
+      <div style="font-size:13px;font-weight:800;color:var(--soft);margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px">Preset Skenario</div>
+      <div class="presets">
+        <button class="pbtn" onclick="setPreset(85,80,80)">🌤️ Ideal</button>
+        <button class="pbtn" onclick="setPreset(15,85,70)">☁️ Mendung</button>
+        <button class="pbtn" onclick="setPreset(95,10,70)">🏜️ Kekeringan</button>
+      </div>
+    </div>
+
+    <div class="meters">
+      <div class="mbox"><span>Laju Fotosintesis</span><b id="m-rate">70%</b></div>
+      <div class="mbox" style="background:var(--mint);border-color:var(--mint-b)"><span>Produksi Oksigen (O₂)</span><b id="m-o2">Tinggi</b></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const rSun=document.getElementById('r-sun'), rWater=document.getElementById('r-water'), rCo2=document.getElementById('r-co2');
+function update(){
+  const s=+rSun.value, w=+rWater.value, c=+rCo2.value;
+  document.getElementById('v-sun').textContent=s+'%';
+  document.getElementById('v-water').textContent=w+'%';
+  document.getElementById('v-co2').textContent=c+'%';
+
+  // Limiting factor model: photosynthesis depends on minimum + weighted average
+  const minF=Math.min(s,w,c), avgF=(s+w+c)/3;
+  const rate=Math.round(minF*0.68 + avgF*0.32);
+
+  document.getElementById('m-rate').textContent=rate+'%';
+  document.getElementById('m-o2').textContent=rate>=70?'Tinggi':(rate>=35?'Sedang':'Rendah');
+
+  // Visuals
+  const sunScale=0.45+(s/100)*0.85;
+  document.getElementById('sun').setAttribute('transform',`translate(495,78) scale(${sunScale.toFixed(2)})`);
+  document.getElementById('sun-glow').setAttribute('opacity',(0.06+s/250).toFixed(2));
+  document.getElementById('sky').setAttribute('fill',s<30?'#CBD5E1':(s>80?'#FEF3C7':'#E0F2FE'));
+  document.getElementById('rain').setAttribute('opacity',w>35?((w-20)/100).toFixed(2):'0');
+  document.getElementById('cloud').setAttribute('opacity',(0.25+(w/130)).toFixed(2));
+
+  const plantScale=0.52+(rate/100)*0.65;
+  document.getElementById('plant').setAttribute('transform',`translate(300,268) scale(${plantScale.toFixed(2)})`);
+  const leafCol=w<25?'#CA8A04':(rate>=65?'#16A34A':'#65A30D');
+  document.getElementById('leafL').setAttribute('fill',leafCol);
+  document.getElementById('leafR').setAttribute('fill',leafCol);
+  document.getElementById('flower').setAttribute('opacity',rate>=55?'1':'0.15');
+  document.getElementById('bubbles').setAttribute('opacity',rate>=20?(rate/100).toFixed(2):'0');
+
+  let msg='<b>Kondisi Seimbang:</b> Tanaman menyerap cahaya, air, dan CO₂ secara optimal sehingga melepaskan banyak oksigen (O₂) dan berbunga mekar.';
+  if(s<30) msg='<b>Faktor Pembatas — Cahaya Rendah:</b> Walau air cukup, kurangnya sinar matahari memperlambat proses fotosintesis.';
+  else if(w<25) msg='<b>Faktor Pembatas — Kekurangan Air:</b> Daun mulai menguning dan layu karena tanaman kehabisan air untuk fotosintesis.';
+  else if(c<25) msg='<b>Faktor Pembatas — CO₂ Rendah:</b> Tanaman kesulitan membentuk glukosa tanpa karbon dioksida yang memadai.';
+  else if(rate<60) msg='<b>Fotosintesis Sedang:</b> Coba naikkan ketiga faktor secara seimbang agar tanaman tumbuh lebih subur!';
+  document.getElementById('note').innerHTML=msg;
+}
+function setPreset(s,w,c){ rSun.value=s; rWater.value=w; rCo2.value=c; update(); }
+[rSun,rWater,rCo2].forEach(el=>el.addEventListener('input',update));
+document.getElementById('btn-reset').onclick=()=>setPreset(75,70,70);
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+update();
+</script>
+</body>
+</html>

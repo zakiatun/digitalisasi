@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Eksperimen Virtual / Lab Interaktif — Uji Asam, Basa &amp; Netral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--ink);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:22px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:13px;font-weight:700;color:var(--soft)}
+.tools{display:flex;gap:8px}
+.tbtn{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);cursor:pointer}
+main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:18px 20px;display:grid;grid-template-columns:260px 1fr 340px;gap:18px;align-items:stretch}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.box{background:var(--white);border:1.5px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 12px 30px rgba(13,12,12,.05);display:flex;flex-direction:column;gap:12px}
+.btitle{font-family:var(--disp);font-size:22px}
+.btitle i{color:var(--orange);font-style:italic}
+.rack{display:grid;grid-template-columns:1fr;gap:8px}
+@media(max-width:980px){.rack{grid-template-columns:repeat(2,1fr)}}
+.sample{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font:700 14.5px var(--sans);text-align:left;transition:.14s}
+.sample:hover{border-color:var(--orange);background:var(--peach)}
+.sample.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;border:1.5px solid rgba(0,0,0,.2)}
+.bench{align-items:center;justify-content:space-between;background:linear-gradient(180deg,#FFFFFF 72%,#FFF7ED 100%)}
+.beaker-stage{width:100%;flex:1;min-height:270px;display:flex;align-items:center;justify-content:center}
+.ph-read{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.read-card{padding:12px 14px;border-radius:16px;background:var(--lav);border:1.5px solid var(--lav-b);text-align:center}
+.read-card span{display:block;font-size:12px;font-weight:700;color:var(--soft)}
+.read-card b{font-family:var(--disp);font-size:28px;color:var(--ink)}
+.tbl-wrap{flex:1;overflow:auto;border:1.5px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--peach);color:var(--orange-ink);font-weight:800;position:sticky;top:0}
+.conc{padding:12px 14px;border-radius:14px;background:var(--mint);border:1.5px solid var(--mint-b);font-size:13.5px;line-height:1.45;font-weight:600;color:#065F46}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">08 · LAB VIRTUAL</span>
+    <div>
+      <h1>Lab Virtual: <i>Uji Asam, Basa &amp; Netral</i></h1>
+      <div class="meta">Contoh MPI Interaktif · IPA / Kimia Dasar · Pilih Larutan &amp; Amati Kertas Lakmus</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tbtn" id="btn-reset">↺ Bersihkan Meja</button>
+    <button class="tbtn" id="btn-fs">⛶ Layar Penuh</button>
+  </div>
+</header>
+
+<main>
+  <div class="box">
+    <div class="btitle">1. Rak <i>Larutan</i></div>
+    <p style="font-size:13px;color:var(--soft)">Ketuk salah satu bahan untuk dituang ke gelas uji:</p>
+    <div class="rack" id="rack"></div>
+  </div>
+
+  <div class="box bench">
+    <div class="btitle" id="b-head">2. Meja <i>Uji Coba</i></div>
+    <div class="beaker-stage">
+      <svg viewBox="0 0 360 270" width="100%" style="max-width:360px">
+        <!-- Table line -->
+        <rect x="20" y="232" width="320" height="10" rx="5" fill="#E7E7E7"/>
+        <!-- Liquid inside beaker -->
+        <path id="liq" d="M106,125 L254,125 L246,225 Q245,232 235,232 L125,232 Q115,232 114,225 Z" fill="#E0F2FE" opacity="0.88"/>
+        <!-- Litmus strip dipping -->
+        <g id="strip" transform="translate(166,22)">
+          <rect width="28" height="150" rx="4" fill="#FEF08A" stroke="#0D0C0C" stroke-width="2"/>
+          <rect id="strip-tip" y="96" width="28" height="54" rx="2" fill="#FEF08A"/>
+          <text x="14" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#0D0C0C">pH</text>
+        </g>
+        <!-- Glass beaker outline -->
+        <path d="M96,74 L106,225 Q107,235 122,235 L238,235 Q253,235 254,225 L264,74" fill="none" stroke="#0D0C0C" stroke-width="4" stroke-linecap="round"/>
+        <line x1="88" y1="74" x2="272" y2="74" stroke="#0D0C0C" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#52525B" stroke-width="2">
+          <line x1="115" y1="120" x2="132" y2="120"/><line x1="117" y1="155" x2="130" y2="155"/><line x1="119" y1="190" x2="132" y2="190"/>
+        </g>
+      </svg>
+    </div>
+    <div class="ph-read">
+      <div class="read-card"><span>Skala pH Terukur</span><b id="ph-val">—</b></div>
+      <div class="read-card" style="background:var(--peach);border-color:var(--peach-b)"><span>Sifat Larutan</span><b id="ph-type">Pilih Bahan</b></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="btitle">3. Tabel <i>Pengamatan</i></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Larutan</th><th>pH</th><th>Sifat</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="3" style="color:var(--soft);text-align:center;padding:18px">Belum ada percobaan. Ketuk bahan di rak kiri!</td></tr></tbody>
+      </table>
+    </div>
+    <div class="conc" id="conc"><b>Kesimpulan:</b> Uji minimal 3 larutan berbeda (Asam, Netral, Basa) untuk melihat kesimpulan otomatis.</div>
+  </div>
+</main>
+
+<script>
+const SAMPLES = [
+  { id:'lemon', name:'Air Perasan Lemon', ph:2.5, type:'Asam', liq:'#FEF08A', tip:'#EF4444' },
+  { id:'cuka', name:'Cuka Dapur', ph:3.0, type:'Asam', liq:'#F3F4F6', tip:'#F97316' },
+  { id:'air', name:'Air Mineral', ph:7.0, type:'Netral', liq:'#BAE6FD', tip:'#22C55E' },
+  { id:'susu', name:'Susu Segar', ph:6.6, type:'Netral', liq:'#FFFBEB', tip:'#4ADE80' },
+  { id:'soda', name:'Larutan Soda Kue', ph:8.5, type:'Basa', liq:'#E0E7FF', tip:'#3B82F6' },
+  { id:'sabun', name:'Air Sabun Cair', ph:10.5, type:'Basa', liq:'#DDD6FE', tip:'#4F46E5' }
+];
+const rack=document.getElementById('rack');
+let log=[];
+SAMPLES.forEach(s=>{
+  const b=document.createElement('button'); b.className='sample'; b.dataset.id=s.id;
+  b.innerHTML=`<span class="dot" style="background:${s.tip}"></span><span>${s.name}</span>`;
+  b.onclick=()=>testSample(s);
+  rack.appendChild(b);
+});
+function testSample(s){
+  document.querySelectorAll('.sample').forEach(x=>x.classList.toggle('on',x.dataset.id===s.id));
+  document.getElementById('b-head').innerHTML=`Menguji: <i>${s.name}</i>`;
+  document.getElementById('liq').setAttribute('fill',s.liq);
+  document.getElementById('strip-tip').setAttribute('fill',s.tip);
+  document.getElementById('ph-val').textContent='pH '+s.ph;
+  document.getElementById('ph-type').textContent=s.type;
+  if(!log.find(x=>x.id===s.id)) log.push(s);
+  renderLog();
+}
+function renderLog(){
+  const tb=document.getElementById('tbody');
+  if(!log.length){
+    tb.innerHTML='<tr><td colspan="3" style="color:var(--soft);text-align:center;padding:18px">Belum ada percobaan. Ketuk bahan di rak kiri!</td></tr>';
+    document.getElementById('conc').innerHTML='<b>Kesimpulan:</b> Uji minimal 3 larutan berbeda (Asam, Netral, Basa) untuk melihat kesimpulan otomatis.';
+    return;
+  }
+  tb.innerHTML=log.map(x=>`<tr><td><b>${x.name}</b></td><td>${x.ph}</td><td>${x.type}</td></tr>`).join('');
+  const types=new Set(log.map(x=>x.type));
+  if(types.size>=3){
+    document.getElementById('conc').innerHTML='<b>✅ Kesimpulan Praktikum:</b> Larutan <b>Asam</b> memiliki pH &lt; 7 (kertas merah/oranye), <b>Netral</b> sekitar pH 7 (hijau), dan <b>Basa</b> memiliki pH &gt; 7 (biru/ungu).';
+  } else {
+    document.getElementById('conc').innerHTML=`<b>Tercatat ${log.length} percobaan.</b> Coba uji variasi lain agar mencakup Asam, Netral, dan Basa!`;
+  }
+}
+document.getElementById('btn-reset').onclick=()=>{
+  log=[]; document.querySelectorAll('.sample').forEach(x=>x.classList.remove('on'));
+  document.getElementById('b-head').innerHTML='2. Meja <i>Uji Coba</i>';
+  document.getElementById('liq').setAttribute('fill','#E0F2FE');
+  document.getElementById('strip-tip').setAttribute('fill','#FEF08A');
+  document.getElementById('ph-val').textContent='—';
+  document.getElementById('ph-type').textContent='Pilih Bahan';
+  renderLog();
+};
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+</script>
+</body>
+</html>

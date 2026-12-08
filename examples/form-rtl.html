@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form RTL Simpel (1 Halaman A4) — Digitalisasi Pembelajaran PID &amp; AI</title>
+<style>
+@page { size: A4 portrait; margin: 18mm 20mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #F3F4F6;
+  color: #111827;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 11.5pt;
+  line-height: 1.42;
+  padding: 20px 16px 40px;
+}
+.toolbar {
+  max-width: 210mm;
+  margin: 0 auto 16px;
+  background: #0D0C0C;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.toolbar .t-info { font-size: 13.5px; color: #E4E4E7; }
+.toolbar .t-info b { color: #FF8800; }
+.t-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.25);
+  background: transparent;
+  color: #fff;
+  font: 700 13px system-ui, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn.pri { background: #FF8800; border-color: #FF8800; }
+.sheet {
+  max-width: 210mm;
+  min-height: 280mm;
+  margin: 0 auto;
+  background: #FFFFFF;
+  padding: 18mm 20mm;
+  box-shadow: 0 12px 36px rgba(13, 12, 12, 0.12);
+}
+.doc-head {
+  text-align: center;
+  border-bottom: 3px double #1F2937;
+  padding-bottom: 9px;
+  margin-bottom: 14px;
+}
+.doc-head h1 { font-size: 14pt; font-weight: 700; color: #111827; }
+.doc-head .sub { font-size: 11.5pt; font-weight: 700; color: #374151; margin-top: 2px; }
+.doc-head .meta { font-size: 10.5pt; font-style: italic; color: #4B5563; margin-top: 2px; }
+h2 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #111827;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 3px;
+  margin: 14px 0 8px;
+}
+table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 11pt; }
+th, td { border: 1px solid #9CA3AF; padding: 7px 9px; vertical-align: top; }
+th { background: #E5E7EB; font-weight: 700; text-align: center; }
+td.lbl { width: 32%; background: #F3F4F6; font-weight: 700; }
+.chk-line { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.chk-line label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+input[type="text"], textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: #111827;
+  outline: none;
+  resize: vertical;
+}
+input[type="text"]:focus, textarea:focus { background: #FFF7ED; }
+.commit { margin: 14px 0 22px; font-size: 11pt; }
+.sig-wrap {
+  display: flex;
+  justify-content: flex-end;
+  page-break-inside: avoid;
+}
+.sig-box { width: 48%; text-align: center; }
+.sig-space { height: 64px; }
+.sig-input { width: 88%; text-align: center; border-bottom: 1px dotted #4B5563 !important; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .toolbar { display: none !important; }
+  .sheet { box-shadow: none; padding: 0; max-width: none; min-height: auto; }
+  input[type="text"]:focus, textarea:focus { background: transparent; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="t-info"><b>Form RTL Simpel (Pas 1 Halaman A4)</b> — Cukup isi &amp; tanda tangan peserta saja.</div>
+  <div class="t-btns">
+    <a class="btn" href="../Form_RTL_Pengimbasan_Digitalisasi_PID_AI.docx" download>⬇ Unduh Word (.docx)</a>
+    <button class="btn" onclick="resetForm()">↺ Kosongkan</button>
+    <button class="btn pri" onclick="window.print()">🖨 Cetak / Simpan PDF</button>
+  </div>
+</div>
+
+<div class="sheet" id="rtl-sheet">
+  <div class="doc-head">
+    <h1>RENCANA TINDAK LANJUT (RTL) PESERTA</h1>
+    <div class="sub">Pengimbasan Digitalisasi Pembelajaran: Pemanfaatan PID dengan AI</div>
+    <div class="meta">SMKN 1 Air Naningan &nbsp;|&nbsp; Kamis, 10 Desember 2026</div>
+  </div>
+
+  <h2>1. IDENTITAS PESERTA</h2>
+  <table>
+    <tr><td class="lbl">Nama Lengkap</td><td><input type="text"></td></tr>
+    <tr><td class="lbl">NIP / NUPTK (Opsional)</td><td><input type="text"></td></tr>
+    <tr><td class="lbl">Asal Sekolah &amp; Jenjang</td><td><input type="text"></td></tr>
+    <tr><td class="lbl">Mata Pelajaran / Kelas</td><td><input type="text"></td></tr>
+  </table>
+
+  <h2>2. KARYA YANG DISUSUN HARI INI</h2>
+  <table>
+    <tr>
+      <td class="lbl">Perangkat (centang)</td>
+      <td>
+        <div class="chk-line">
+          <label><input type="checkbox"> Analisis CP → TP/ATP</label>
+          <label><input type="checkbox"> RPM / Modul Ajar</label>
+          <label><input type="checkbox"> MPI Layar PID (.html)</label>
+        </div>
+      </td>
+    </tr>
+    <tr><td class="lbl">Topik / Materi Utama</td><td><input type="text"></td></tr>
+  </table>
+
+  <h2>3. RENCANA AKSI PASCAPELATIHAN</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:36px">No</th>
+        <th style="width:42%">Kegiatan Tindak Lanjut</th>
+        <th style="width:22%">Target Waktu</th>
+        <th>Sasaran / Bukti Kegiatan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;font-weight:700">1</td>
+        <td><b>Uji Coba di Kelas (Layar PID)</b><br>Mempraktikkan RPM &amp; MPI interaktif bersama siswa.</td>
+        <td><textarea rows="2"></textarea></td>
+        <td><textarea rows="2">Kelas: ......................
+Foto / catatan kelas</textarea></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">2</td>
+        <td><b>Refleksi &amp; Perbaikan Media</b><br>Menyempurnakan MPI/RPM sesuai respon siswa.</td>
+        <td><textarea rows="2"></textarea></td>
+        <td><textarea rows="2">MPI / RPM versi revisi</textarea></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">3</td>
+        <td><b>Pengimbasan ke Rekan Guru</b><br>Berbagi praktik baik AI &amp; PID di Kombel / sekolah.</td>
+        <td><textarea rows="2"></textarea></td>
+        <td><textarea rows="2">Rekan guru / Kombel
+Foto &amp; daftar hadir</textarea></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. CATATAN / RENCANA TAMBAHAN (OPSIONAL)</h2>
+  <table>
+    <tr><td><textarea rows="3"></textarea></td></tr>
+  </table>
+
+  <p class="commit">Saya berkomitmen melaksanakan rencana tindak lanjut di atas sebagai wujud penerapan pembelajaran digital di sekolah saya.</p>
+
+  <div class="sig-wrap">
+    <div class="sig-box">
+      <div><input type="text" class="sig-input" value="...................., 10 Desember 2026"></div>
+      <div style="font-weight:700;margin-top:2px">Peserta Pelatihan,</div>
+      <div class="sig-space"></div>
+      <div style="font-weight:700"><input type="text" class="sig-input" value="( ............................................... )"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function resetForm(){
+  document.querySelectorAll('#rtl-sheet input[type="text"], #rtl-sheet textarea').forEach(el=>el.value='');
+  document.querySelectorAll('#rtl-sheet input[type="checkbox"]').forEach(c=>c.checked=false);
+}
+</script>
+</body>
+</html>

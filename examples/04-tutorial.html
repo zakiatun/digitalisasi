@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Tutorial Interaktif (Step-by-Step) — Luas &amp; Keliling Persegi Panjang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-h:#E67600;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--ink);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:22px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:13px;font-weight:700;color:var(--soft)}
+.tools{display:flex;gap:8px}
+.tbtn{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);cursor:pointer}
+main{flex:1;max-width:1020px;width:100%;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{padding:12px;border-radius:16px;background:var(--white);border:1.5px solid var(--line);text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.st.done{background:var(--mint);border-color:var(--mint-b);color:#065F46}
+.st.cur{background:var(--peach);border-color:var(--orange);color:var(--orange-ink)}
+.card{background:var(--white);border:1.5px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 14px 36px rgba(13,12,12,.06);display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:center}
+@media(max-width:780px){.card{grid-template-columns:1fr}}
+.vis{background:var(--lav);border:1.5px solid var(--lav-b);border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:270px}
+.work{display:flex;flex-direction:column;gap:14px}
+.kicker{font-size:13px;font-weight:800;color:var(--orange-ink);text-transform:uppercase;letter-spacing:.8px}
+.work h2{font-family:var(--disp);font-size:30px;line-height:1.18}
+.work h2 i{color:var(--orange);font-style:italic}
+.desc{font-size:15.5px;color:var(--soft);line-height:1.5}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.cbtn{min-width:96px;height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--white);font:800 17px var(--sans);cursor:pointer;transition:.14s}
+.cbtn:hover{border-color:var(--orange);background:var(--peach)}
+.cbtn.ok{background:var(--mint);border-color:#12B76A;color:#065F46}
+.cbtn.no{background:#FEF3F2;border-color:#F04438;color:#912018}
+.hint-box{display:none;padding:12px 16px;border-radius:14px;background:var(--peach);border:1.5px solid var(--peach-b);font-size:14.5px;font-weight:600;color:var(--ink)}
+.hint-box.show{display:block}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.btn{height:48px;padding:0 22px;border-radius:999px;border:none;background:var(--orange);color:#fff;font:800 15px var(--sans);cursor:pointer}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.hbtn{height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);font:700 14px var(--sans);cursor:pointer}
+.msg{font-size:15px;font-weight:700;min-height:22px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">04 · TUTORIAL STEP-BY-STEP</span>
+    <div>
+      <h1>Panduan Bertahap: <i>Luas &amp; Keliling</i></h1>
+      <div class="meta">Contoh MPI Interaktif · Matematika Dasar · Selesaikan Tiap Langkah Sebelum Lanjut</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tbtn" id="btn-reset">↺ Ulang</button>
+    <button class="tbtn" id="btn-fs">⛶ Layar Penuh</button>
+  </div>
+</header>
+
+<main>
+  <div class="stepper" id="stepper"></div>
+  <div class="card">
+    <div class="vis">
+      <svg viewBox="0 0 320 220" width="100%">
+        <rect x="55" y="45" width="210" height="120" rx="6" fill="#FFE1BF" stroke="#0D0C0C" stroke-width="3"/>
+        <g stroke="#FF8800" stroke-width="1.2" opacity="0.55">
+          <line x1="90" y1="45" x2="90" y2="165"/><line x1="125" y1="45" x2="125" y2="165"/><line x1="160" y1="45" x2="160" y2="165"/>
+          <line x1="195" y1="45" x2="195" y2="165"/><line x1="230" y1="45" x2="230" y2="165"/>
+          <line x1="55" y1="85" x2="265" y2="85"/><line x1="55" y1="125" x2="265" y2="125"/>
+        </g>
+        <text x="160" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0D0C0C">Panjang (p) = 6 cm</text>
+        <text x="282" y="110" text-anchor="middle" font-size="18" font-weight="800" fill="#C95B00" transform="rotate(90 282 110)">Lebar (l) = 3 cm</text>
+        <text x="160" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#52525B">1 kotak = 1 cm × 1 cm</text>
+      </svg>
+    </div>
+
+    <div class="work">
+      <div class="kicker" id="kicker"></div>
+      <h2 id="title"></h2>
+      <p class="desc" id="desc"></p>
+      <div class="choices" id="choices"></div>
+      <div class="hint-box" id="hint"></div>
+      <div class="msg" id="msg"></div>
+      <div class="row">
+        <button class="hbtn" id="btn-hint">💡 Petunjuk (Hint)</button>
+        <button class="btn" id="btn-next" disabled>Lanjut Langkah Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const STEPS = [
+  { label:"1. Kenali Sisi", title:"Identifikasi <i>Panjang &amp; Lebar</i>", desc:"Lihat gambar persegi panjang di kiri. Berapakah nilai panjang (p) dan lebar (l) bangun tersebut?", opts:["p = 6 cm, l = 3 cm","p = 3 cm, l = 3 cm","p = 6 cm, l = 6 cm"], a:0, hint:"Sisi mendatar yang lebih panjang adalah p (6 cm), sisi tegak adalah l (3 cm)." },
+  { label:"2. Pilih Rumus Luas", title:"Tentukan <i>Rumus Luas</i>", desc:"Luas berarti banyaknya seluruh kotak satuan di dalam persegi panjang. Rumus manakah yang tepat?", opts:["p + l","p × l","2 × (p + l)"], a:1, hint:"Ada 6 kolom kotak ke samping dan 3 baris ke bawah, jadi kita kalikan p × l." },
+  { label:"3. Hitung Luas", title:"Hitung <i>Luas Bangun</i>", desc:"Sekarang masukkan p = 6 cm dan l = 3 cm ke dalam rumus Luas = p × l. Berapa hasilnya?", opts:["9 cm²","12 cm²","18 cm²"], a:2, hint:"Hitung 6 × 3 = 18 kotak satuan (cm²)." },
+  { label:"4. Hitung Keliling", title:"Tantangan Akhir: <i>Keliling</i>", desc:"Keliling adalah jumlah seluruh sisi pinggirnya: 2 × (p + l). Berapakah keliling persegi panjang ini?", opts:["18 cm","12 cm","24 cm"], a:0, hint:"Jumlahkan dulu p + l = 6 + 3 = 9, lalu kalikan 2 → 2 × 9 = 18 cm." }
+];
+let cur=0, solved=false;
+function render(){
+  solved=false;
+  const st=document.getElementById('stepper');
+  st.innerHTML=STEPS.map((s,i)=>`<div class="st ${i<cur?'done':(i===cur?'cur':'')}">${i<cur?'✓ ':''}${s.label}</div>`).join('');
+  const s=STEPS[cur];
+  document.getElementById('kicker').textContent=`LANGKAH ${cur+1} DARI ${STEPS.length}`;
+  document.getElementById('title').innerHTML=s.title;
+  document.getElementById('desc').textContent=s.desc;
+  document.getElementById('hint').textContent='💡 '+s.hint;
+  document.getElementById('hint').classList.remove('show');
+  document.getElementById('msg').textContent='';
+  const nxt=document.getElementById('btn-next');
+  nxt.disabled=true;
+  nxt.textContent=cur<STEPS.length-1?'Lanjut Langkah Berikutnya →':'Selesai & Ulangi 🎉';
+  const ch=document.getElementById('choices'); ch.innerHTML='';
+  s.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='cbtn'; b.textContent=o;
+    b.onclick=()=>{
+      document.querySelectorAll('.cbtn').forEach(x=>x.classList.remove('ok','no'));
+      if(i===s.a){
+        b.classList.add('ok'); solved=true; nxt.disabled=false;
+        document.getElementById('msg').style.color='#065F46';
+        document.getElementById('msg').textContent='✅ Tepat! Langkah ini selesai — silakan klik tombol Lanjut.';
+      } else {
+        b.classList.add('no');
+        document.getElementById('msg').style.color='#912018';
+        document.getElementById('msg').textContent='❌ Belum pas, coba lagi atau buka tombol Petunjuk (Hint).';
+      }
+    };
+    ch.appendChild(b);
+  });
+}
+document.getElementById('btn-hint').onclick=()=>document.getElementById('hint').classList.toggle('show');
+document.getElementById('btn-next').onclick=()=>{ if(cur<STEPS.length-1){ cur++; render(); } else { cur=0; render(); } };
+document.getElementById('btn-reset').onclick=()=>{ cur=0; render(); };
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+render();
+</script>
+</body>
+</html>

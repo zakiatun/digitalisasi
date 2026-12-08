@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Latihan Soal / Drill Interaktif — Pecahan &amp; Persen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-h:#E67600;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(13,12,12,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,12,12,.04) 1px,transparent 1px);background-size:48px 48px;display:flex;flex-direction:column}
+header{background:var(--white);border-bottom:1.5px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.brand h1{font-family:var(--disp);font-size:22px}
+.brand h1 i{color:var(--orange);font-style:italic}
+.meta{font-size:13px;font-weight:700;color:var(--soft)}
+.tools{display:flex;gap:8px}
+.tbtn{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);cursor:pointer}
+main{flex:1;max-width:920px;width:100%;margin:0 auto;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lvls{display:flex;gap:8px;flex-wrap:wrap}
+.lbtn{height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13.5px var(--sans);cursor:pointer}
+.lbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stat{background:var(--mint);border:1.5px solid var(--mint-b);color:#065F46;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.card{background:var(--white);border:1.5px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 14px 36px rgba(13,12,12,.06);display:flex;flex-direction:column;gap:18px}
+.q-head{display:flex;justify-content:space-between;align-items:center}
+.lvl-tag{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--peach);color:var(--orange-ink);border:1px solid var(--peach-b)}
+.q-txt{font-family:var(--disp);font-size:clamp(22px,3vw,30px);line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{min-height:58px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:700 17px var(--sans);cursor:pointer;text-align:left;transition:.14s}
+.opt:hover:not(:disabled){border-color:var(--orange);background:var(--peach)}
+.opt.ok{background:var(--mint);border-color:#12B76A;color:#065F46}
+.opt.no{background:#FEF3F2;border-color:#F04438;color:#912018}
+.box-info{display:none;padding:14px 18px;border-radius:16px;font-size:15px;line-height:1.45;font-weight:600}
+.box-info.show{display:block}
+.box-hint{background:var(--lav);border:1.5px solid var(--lav-b);color:var(--ink)}
+.box-exp{background:var(--peach);border:1.5px solid var(--peach-b);color:var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{height:46px;padding:0 22px;border-radius:999px;border:none;background:var(--orange);color:#fff;font:800 15px var(--sans);cursor:pointer}
+.btn.sec{background:var(--white);color:var(--ink);border:1.5px solid var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">05 · LATIHAN / DRILL</span>
+    <div>
+      <h1>Drill Cepat: <i>Pecahan &amp; Persen</i></h1>
+      <div class="meta">Contoh MPI Interaktif · Matematika Sehari-hari · Berjenjang + Ulangi Soal Salah</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tbtn" id="btn-reset">↺ Reset</button>
+    <button class="tbtn" id="btn-fs">⛶ Layar Penuh</button>
+  </div>
+</header>
+
+<main>
+  <div class="bar">
+    <div class="lvls" id="lvls">
+      <button class="lbtn on" data-l="Semua">Semua (6)</button>
+      <button class="lbtn" data-l="Mudah">Mudah</button>
+      <button class="lbtn" data-l="Sedang">Sedang</button>
+      <button class="lbtn" data-l="HOTS">HOTS</button>
+    </div>
+    <div class="stat" id="stat">Akurasi: 0% (0/0)</div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="q-head">
+      <span id="q-pos" style="font-weight:800;color:var(--soft);font-size:14px">Soal 1 dari 6</span>
+      <span class="lvl-tag" id="q-lvl">Mudah</span>
+    </div>
+    <div class="q-txt" id="q-txt"></div>
+    <div class="opts" id="opts"></div>
+    <div class="box-info box-hint" id="hint"></div>
+    <div class="box-info box-exp" id="exp"></div>
+    <div class="foot">
+      <button class="btn sec" id="btn-hint">💡 Petunjuk</button>
+      <button class="btn" id="btn-next" style="display:none">Soal Berikutnya →</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const BANK = [
+  { id:1, lvl:'Mudah', q:'Bentuk persen dari pecahan 1/2 adalah...', o:['25%','50%','75%','20%'], a:1, hint:'Kalikan 1/2 dengan 100%.', exp:'1/2 × 100% = 50% (setengah dari keseluruhan).' },
+  { id:2, lvl:'Mudah', q:'Sebuah pizza dipotong 4 bagian sama besar. Jika 1 potong dimakan, berapa persen pizza yang dimakan?', o:['25%','40%','10%','50%'], a:0, hint:'1 dari 4 bagian berarti 1/4.', exp:'1/4 × 100% = 25%.' },
+  { id:3, lvl:'Sedang', q:'Harga buku Rp40.000 mendapat diskon 25%. Berapa besar potongan harganya?', o:['Rp5.000','Rp8.000','Rp10.000','Rp15.000'], a:2, hint:'25% sama dengan 1/4 bagian dari Rp40.000.', exp:'25% × Rp40.000 = 1/4 × Rp40.000 = Rp10.000.' },
+  { id:4, lvl:'Sedang', q:'Di kelas ada 20 siswa. Sebanyak 60% siswa membawa bekal. Berapa orang yang membawa bekal?', o:['10 siswa','12 siswa','14 siswa','16 siswa'], a:1, hint:'Hitung 60/100 × 20.', exp:'(60 × 20) / 100 = 12 siswa.' },
+  { id:5, lvl:'HOTS', q:'Sebuah tas Rp100.000 didiskon 20%, lalu dibayar dengan uang Rp100.000. Berapa uang kembaliannya?', o:['Rp20.000','Rp80.000','Rp10.000','Rp25.000'], a:0, hint:'Cari harga setelah diskon dulu, lalu kurangkan dari Rp100.000.', exp:'Diskon 20% = Rp20.000 → harga bayar Rp80.000 → kembalian Rp20.000.' },
+  { id:6, lvl:'HOTS', q:'Toko A memberi diskon 50% dari Rp80.000. Toko B menjual barang sama seharga Rp45.000. Mana yang lebih hemat?', o:['Toko A (lebih hemat Rp5.000)','Toko B (lebih hemat Rp5.000)','Keduanya sama','Toko A (lebih hemat Rp10.000)'], a:0, hint:'Hitung harga Toko A setelah diskon 50%, lalu bandingkan dengan Rp45.000.', exp:'Toko A: 50% × Rp80.000 = Rp40.000. Lebih hemat Rp5.000 dibanding Toko B (Rp45.000).' }
+];
+let queue=[...BANK], idx=0, right=0, total=0, wrongSet=[];
+function updateStat(){
+  const pct=total?Math.round(right/total*100):0;
+  document.getElementById('stat').textContent=`Akurasi: ${pct}% (${right}/${total})`;
+}
+function render(){
+  if(idx>=queue.length){ return showSummary(); }
+  const item=queue[idx];
+  document.getElementById('q-pos').textContent=`Soal ${idx+1} dari ${queue.length}`;
+  document.getElementById('q-lvl').textContent=item.lvl;
+  document.getElementById('q-txt').textContent=item.q;
+  document.getElementById('hint').className='box-info box-hint';
+  document.getElementById('hint').textContent='💡 '+item.hint;
+  document.getElementById('exp').className='box-info box-exp';
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('btn-hint').style.display='inline-block';
+  const opts=document.getElementById('opts'); opts.innerHTML='';
+  item.o.forEach((t,i)=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=t;
+    b.onclick=()=>answer(i,item);
+    opts.appendChild(b);
+  });
+}
+function answer(i,item){
+  total++;
+  const ok=(i===item.a);
+  if(ok) right++; else if(!wrongSet.find(x=>x.id===item.id)) wrongSet.push(item);
+  updateStat();
+  document.querySelectorAll('.opt').forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===item.a) b.classList.add('ok');
+    else if(bi===i) b.classList.add('no');
+  });
+  const ex=document.getElementById('exp');
+  ex.className='box-info box-exp show';
+  ex.innerHTML=(ok?'<b>✅ Tepat!</b> ':'<b>❌ Perlu dicermati:</b> ')+item.exp;
+  document.getElementById('btn-next').style.display='inline-block';
+  document.getElementById('btn-next').textContent=idx<queue.length-1?'Soal Berikutnya →':'Lihat Ringkasan';
+}
+function showSummary(){
+  const pct=total?Math.round(right/total*100):0;
+  document.getElementById('q-pos').textContent='Sesi Latihan Selesai';
+  document.getElementById('q-lvl').textContent=`Akurasi ${pct}%`;
+  document.getElementById('q-txt').innerHTML=wrongSet.length
+    ?`Ada <i>${wrongSet.length} soal</i> yang masih keliru. Ayo ulangi khusus soal yang salah sampai tuntas!`
+    :`Luar biasa! Semua soal terjawab tuntas dengan sangat baik.`;
+  document.getElementById('opts').innerHTML='';
+  document.getElementById('hint').className='box-info box-hint';
+  document.getElementById('exp').className='box-info box-exp';
+  document.getElementById('btn-hint').style.display='none';
+  const nxt=document.getElementById('btn-next');
+  nxt.style.display='inline-block';
+  if(wrongSet.length){
+    nxt.textContent=`↺ Ulangi ${wrongSet.length} Soal yang Salah`;
+    nxt.onclick=()=>{ queue=[...wrongSet]; wrongSet=[]; idx=0; nxt.onclick=nextStep; render(); };
+  } else {
+    nxt.textContent='↺ Latihan Lagi dari Awal';
+    nxt.onclick=()=>{ resetAll('Semua'); };
+  }
+}
+function nextStep(){ idx++; render(); }
+document.getElementById('btn-next').onclick=nextStep;
+document.getElementById('btn-hint').onclick=()=>document.getElementById('hint').classList.toggle('show');
+function resetAll(lvl){
+  queue=lvl==='Semua'?[...BANK]:BANK.filter(x=>x.lvl===lvl);
+  idx=0; right=0; total=0; wrongSet=[];
+  document.getElementById('btn-next').onclick=nextStep;
+  updateStat(); render();
+}
+document.querySelectorAll('.lbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.lbtn').forEach(x=>x.classList.toggle('on',x===b));
+  resetAll(b.dataset.l);
+});
+document.getElementById('btn-reset').onclick=()=>{ document.querySelector('.lbtn[data-l="Semua"]').click(); };
+document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+render();
+</script>
+</body>
+</html>
