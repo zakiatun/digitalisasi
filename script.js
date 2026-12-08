@@ -9,9 +9,9 @@ const NOTES = {
   "berteman": "Validasi kondisi peserta yang beragam: bagi yang baru kenal AI, tidak perlu takut karena cukup pakai bahasa sehari-hari. Bagi yang sudah mahir, AI menjadi akselerator untuk menyiapkan simulasi kejuruan SMK atau eksplorasi konsep SMA dengan jauh lebih cepat.",
   "pid": "Ajak guru merefleksikan penggunaan PID di sekolah masing-masing. Sayang sekali jika layar sentuh besar PID hanya dipakai menayangkan PPT statis. Dengan MPI buatan sendiri lewat AI, siswa bisa maju menyentuh layar, menggeser komponen, dan mendapat umpan balik instan.",
   "ekosistem": "Jelaskan bahwa ketiga AI (Gemini, ChatGPT, dan Claude) semuanya memiliki versi gratis yang sangat mumpuni. Gemini dan ChatGPT sangat luwes untuk membedah CP BSKAP, merumuskan materi kontekstual sesuai karakter siswa, dan menyusun RPM. Sementara untuk merender MPI berbasis web (HTML), peserta bisa memakai Claude (Artifacts), Gemini (Canvas), atau ChatGPT (Canvas).",
-  "racik-cp": "Langkah awal sebelum membuat RPM: ajak peserta menyalin kutipan CP dari BSKAP, memasukkan latar belakang siswa/kondisi sekolah, lalu memilih format dokumen unduhan (.docx atau .pdf). Klik Salin Prompt CP → TP/ATP dan tempel di Gemini, ChatGPT, atau Claude agar AI menghasilkan dokumen lengkap Analisis Materi Esensial, TP, dan ATP siap unduh — bukan sekadar teks di chat.",
-  "racik-rpm": "Demonstrasikan slide interaktif ini! Pilih format file unduhan (.docx atau .pdf) sesuai kebutuhan guru agar AI langsung menghasilkan berkas siap unduh, bukan sekadar teks di chat. Di Gemini bisa memakai Canvas lalu Ekspor ke Dokumen/PDF, sedangkan di ChatGPT dan Claude (pastikan Code Execution aktif) AI akan langsung memberikan tautan unduh file .docx atau .pdf.",
-  "racik-mpi": "Lanjutkan dari 1 TP yang sama pada praktik sebelumnya. Pilih jenis aktivitas PID (misal simulasi seret-lepas atau kuis kelompok), salin prompt-nya, lalu tempel di Claude (Artifact) atau Gemini (Canvas) untuk langsung menghasilkan MPI berbasis web.",
+  "racik-cp": "Tahap 1: ajak peserta menyalin kutipan CP BSKAP, mengisi konteks sekolah serta data penyusun & Kepala Sekolah, lalu memilih format Word/PDF. Hasil akhirnya adalah Dokumen Utuh Analisis Materi Esensial, TP & ATP siap cetak — dari dokumen inilah guru memilih 1 TP untuk diolah pada tahap RPM berikutnya.",
+  "racik-rpm": "Tahap 2: ambil 1 TP dari Dokumen Analisis CP/TP/ATP tadi dan tempel di sini! Data sekolah, penyusun, dan Kepala Sekolah otomatis sudah tersinkron. Hasil akhirnya adalah Dokumen Utuh RPM/Modul Ajar lengkap dengan LKPD & rubrik penilaian siap cetak (.docx/.pdf) yang akan menjadi dasar pembuatan MPI.",
+  "racik-mpi": "Tahap 3: unggah/lampirkan file Dokumen RPM (.docx/.pdf) hasil Tahap 2 langsung ke chat Claude, Gemini, atau ChatGPT, lalu tempel prompt ini! AI akan membaca isi dokumen RPM tersebut dan membangun MPI berbasis HTML yang 100% selaras dengan TP, materi, aktivitas PID, dan asesmen di dalam RPM.",
   "demo-uji": "Ajak peserta menguji langsung MPI mereka seolah-olah menjadi murid yang menyentuh layar PID. Jika huruf kurang besar atau tombol terlalu rapat, gunakan tombol Salin Prompt Revisi PID untuk memperbaikinya dalam sekali pesan.",
   "unggah-rtl": "Arahkan peserta memindai QR Code atau membuka tautan Google Drive untuk mengunggah file RPM dan MPI hasil karya hari ini. Bagikan lembar Form RTL cetak untuk diisi tulis tangan dan ditandatangani sebagai komitmen implementasi di sekolah masing-masing.",
   "penutup": "Ucapkan terima kasih dan buka sesi diskusi/foto bersama. Ingatkan kontak IG @za.kiatun dan WA 0812-7379-0050 jika bapak/ibu guru ingin berdiskusi lanjutan setelah pengimbasan."
@@ -164,7 +164,10 @@ const CP_DEF = {
   'cp-konteks': 'Sekolah di daerah perkebunan/pertanian Tanggamus, sebagian besar siswa mengakses internet lewat HP, tingkat literasi/numerasi beragam, dan menyukai studi kasus nyata di sekitar mereka.',
   'cp-jumlah': '1 Tujuan Pembelajaran (TP) utama beserta posisinya dalam Alur Tujuan Pembelajaran (ATP) siap pakai untuk 1 pertemuan/RPM',
   'cp-fokus': 'mengaitkan materi dengan potensi daerah, kearifan lokal, dan dunia kerja/industri sekitar',
-  'cp-file': 'dokumen Microsoft Word (.docx) siap unduh dan siap edit'
+  'cp-file': 'dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak',
+  'cp-sekolah': '',
+  'cp-penulis': '',
+  'cp-ks': ''
 };
 
 const RPM_DEF = {
@@ -173,12 +176,16 @@ const RPM_DEF = {
   'rpm-tp': 'Peserta didik mampu menganalisis struktur jaringan lokal dan menerapkan konfigurasi dasar dengan tepat.',
   'rpm-waktu': '2 JP (2 x 45 menit)',
   'rpm-model': 'Pembelajaran Mendalam (Deep Learning: Berkesadaran, Bermakna, Menggembirakan)',
-  'rpm-file': 'dokumen Microsoft Word (.docx) siap unduh dan siap edit'
+  'rpm-file': 'dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak',
+  'rpm-sekolah': '',
+  'rpm-penulis': '',
+  'rpm-ks': ''
 };
 
 const MPI_DEF = {
   'mpi-ai': 'Claude (buat dalam bentuk Artifact HTML tunggal)',
   'mpi-bentuk': 'simulasi interaktif & seret-lepas (drag-and-drop / tap-to-place)',
+  'mpi-sumber': 'lampir',
   'mpi-rpm-ref': 'RPM SMK Kelas X (Fase E) · Rekayasa Perangkat Lunak / Informatika — TP: Peserta didik mampu menganalisis struktur jaringan lokal dan menerapkan konfigurasi dasar dengan tepat. Model PBL (2 JP): eksplorasi konsep di PID, praktik kelompok menyentuh layar menyusun skema LAN & IP, lalu kuis formatif dan LKPD.',
   'mpi-tema': 'Nuansa modern kontras tinggi, mengacu tepat pada langkah RPM & LKPD, tombol besar ramah layar sentuh PID'
 };
@@ -232,28 +239,59 @@ function loadFormState() {
   } catch (e) {}
 }
 
+/* ---------- Standar Format Dokumen Word / PDF Utuh Siap Cetak (Clean, Stylish & Ink-Friendly) ---------- */
+function buildDocFormatSpec(fileFormat, docName, meta) {
+  const sekolah = meta.sekolah || '[Nama Satuan Pendidikan]';
+  const penulis = meta.penulis || '[Nama Guru Penyusun & NIP/NUPTK]';
+  const ks = meta.ks || '[Nama Kepala Sekolah & NIP]';
+
+  return (
+    `PENTING — FORMAT KELUARAN DOKUMEN UTUH SIAP CETAK:\n` +
+    `Jangan hanya menuliskan ringkasan atau isi di kolom chat! Langsung buatkan dan hasilkan tautan unduhan berupa ${fileFormat} sebagai "${docName}" yang UTUH, LENGKAP, dan LANGSUNG SIAP DICETAK guru (atau ekspor lewat fitur Canvas/Code Execution) dengan ketentuan wajib berikut:\n` +
+    `- Kertas & Orientasi: Ukuran A4 Portrait dengan margin standar rapi (2,5 cm di semua sisi).\n` +
+    `- Tipografi: Gunakan font formal standar dokumen sekolah yaitu Times New Roman, ukuran teks isi 12 pt (12px standar dokumen), dan judul/subjudul 14 pt tebal dengan spasi rapi (1,15–1,5).\n` +
+    `- Desain Stylish, Clean & Ink-Friendly: Tetap hemat tinta cetak namun tampil elegan dan modern — dominan latar putih bersih dengan teks hitam pekat, garis aksen tipis/ganda di bawah judul & subbab, shading header tabel sangat lembut/tipis (abu-abu atau biru muda 5–10%), garis batas tabel halus, serta ruang kosong (whitespace) yang lega. Hindari blok latar warna gelap penuh agar tetap hemat tinta dan estetik saat dicetak hitam-putih maupun warna.\n` +
+    `- Kebersihan & Kerapian File (WAJIB): File harus 100% rapi siap cetak tanpa ada satu pun tag HTML (<br>, <b>, <p>, <ul>, dll.) atau tanda Markdown mentah (**, ###, ---) yang nyangkut di dalam paragraf maupun sel tabel! Gunakan format asli dokumen (tebal/miring, daftar bernomor/poin, baris baru/paragraf, dan tabel native), jaga agar tabel dan blok tanda tangan tidak terpotong canggung antarhalaman.\n` +
+    `- Info Penyusun (Bagian Awal): Sertakan tabel identitas dokumen & penyusun yang rapi berisi Satuan Pendidikan: ${sekolah}, Guru Penyusun: ${penulis}, Mata Pelajaran, Jenjang/Fase, dan Tahun Pelajaran.\n` +
+    `- Blok Pengesahan / TTD (Bagian Akhir): Wajib sertakan blok tanda tangan 2 kolom yang sejajar — sisi kiri "Mengetahui, Kepala Sekolah" (ruang TTD, ${ks}) dan sisi kanan "[Tempat, Tanggal]" + "Guru Mata Pelajaran / Penyusun" (ruang TTD, ${penulis}).`
+  );
+}
+
+/* Sinkronkan otomatis data Sekolah, Penyusun & Kepala Sekolah antar Slide CP dan RPM */
+document.querySelectorAll('[data-sync]').forEach(el => {
+  el.addEventListener('input', () => {
+    const key = el.dataset.sync;
+    document.querySelectorAll(`[data-sync="${key}"]`).forEach(other => {
+      if (other !== el) other.value = el.value;
+    });
+    buildCpPrompt();
+    buildRpmPrompt();
+    saveFormState();
+  });
+});
+
 /* ---------- Racik Prompt CP BSKAP -> Dokumen Analisis Materi Esensial, TP & ATP ---------- */
 function buildCpPrompt() {
   const g = id => document.getElementById(id).value.trim();
-  const fileFormat = g('cp-file');
-  const formatInstruksi = fileFormat === 'chat'
-    ? `FORMAT KELUARAN:\nSajikan hasil analisis secara rapi menggunakan tabel terstruktur langsung di kolom chat agar mudah dibaca dan disalin ke perangkat ajar.`
-    : `PENTING — FORMAT KELUARAN:\n` +
-      `Jangan hanya menuliskan hasil analisis di kolom chat! Langsung buatkan dan hasilkan tautan unduhan berupa ${fileFormat} sebagai "Dokumen Analisis Materi Esensial, TP, dan ATP" dengan tata letak profesional, kop/identitas dokumen, tabel pemetaan terstruktur (CP → Kompetensi & Materi Esensial → Konteks Lokal → Rumusan TP → Alur Tujuan Pembelajaran/ATP & Alokasi JP), margin standar A4, kolom pengesahan guru & kepala sekolah, dan siap digunakan guru (atau ekspor lewat fitur Canvas/Code Execution).`;
+  const formatInstruksi = buildDocFormatSpec(g('cp-file'), 'Dokumen Analisis Materi Esensial, TP, dan ATP', {
+    sekolah: g('cp-sekolah'),
+    penulis: g('cp-penulis'),
+    ks: g('cp-ks')
+  });
 
   document.getElementById('cp-out').textContent =
     `Berperanlah sebagai pengembang kurikulum dan guru profesional jenjang ${g('cp-jenjang')}.\n` +
     `Gunakan acuan resmi Capaian Pembelajaran (CP) Keputusan Kepala BSKAP No. 046 Tahun 2025 pada tautan berikut: https://bpmpbabel.kemendikdasmen.go.id/PPID/wp-content/uploads/2025/07/KepKaBSKAP-046_2025-ttg-CP.pdf\n` +
-    `Susunkan Dokumen Analisis Materi Esensial, Tujuan Pembelajaran (TP), dan Alur Tujuan Pembelajaran (ATP) yang selaras dengan kondisi nyata sekolah kami:\n` +
+    `Susunkan DOKUMEN UTUH SIAP CETAK "Analisis Materi Esensial, Tujuan Pembelajaran (TP), dan Alur Tujuan Pembelajaran (ATP)" yang selaras dengan kondisi nyata sekolah kami:\n` +
     `- Mata Pelajaran / Konsentrasi: ${g('cp-mapel') || '[Mata Pelajaran]'}\n` +
     `- Kutipan / Elemen CP BSKAP: "${g('cp-teks') || '[Tempel kutipan CP dari dokumen KepKa BSKAP 046/2025]'}"\n` +
     `- Latar Belakang Siswa & Kondisi Sekolah: ${g('cp-konteks') || '[Tuliskan kondisi siswa/daerah sekolah]'}\n` +
     `- Fokus Kontekstualisasi: ${g('cp-fokus')}\n\n` +
-    `Komponen wajib di dalam dokumen:\n` +
+    `Komponen wajib di dalam dokumen utuh ini:\n` +
     `1. Identitas dokumen & pemetaan kompetensi inti serta Materi Esensial (konsep utama yang wajib dikuasai siswa) berdasarkan KepKa BSKAP No. 046 Tahun 2025.\n` +
     `2. Analisis materi kontekstual, kearifan lokal, dan contoh studi kasus nyata yang dekat dengan latar belakang siswa kami.\n` +
-    `3. Rumusan ${g('cp-jumlah')} yang operasional, terukur (memuat kompetensi + lingkup materi), dan siap dijadikan dasar pembuatan Rencana Pembelajaran Mendalam (RPM) serta Media Pembelajaran Interaktif (MPI).\n` +
-    `4. Tabel Alur Tujuan Pembelajaran (ATP) berurutan dari mudah ke kompleks (memuat Kode TP, Rumusan TP, Materi Esensial Kontekstual, Perkiraan Alokasi Waktu/JP, dan Ide Aktivitas PID).\n\n` +
+    `3. Rumusan ${g('cp-jumlah')} yang spesifik, operasional, terukur (memuat kompetensi + lingkup materi), serta diberi Kode TP yang jelas agar guru dapat langsung memilih dan menyalin 1 TP dari dokumen ini untuk menyusun Rencana Pembelajaran Mendalam (RPM) pada tahap berikutnya.\n` +
+    `4. Tabel Alur Tujuan Pembelajaran (ATP) lengkap & berurutan dari mudah ke kompleks (memuat Kode TP, Rumusan TP, Materi Esensial Kontekstual, Perkiraan Alokasi Waktu/JP, dan Ide Aktivitas PID).\n\n` +
     formatInstruksi;
 }
 
@@ -261,10 +299,14 @@ document.getElementById('cp-form').addEventListener('input', () => { buildCpProm
 document.getElementById('cp-form').addEventListener('change', () => { buildCpPrompt(); saveFormState(); });
 document.getElementById('cp-form').addEventListener('submit', e => e.preventDefault());
 document.getElementById('cp-reset').addEventListener('click', () => {
-  for (const k in CP_DEF) document.getElementById(k).value = CP_DEF[k];
+  for (const k in CP_DEF) {
+    if (!['cp-sekolah', 'cp-penulis', 'cp-ks'].includes(k)) {
+      document.getElementById(k).value = CP_DEF[k];
+    }
+  }
   buildCpPrompt();
   saveFormState();
-  toast('Isian Analisis CP → TP/ATP dikembalikan ke contoh awal');
+  toast('Isian Analisis CP → TP/ATP dikembalikan ke contoh awal (data penyusun & KS tetap disimpan)');
 });
 document.getElementById('cp-to-rpm').addEventListener('click', () => {
   document.getElementById('rpm-jenjang').value = document.getElementById('cp-jenjang').value;
@@ -280,43 +322,55 @@ function buildRpmPrompt() {
   const g = id => document.getElementById(id).value.trim();
   const pids = [...document.querySelectorAll('input[name="rpmpid"]:checked')].map(c => c.value);
   const pidTxt = pids.length ? pids.join(', ') : 'pemanfaatan layar interaktif digital di kelas';
+  const formatInstruksi = buildDocFormatSpec(g('rpm-file'), 'Rencana Pembelajaran Mendalam (RPM) / Modul Ajar', {
+    sekolah: g('rpm-sekolah'),
+    penulis: g('rpm-penulis'),
+    ks: g('rpm-ks')
+  });
+
   document.getElementById('rpm-out').textContent =
     `Berperanlah sebagai ahli perancang kurikulum dan perangkat pembelajaran untuk ${g('rpm-jenjang')} mengacu pada KepKa BSKAP No. 046 Tahun 2025 (https://bpmpbabel.kemendikdasmen.go.id/PPID/wp-content/uploads/2025/07/KepKaBSKAP-046_2025-ttg-CP.pdf).\n` +
-    `Buatkan Rencana Pembelajaran Mendalam (RPM) / Modul Ajar lengkap untuk 1 Tujuan Pembelajaran (TP) berikut:\n` +
+    `Susunkan DOKUMEN UTUH SIAP CETAK "Rencana Pembelajaran Mendalam (RPM) / Modul Ajar" lengkap berdasarkan 1 Tujuan Pembelajaran (TP) hasil analisis CP/TP/ATP berikut:\n` +
     `- Mata Pelajaran: ${g('rpm-mapel') || '[Mata Pelajaran]'}\n` +
-    `- Tujuan Pembelajaran (1 TP): ${g('rpm-tp') || '[Tuliskan 1 TP]'}\n` +
+    `- Tujuan Pembelajaran (1 TP Pilihan): ${g('rpm-tp') || '[Tempel 1 TP dari Dokumen Analisis CP/TP/ATP]'}\n` +
     `- Alokasi Waktu: ${g('rpm-waktu') || '2 JP'}\n` +
     `- Pendekatan/Model: ${g('rpm-model')}\n` +
     `- Pemanfaatan Perangkat Interaktif Digital (PID): ${pidTxt}\n\n` +
-    `Komponen wajib di dalam dokumen:\n` +
-    `1. Identitas modul, pemahaman bermakna, dan pertanyaan pemantik.\n` +
-    `2. Langkah pembelajaran (Pendahuluan, Inti, Penutup) yang mengintegrasikan aktivitas siswa menyentuh dan berinteraksi langsung dengan Media Pembelajaran Interaktif (MPI) di layar PID.\n` +
-    `3. Asesmen formatif, rubrik penilaian berbentuk tabel rapi, dan lembar aktivitas murid (LKPD) untuk jenjang ${g('rpm-jenjang')}.\n\n` +
-    `PENTING — FORMAT KELUARAN:\n` +
-    `Jangan hanya menuliskan isi modul di kolom chat! Langsung buatkan dan hasilkan tautan unduhan berupa ${g('rpm-file')} dengan tata letak profesional, tabel terstruktur, margin standar A4, dan siap digunakan guru (atau ekspor lewat fitur Canvas/Code Execution).`;
+    `Komponen wajib di dalam dokumen utuh ini (tulis lengkap, bukan kerangka/ringkasan):\n` +
+    `1. Identitas modul & penyusun, Dimensi Profil Lulusan, pemahaman bermakna, pertanyaan pemantik, dan ringkasan materi ajar esensial yang kontekstual.\n` +
+    `2. Langkah pembelajaran rinci (Pendahuluan, Kegiatan Inti, Penutup & Refleksi) beserta skenario konkret aktivitas siswa menyentuh dan berinteraksi langsung dengan Media Pembelajaran Interaktif (MPI) di layar PID.\n` +
+    `3. Asesmen formatif lengkap (butir soal + kunci jawaban/pembahasan), rubrik penilaian berbentuk tabel rapi, dan Lembar Kerja Peserta Didik (LKPD) utuh siap cetak untuk jenjang ${g('rpm-jenjang')}.\n` +
+    `4. Pastikan materi inti, skenario aktivitas PID, dan soal formatif tertulis jelas dan konsisten karena dokumen RPM utuh ini akan langsung diolah menjadi Media Pembelajaran Interaktif (MPI) berbasis web pada tahap berikutnya.\n\n` +
+    formatInstruksi;
 }
 
 document.getElementById('rpm-form').addEventListener('input', () => { buildRpmPrompt(); saveFormState(); });
 document.getElementById('rpm-form').addEventListener('change', () => { buildRpmPrompt(); saveFormState(); });
 document.getElementById('rpm-form').addEventListener('submit', e => e.preventDefault());
 document.getElementById('rpm-reset').addEventListener('click', () => {
-  for (const k in RPM_DEF) document.getElementById(k).value = RPM_DEF[k];
+  for (const k in RPM_DEF) {
+    if (!['rpm-sekolah', 'rpm-penulis', 'rpm-ks'].includes(k)) {
+      document.getElementById(k).value = RPM_DEF[k];
+    }
+  }
   document.querySelectorAll('input[name="rpmpid"]').forEach(c => { c.checked = true; });
   buildRpmPrompt();
   saveFormState();
-  toast('Isian RPM dikembalikan ke contoh awal');
+  toast('Isian RPM dikembalikan ke contoh awal (data penyusun & KS tetap disimpan)');
 });
 document.getElementById('rpm-to-mpi').addEventListener('click', () => {
   const g = id => document.getElementById(id).value.trim();
   const pids = [...document.querySelectorAll('input[name="rpmpid"]:checked')].map(c => c.value);
   const pidTxt = pids.length ? pids.join(', ') : 'aktivitas interaktif di layar PID';
+  const idParts = [g('rpm-sekolah'), g('rpm-penulis')].filter(Boolean).join(' · ');
+  const idPrefix = idParts ? `${idParts} | ` : '';
   document.getElementById('mpi-rpm-ref').value =
-    `RPM ${g('rpm-jenjang')} · ${g('rpm-mapel') || '[Mata Pelajaran]'} — TP: ${g('rpm-tp') || '[1 TP]'}. ` +
+    `${idPrefix}RPM ${g('rpm-jenjang')} · ${g('rpm-mapel') || '[Mata Pelajaran]'} — TP: ${g('rpm-tp') || '[1 TP]'}. ` +
     `Pendekatan ${g('rpm-model')} (${g('rpm-waktu') || '2 JP'}): ${pidTxt}, dilengkapi asesmen formatif dan LKPD.`;
   buildMpiPrompt();
   saveFormState();
   go('racik-mpi');
-  toast('Ringkasan RPM otomatis diteruskan ke form MPI');
+  toast('Ringkasan RPM diteruskan ke MPI — unggah file RPM Anda di chat AI agar 100% selaras');
 });
 
 /* ---------- Racik Prompt MPI ---------- */
@@ -324,19 +378,30 @@ function buildMpiPrompt() {
   const g = id => document.getElementById(id).value.trim();
   const fits = [...document.querySelectorAll('input[name="mpifit"]:checked')].map(c => c.value);
   const fitTxt = fits.length ? fits.join('; ') : 'umpan balik langsung dan tombol navigasi jelas';
+  const sumber = g('mpi-sumber');
+  const rpmRef = g('mpi-rpm-ref');
+  const sumberInstruksi = sumber === 'lampir'
+    ? `Saya melampirkan file DOKUMEN RPM (.docx / .pdf) hasil penyusunan pada tahap sebelumnya pada pesan ini.\n` +
+      `Baca seluruh isi dokumen RPM terlampir secara teliti, lalu olah menjadi Media Pembelajaran Interaktif (MPI) untuk digunakan guru dan siswa di kelas yang 100% SESUAI dengan isi RPM tersebut.` +
+      (rpmRef ? `\n\nCatatan ringkasan / penekanan dari RPM:\n"""\n${rpmRef}\n"""` : '')
+    : `Olah isi Rencana Pembelajaran Mendalam (RPM) berikut menjadi Media Pembelajaran Interaktif (MPI) untuk kelas yang 100% SESUAI dengan isi RPM tersebut:\n"""\n${rpmRef || '[Tempel isi lengkap/ringkasan RPM: identitas, 1 TP, materi inti, skenario aktivitas PID, asesmen formatif & LKPD]'}\n"""`;
+
   document.getElementById('mpi-out').textContent =
     `Kamu adalah pengembang Media Pembelajaran Interaktif (MPI) berbasis web dan desainer UI/UX pendidikan.\n` +
-    `Buatkan MPI yang merujuk langsung dan selaras 100% dengan Rencana Pembelajaran Mendalam (RPM) yang sudah kami susun pada tahap sebelumnya:\n` +
-    `"""\n${g('mpi-rpm-ref') || '[Tempel ringkasan/isi RPM: identitas, 1 TP, alur kegiatan inti PID, dan asesmen/LKPD]'}\n"""\n\n` +
+    `${sumberInstruksi}\n\n` +
     `- Target keluaran: ${g('mpi-ai')}.\n` +
     `- Bentuk Aktivitas Utama di PID: ${g('mpi-bentuk')}.\n` +
     `- Arahan Visual & Keselarasan RPM: ${g('mpi-tema') || 'selaras dengan langkah RPM dan nyaman dibaca di layar PID'}.\n` +
     `- Fitur Wajib PID: ${fitTxt}.\n\n` +
-    `Ketentuan Teknis & Keselarasan RPM:\n` +
-    `- Seluruh materi, istilah, skenario, dan soal/tantangan pada MPI harus mengacu langsung pada TP, alur pembelajaran, dan asesmen/LKPD di dalam RPM di atas (tidak melebar ke materi di luar TP).\n` +
-    `- Rasio layar 16:9 yang proporsional tanpa scroll berlebih, optimal untuk Perangkat Interaktif Digital (PID) / Smartboard maupun laptop.\n` +
-    `- Gunakan bahasa Indonesia yang jelas, sertakan layar Judul/Mulai, layar Peta TP & Ringkasan Materi singkat, layar Aktivitas Interaktif sesuai alur RPM, dan layar Refleksi/Skor Akhir.\n` +
-    `- Berjalan 100% mandiri dalam satu berkas HTML (tanpa login dan tanpa menyimpan data pribadi siswa).`;
+    `Struktur & Keselarasan Wajib dengan Isi Dokumen RPM:\n` +
+    `1. Layar Sampul / Mulai: Tampilkan judul materi, Mapel, Jenjang/Fase, Satuan Pendidikan, dan Nama Guru Penyusun persis seperti identitas di dokumen RPM.\n` +
+    `2. Layar Tujuan, Pemantik & Materi Inti: Tampilkan 1 TP, pertanyaan pemantik, dan poin materi esensial kontekstual yang bersumber langsung dari RPM (jangan melebar keluar dari TP/RPM).\n` +
+    `3. Layar Aktivitas Interaktif PID: Wujudkan langkah kegiatan inti PID dan aktivitas LKPD pada RPM menjadi simulasi/tantangan layar sentuh nyata yang melibatkan siswa maju ke depan kelas.\n` +
+    `4. Layar Asesmen / Kuis Formatif: Ambil soal, kunci jawaban, dan pembahasan/umpan balik instan langsung dari asesmen formatif pada dokumen RPM.\n` +
+    `5. Layar Skor & Refleksi Akhir: Tampilkan rekap skor dan pertanyaan refleksi penutup sesuai bagian Penutup di RPM.\n\n` +
+    `Ketentuan Teknis:\n` +
+    `- Rasio layar 16:9 proporsional tanpa scroll berlebih di PID / Laptop, serta tetap responsif di layar HP.\n` +
+    `- Gunakan bahasa Indonesia yang jelas, ramah layar sentuh, dan berjalan 100% mandiri dalam 1 berkas HTML offline (tanpa login, tanpa error JavaScript, dan tanpa menyimpan data pribadi siswa).`;
 }
 
 document.getElementById('mpi-form').addEventListener('input', () => { buildMpiPrompt(); saveFormState(); });

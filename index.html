@@ -148,16 +148,16 @@
 <div class="flow">
   <button type="button" class="step rise d1" data-go="berteman"><span class="num">1</span><span class="title">Pola Pikir &amp; PID</span><span class="hint">Berteman dengan AI &amp; optimalisasi layar PID di kelas</span></button>
   <svg class="fconn" aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#272744" stroke-width="4" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#272744"/></svg>
-  <button type="button" class="step hot rise d2" data-go="racik-cp"><span class="num">2</span><span class="title">CP → TP &amp; ATP</span><span class="hint">Bedah CP jadi dokumen materi esensial, TP &amp; ATP</span></button>
+  <button type="button" class="step hot rise d2" data-go="racik-cp"><span class="num">2</span><span class="title">CP → Dokumen TP/ATP</span><span class="hint">Dokumen utuh analisis materi esensial, TP &amp; ATP siap cetak</span></button>
   <svg class="fconn" aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#272744" stroke-width="4" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#272744"/></svg>
-  <button type="button" class="step hot rise d3" data-go="racik-rpm"><span class="num">3</span><span class="title">Susun RPM (1 TP)</span><span class="hint">Rancang modul belajar terintegrasi aktivitas PID</span></button>
+  <button type="button" class="step hot rise d3" data-go="racik-rpm"><span class="num">3</span><span class="title">1 TP → Dokumen RPM</span><span class="hint">Olah 1 TP jadi dokumen utuh RPM &amp; LKPD siap cetak</span></button>
   <svg class="fconn" aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#272744" stroke-width="4" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#272744"/></svg>
-  <button type="button" class="step hot rise d4" data-go="racik-mpi"><span class="num">4</span><span class="title">Buat MPI Web</span><span class="hint">Bangun media interaktif HTML ramah sentuhan PID</span></button>
+  <button type="button" class="step hot rise d4" data-go="racik-mpi"><span class="num">4</span><span class="title">RPM → MPI Web PID</span><span class="hint">Olah dokumen RPM jadi media HTML 100% sesuai isi RPM</span></button>
   <svg class="fconn" aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#272744" stroke-width="4" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#272744"/></svg>
   <button type="button" class="step plum-card rise d5" data-go="unggah-rtl"><span class="num">5</span><span class="title">Unggah &amp; RTL</span><span class="hint">Unggah RPM &amp; MPI ke Drive, isi &amp; tanda tangani RTL</span></button>
 </div>
 <div class="spacer"></div>
-<p class="target-note"><b>Target Akhir Sesi:</b> Setiap guru pulang membawa <b>Rumusan TP Kontekstual</b> + <b>1 Modul (RPM)</b> + <b>1 File MPI</b> + <b>Komitmen RTL</b>.</p>
+<p class="target-note"><b>Target Akhir Sesi:</b> Setiap guru pulang membawa <b>Dokumen Utuh Analisis TP/ATP</b> + <b>Dokumen Utuh RPM (1 TP)</b> + <b>1 File MPI Web (.html)</b> + <b>Komitmen RTL</b>.</p>
 </section>
 
 <!-- SLIDE 5: KENAPA BERTEMAN DENGAN AI -->
@@ -318,14 +318,18 @@
         <option value="simulasi kasus kewirausahaan dan proyek mini berbasis kebutuhan masyarakat setempat">Kewirausahaan &amp; Proyek Lokal</option>
       </select>
     </label>
-    <label class="fld full"><span>Format Keluaran Dokumen Analisis Materi Esensial, TP &amp; ATP</span>
+    <label class="fld full"><span>Format Keluaran Dokumen Utuh Siap Cetak (Analisis Materi Esensial, TP &amp; ATP)</span>
       <select id="cp-file">
-        <option value="dokumen Microsoft Word (.docx) siap unduh dan siap edit" selected>File Word (.docx) Siap Edit — Dokumen Analisis Materi Esensial, TP &amp; ATP</option>
-        <option value="dokumen PDF (.pdf) rapi siap cetak">File PDF (.pdf) Siap Cetak — Dokumen Analisis Materi Esensial, TP &amp; ATP</option>
-        <option value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf)">Keduanya (.docx &amp; .pdf) — Dokumen Analisis Materi Esensial, TP &amp; ATP</option>
-        <option value="chat">Balasan Tabel Rapi di Chat Saja (Tanpa File Unduhan)</option>
+        <option value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" selected>File Word (.docx) Utuh Siap Edit &amp; Cetak</option>
+        <option value="dokumen PDF (.pdf) utuh rapi siap cetak">File PDF (.pdf) Utuh Siap Cetak</option>
+        <option value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf) utuh siap cetak">Keduanya (.docx &amp; .pdf) Utuh Siap Cetak</option>
       </select>
     </label>
+    <div class="doc-meta-row">
+      <label class="fld"><span>Nama Sekolah</span><input id="cp-sekolah" data-sync="sekolah" placeholder="Contoh: SMKN 1 Air Naningan"></label>
+      <label class="fld"><span>Penyusun (Nama &amp; NIP/NUPTK)</span><input id="cp-penulis" data-sync="penulis" placeholder="Nama Guru, S.Pd. · NIP ..."></label>
+      <label class="fld"><span>Kepala Sekolah (Nama &amp; NIP)</span><input id="cp-ks" data-sync="ks" placeholder="Nama Kepala Sekolah · NIP ..."></label>
+    </div>
   </form>
   <div class="racik-right">
     <pre class="racik-out" id="cp-out" aria-label="Pratinjau Prompt Analisis Materi Esensial, TP dan ATP"></pre>
@@ -371,7 +375,7 @@
       </select>
     </label>
     <label class="fld"><span>Mata Pelajaran / Konsentrasi</span><input id="rpm-mapel" value="Rekayasa Perangkat Lunak / Informatika"></label>
-    <label class="fld full"><span>1 Tujuan Pembelajaran (TP)</span><input id="rpm-tp" value="Peserta didik mampu menganalisis struktur jaringan lokal dan menerapkan konfigurasi dasar dengan tepat."></label>
+    <label class="fld full"><span>1 Tujuan Pembelajaran (TP) Pilihan dari Dokumen Analisis CP/TP/ATP</span><input id="rpm-tp" value="Peserta didik mampu menganalisis struktur jaringan lokal dan menerapkan konfigurasi dasar dengan tepat."></label>
     <label class="fld"><span>Alokasi Waktu</span><input id="rpm-waktu" value="2 JP (2 x 45 menit)"></label>
     <label class="fld"><span>Model / Pendekatan</span>
       <select id="rpm-model">
@@ -381,11 +385,11 @@
         <option value="Discovery Learning">Discovery Learning</option>
       </select>
     </label>
-    <label class="fld"><span>Format File Unduhan (Bukan Teks Chat)</span>
+    <label class="fld"><span>Format Dokumen Utuh RPM Siap Cetak</span>
       <select id="rpm-file">
-        <option value="dokumen Microsoft Word (.docx) siap unduh dan siap edit" selected>File Word (.docx) Siap Edit</option>
-        <option value="dokumen PDF (.pdf) rapi siap cetak">File PDF (.pdf) Siap Cetak</option>
-        <option value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf)">Keduanya (.docx &amp; .pdf)</option>
+        <option value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" selected>File Word (.docx) Utuh Siap Edit &amp; Cetak</option>
+        <option value="dokumen PDF (.pdf) utuh rapi siap cetak">File PDF (.pdf) Utuh Siap Cetak</option>
+        <option value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf) utuh siap cetak">Keduanya (.docx &amp; .pdf) Utuh Siap Cetak</option>
       </select>
     </label>
     <div class="fld"><span>Integrasi PID di Kelas</span>
@@ -394,6 +398,11 @@
         <label class="pill"><input type="checkbox" name="rpmpid" value="simulasi/praktik kelompok maju menyentuh layar PID" checked><b>Layar Sentuh</b></label>
         <label class="pill"><input type="checkbox" name="rpmpid" value="kuis formatif interaktif & refleksi akhir di PID" checked><b>Kuis PID</b></label>
       </div>
+    </div>
+    <div class="doc-meta-row">
+      <label class="fld"><span>Nama Sekolah</span><input id="rpm-sekolah" data-sync="sekolah" placeholder="Contoh: SMKN 1 Air Naningan"></label>
+      <label class="fld"><span>Penyusun (Nama &amp; NIP/NUPTK)</span><input id="rpm-penulis" data-sync="penulis" placeholder="Nama Guru, S.Pd. · NIP ..."></label>
+      <label class="fld"><span>Kepala Sekolah (Nama &amp; NIP)</span><input id="rpm-ks" data-sync="ks" placeholder="Nama Kepala Sekolah · NIP ..."></label>
     </div>
   </form>
   <div class="racik-right">
@@ -440,8 +449,14 @@
         <option value="studi kasus & pengambilan keputusan bertahap">Studi Kasus Bertahap</option>
       </select>
     </label>
-    <label class="fld full"><span>Ringkasan / Kutipan RPM yang Sudah Disusun (1 TP, Alur &amp; Aktivitas PID)</span>
-      <textarea id="mpi-rpm-ref" rows="3">RPM SMK Kelas X (Fase E) · Rekayasa Perangkat Lunak / Informatika — TP: Peserta didik mampu menganalisis struktur jaringan lokal dan menerapkan konfigurasi dasar dengan tepat. Model PBL (2 JP): eksplorasi konsep di PID, praktik kelompok menyentuh layar menyusun skema LAN &amp; IP, lalu kuis formatif dan LKPD.</textarea>
+    <label class="fld full"><span>Cara Memasukkan Dokumen RPM ke AI</span>
+      <select id="mpi-sumber">
+        <option value="lampir" selected>Lampirkan / Unggah File Dokumen RPM (.docx / .pdf) ke Chat AI + Catatan di Bawah</option>
+        <option value="teks">Tempel Langsung Ringkasan / Salinan Isi RPM di Kolom Bawah</option>
+      </select>
+    </label>
+    <label class="fld full"><span>Catatan Penekanan / Ringkasan Isi Dokumen RPM (Identitas, 1 TP, Materi, Aktivitas PID &amp; LKPD)</span>
+      <textarea id="mpi-rpm-ref" rows="2">RPM SMK Kelas X (Fase E) · Rekayasa Perangkat Lunak / Informatika — TP: Peserta didik mampu menganalisis struktur jaringan lokal dan menerapkan konfigurasi dasar dengan tepat. Model PBL (2 JP): eksplorasi konsep di PID, praktik kelompok menyentuh layar menyusun skema LAN &amp; IP, lalu kuis formatif dan LKPD.</textarea>
     </label>
     <label class="fld full"><span>Penyesuaian Khusus di MPI (Opsional: Konteks Kelas / Nuansa Visual)</span>
       <input id="mpi-tema" value="Nuansa modern kontras tinggi, mengacu tepat pada langkah RPM & LKPD, tombol besar ramah layar sentuh PID">
@@ -513,7 +528,7 @@
   <div class="card ex-card rise d1">
     <div class="ex-qr"><img src="assets/qr-drive.svg" alt="QR Code Folder Google Drive Unggah Karya"></div>
     <h3>Folder Unggah Karya</h3>
-    <p class="desc">Unggah file <b>RPM (1 TP)</b> &amp; <b>MPI (.html)</b><br>Format nama: <i>NamaGuru_AsalSekolah_Mapel</i></p>
+    <p class="desc">Unggah <b>Dokumen Analisis TP/ATP</b>, <b>RPM (1 TP)</b> &amp; <b>MPI (.html)</b><br>Format nama: <i>NamaGuru_AsalSekolah_Mapel</i></p>
     <a class="chip solid" href="https://drive.google.com/drive/folders/1pdt7CZ2fxOhYMZwJZaaFGh6gnDyYJS8H?usp=drive_link" target="_blank" rel="noopener">Buka Google Drive ↗</a>
   </div>
 

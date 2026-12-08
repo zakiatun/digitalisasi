@@ -714,8 +714,22 @@ section.dark .chip.solid { background: var(--sand); border-color: var(--sand); c
 }
 .fld select:hover, .fld input:hover, .fld textarea:hover { border-color: var(--plum); }
 .fld textarea { padding: 11px 16px; resize: vertical; min-height: 92px; }
-.fgrid-cp { gap: 10px 18px; }
-.fgrid-cp textarea { min-height: 76px; padding: 9px 14px; }
+.fgrid-cp { gap: 9px 16px; }
+.fgrid-cp .fld > span { font-size: 18px; }
+.fgrid-cp .fld input, .fgrid-cp .fld select { height: 44px; font-size: 19px; }
+.fgrid-cp textarea { min-height: 64px; padding: 8px 14px; font-size: 18.5px; }
+.doc-meta-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 0.9fr 1.05fr 1.05fr;
+  gap: 12px;
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  background: rgba(73, 77, 126, 0.07);
+  border: 1.5px dashed rgba(73, 77, 126, 0.35);
+}
+.doc-meta-row .fld > span { font-size: 17px; }
+.doc-meta-row .fld input { height: 42px; font-size: 18px; padding: 0 12px; }
 .fld input:focus, .fld select:focus, .fld textarea:focus {
   outline: none;
   border-color: var(--plum);
@@ -1413,6 +1427,13 @@ html[data-layout="fluid"] .fgrid {
   grid-template-columns: 1fr 1fr;
   gap: 12px 14px;
 }
+html[data-layout="fluid"] .doc-meta-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+html[data-layout="fluid"] .doc-meta-row .fld > span { font-size: 13px; }
+html[data-layout="fluid"] .doc-meta-row .fld input { height: 44px; font-size: 16px; }
 html[data-layout="fluid"] .fld > span { font-size: 14px; }
 html[data-layout="fluid"] .fld input,
 html[data-layout="fluid"] .fld select,
@@ -1477,6 +1498,7 @@ html[data-layout="fluid"] .sheet td.k { width: 135px; }
   :root { --bar-h: 60px; }
   html[data-layout="fluid"] .profile-wrap,
   html[data-layout="fluid"] .fgrid,
+  html[data-layout="fluid"] .doc-meta-row,
   html[data-layout="fluid"] .cards-rtl {
     grid-template-columns: 1fr;
   }
