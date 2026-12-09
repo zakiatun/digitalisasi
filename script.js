@@ -1,11 +1,11 @@
 (() => {
-const STORAGE_KEY = 'pid_ai_pengimbasan_v11_forms';
+const STORAGE_KEY = 'pid_ai_pengimbasan_v12_forms';
 
 const NOTES = {
   "cover": "Sapa hangat bapak/ibu guru peserta dari berbagai jenjang dan mata pelajaran. Perkenalkan diri sebagai Zakiatun Nufus, S.Kom. dari SMKN 1 Air Naningan. Sampaikan bahwa hari ini kita akan belajar memanfaatkan Perangkat Interaktif Digital (PID) bersama AI secara praktis dan fleksibel sesuai kebutuhan kelas masing-masing.",
   "profil": "Perkenalkan diri dengan hangat dan rendah hati: Zakiatun Nufus, S.Kom., alumni S1 Ilmu Komputer UNILA (2016–2021), pernah mengabdi sebagai guru honor TKJ di SMKN 1 Kotaagung Barat sejak 2021, dan kini bertugas sebagai Guru PPPK Produktif RPL di SMKN 1 Air Naningan sejak 2024. Tekankan bahwa sesi ini adalah ruang berbagi sesama rekan guru.",
   "beranda": "Ini adalah peta navigasi materi. Bapak/ibu bisa mengklik kartu mana saja untuk melompat langsung ke sesi yang diinginkan, terutama saat sesi tanya jawab.",
-  "alur": "Jelaskan alur lengkap hari ini dalam 5 langkah fleksibel: (1) menyamakan pola pikir berteman dengan AI untuk PID, (2) membedah CP dari BSKAP menjadi materi esensial, TP & ATP sesuai kondisi sekolah, (3) menyusun RPM / Modul Ajar sesuai kebutuhan guru (boleh 1 TP, 1 bab/tema, atau 1 pertemuan), (4) membuat MPI berbasis web untuk layar PID, dan (5) mengunggah karya ke Drive serta mengisi RTL cetak.",
+  "alur": "Jelaskan alur lengkap hari ini dalam 6 langkah runtut: (1) menyamakan pola pikir berteman dengan AI untuk PID, (2) membedah CP BSKAP menjadi TP & ATP, (3) menyusun RPM / Modul Ajar sesuai kebutuhan guru, (4) membuat MPI berbasis web untuk layar PID, (5) Microteaching — beberapa peserta maju mempraktikkan karya RPM & MPI di layar PID untuk diuji coba dan diberi masukan bersama, dan (6) mengunggah karya ke Drive serta melengkapi RTL simpel.",
   "berteman": "Validasi kondisi peserta yang beragam: bagi yang baru kenal AI, tidak perlu takut karena cukup pakai bahasa sehari-hari. Bagi yang sudah mahir, AI menjadi akselerator untuk menyiapkan media visual, permainan edukatif, hingga simulasi interaktif di semua jenjang dan mata pelajaran.",
   "pid": "Ajak guru merefleksikan penggunaan PID di sekolah masing-masing. Sayang sekali jika layar sentuh besar PID hanya dipakai menayangkan PPT statis. Dengan MPI buatan sendiri lewat AI, siswa bisa maju menyentuh layar, menggeser komponen, dan mendapat umpan balik instan.",
   "ide-mpi": "Tunjukkan 9 jenis MPI yang masing-masing punya bentuk dan fungsi belajar berbeda—tidak seragam semua: Game/Kuis, Simulasi/Animasi, Modul/Slide beranotasi, Tutorial Step-by-Step, Latihan/Drill, Peta Konsep/Infografis, Flashcard 3D, Lab Virtual, dan Papan Permainan (Board Game/Spinner). Klik kartu mana saja untuk langsung meracik prompt khususnya!",
@@ -13,7 +13,7 @@ const NOTES = {
   "racik-cp": "Tahap 1: ajak peserta memilih jenjang & mata pelajaran masing-masing, menyalin kutipan CP BSKAP, mengisi konteks sekolah serta data pengesahan, lalu memilih format Word/PDF. Hasil akhirnya adalah Dokumen Utuh Analisis Materi Esensial, TP & ATP siap cetak.",
   "racik-rpm": "Tahap 2: susun RPM / Modul Ajar sesuai kebutuhan masing-masing guru—tidak harus per 1 TP! Boleh 1 TP, gabungan beberapa TP dalam 1 bab/tema, 1 pertemuan harian, atau 1 proyek lintas mapel. Data pengesahan otomatis tersinkron dengan Tahap 1.",
   "racik-mpi": "Tahap 3: guru bisa langsung melampirkan file RPM/Modul Ajar (.docx/.pdf) di chat Claude, Gemini, atau ChatGPT, ATAU memilih mode Tanpa File lalu menuliskan jenjang, mata pelajaran, dan materi yang diinginkan. AI akan menyesuaikan bahasa dan interaksi MPI dengan usia siswa.",
-  "demo-uji": "Ajak peserta menguji langsung MPI mereka seolah-olah menjadi murid yang menyentuh layar PID. Jika huruf kurang besar atau tombol terlalu rapat, gunakan tombol Salin Prompt Revisi PID untuk memperbaikinya dalam sekali pesan.",
+  "demo-uji": "Sesi Microteaching & Uji Coba Bersama: undang 2–3 perwakilan peserta maju memperagakan RPM dan MPI buatannya langsung di layar PID, sementara peserta lain ikut menyentuh layar berperan sebagai murid. Evaluasi bersama 4 hal utama (tampilan, materi, respons sentuh/seret, simpan offline), lalu gunakan tombol Salin Prompt Revisi PID jika ada yang perlu disempurnakan.",
   "unggah-rtl": "Arahkan peserta memindai QR Code atau membuka tautan Google Drive untuk mengunggah file RPM dan MPI hasil karya hari ini. Bagikan lembar Form RTL cetak untuk diisi tulis tangan dan ditandatangani sebagai komitmen implementasi di sekolah masing-masing.",
   "penutup": "Ucapkan terima kasih dan buka sesi diskusi/foto bersama. Ingatkan kontak IG @za.kiatun, LinkedIn zakiatunnufus, dan WA 0812-7379-0050 jika bapak/ibu guru ingin berdiskusi lanjutan setelah pengimbasan."
 };
@@ -197,7 +197,6 @@ const RPM_DIM_DEF = [false, false, true, true, true, false, false, true];
 const RPM_ASES_DEF = [true, true, false, true, true];
 
 const MPI_DEF = {
-  'mpi-jenis': 'game-kuis',
   'mpi-papan': 'Roda Putar (Spin Wheel) warna-warni yang memicu kartu tantangan dari RPM',
   'mpi-rpm-ref': 'SMA / MA Kelas X (Fase E) · Mata Pelajaran Matematika — Topik: Fungsi Eksponen, Pertumbuhan & Peluruhan dalam Kehidupan Nyata.',
   'mpi-mode': 'Dual Mode: tersedia pilihan 1 Pemain (layar penuh) atau 2, 3, hingga 4 Pemain/Tim SERENTAK dalam tampilan Split-Screen (layar terbelah menjadi 2/3/4 kolom sejajar sesuai jumlah pemain agar semua bermain bersamaan tanpa bergantian)',
@@ -375,8 +374,20 @@ const MPI_BLUEPRINTS = {
 };
 
 const ALL_FIELD_IDS = [...Object.keys(CP_DEF), ...Object.keys(RPM_DEF), ...Object.keys(MPI_DEF), 'mpi-jumlah'];
-const CHECK_GROUPS = ['rpmdim', 'rpmases'];
+const CHECK_GROUPS = ['rpmdim', 'rpmases', 'mpijenis'];
 const RADIO_GROUPS = Object.keys(RADIO_DEF);
+
+function getSelectedMpiKeys() {
+  const checked = [...document.querySelectorAll('input[name="mpijenis"]:checked')].map(c => c.value);
+  return checked.length ? checked : ['game-kuis'];
+}
+
+function setOnlyMpiKey(key) {
+  const target = MPI_BLUEPRINTS[key] ? key : 'game-kuis';
+  document.querySelectorAll('input[name="mpijenis"]').forEach(c => {
+    c.checked = (c.value === target);
+  });
+}
 
 function getRadioVal(name) {
   const checked = document.querySelector(`input[name="${name}"]:checked`);
@@ -412,14 +423,18 @@ function loadFormState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
-    if (data.fields) {
-      if (typeof data.fields['mpi-jenis'] === 'string') {
-        const jEl = document.getElementById('mpi-jenis');
-        if (jEl && [...jEl.options].some(o => o.value === data.fields['mpi-jenis'])) {
-          jEl.value = data.fields['mpi-jenis'];
+    if (data.checks) {
+      CHECK_GROUPS.forEach(name => {
+        if (Array.isArray(data.checks[name])) {
+          document.querySelectorAll(`input[name="${name}"]`).forEach((c, idx) => {
+            if (typeof data.checks[name][idx] === 'boolean') c.checked = data.checks[name][idx];
+          });
         }
-      }
-      syncMpiDynamicControls(false);
+      });
+      if (!document.querySelector('input[name="mpijenis"]:checked')) setOnlyMpiKey('game-kuis');
+    }
+    syncMpiDynamicControls(false);
+    if (data.fields) {
       ALL_FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
         if (!el || typeof data.fields[id] !== 'string') return;
@@ -428,15 +443,6 @@ function loadFormState() {
           if (valid) el.value = data.fields[id];
         } else {
           el.value = data.fields[id];
-        }
-      });
-    }
-    if (data.checks) {
-      CHECK_GROUPS.forEach(name => {
-        if (Array.isArray(data.checks[name])) {
-          document.querySelectorAll(`input[name="${name}"]`).forEach((c, idx) => {
-            if (typeof data.checks[name][idx] === 'boolean') c.checked = data.checks[name][idx];
-          });
         }
       });
     }
@@ -546,14 +552,6 @@ document.getElementById('cp-reset').addEventListener('click', () => {
   saveFormState();
   toast('Isian Analisis CP → TP/ATP dikembalikan ke contoh awal (data pengesahan tetap disimpan)');
 });
-document.getElementById('cp-to-rpm').addEventListener('click', () => {
-  document.getElementById('rpm-jenjang').value = document.getElementById('cp-jenjang').value;
-  document.getElementById('rpm-mapel').value = document.getElementById('cp-mapel').value;
-  buildRpmPrompt();
-  saveFormState();
-  go('racik-rpm');
-  toast('Jenjang & Mapel diteruskan ke form RPM — silakan sesuaikan cakupan & TP/materi Anda');
-});
 
 /* ---------- Racik Prompt RPM (Fleksibel Semua Jenjang & Mapel) ---------- */
 function buildRpmPrompt() {
@@ -611,38 +609,37 @@ document.getElementById('rpm-reset').addEventListener('click', () => {
   saveFormState();
   toast('Isian RPM dikembalikan ke contoh awal (data pengesahan tetap disimpan)');
 });
-document.getElementById('rpm-to-mpi').addEventListener('click', () => {
-  const g = valOf;
-  const idParts = [g('rpm-sekolah'), g('rpm-penulis')].filter(Boolean).join(' · ');
-  const idPrefix = idParts ? `${idParts} | ` : '';
-  document.getElementById('mpi-rpm-ref').value =
-    `${idPrefix}${g('rpm-jenjang')} · ${g('rpm-mapel') || '[Mata Pelajaran]'} · Topik: ${g('rpm-materi') || '[Topik]'} (${g('rpm-pertemuan') || '1 Pertemuan'}, ${g('rpm-waktu') || '2 JP'}) — ` +
-    `Target/TP: ${g('rpm-tp') || '[TP / Target Kompetensi]'}. Model ${g('rpm-model')}.`;
-  buildMpiPrompt();
-  saveFormState();
-  go('racik-mpi');
-  toast('Ringkasan RPM diteruskan ke MPI — bisa lampirkan file RPM atau langsung salin prompt');
-});
 
-/* ---------- Sinkronkan Kontrol Dinamis MPI Sesuai Jenis yang Dipilih ---------- */
-let lastMpiJenis = null;
+/* ---------- Sinkronkan Kontrol Dinamis MPI (Mendukung 1 Jenis Fokus atau Gabungan 2+ Jenis) ---------- */
+let lastMpiSig = null;
+const MULTI_QTY_OPTIONS = [
+  { label: 'Ringkas & Fokus per Tab (Direkomendasikan agar ringan di PID)', value: 'tiap tab/modul dibuat ringkas dan fokus (4–5 item/langkah per tab) agar 1 file HTML tetap ringan, cepat, dan tidak penuh sesak di layar PID' },
+  { label: 'Lengkap & Kaya Interaksi per Tab (6–8 item/langkah)', value: 'tiap tab/modul dibuat lengkap dengan variasi interaksi kaya (6–8 item/langkah per tab) dan navigasi antartab yang mulus' }
+];
+
 function syncMpiDynamicControls(forceResetQty = false) {
-  const jenisKey = valOf('mpi-jenis') || 'game-kuis';
-  const bp = MPI_BLUEPRINTS[jenisKey] || MPI_BLUEPRINTS['game-kuis'];
+  const keys = getSelectedMpiKeys();
+  const isMulti = keys.length > 1;
+  const firstBp = MPI_BLUEPRINTS[keys[0]] || MPI_BLUEPRINTS['game-kuis'];
+  const usesMode = keys.some(k => MPI_BLUEPRINTS[k] && MPI_BLUEPRINTS[k].usesMode);
+  const usesPapan = keys.some(k => MPI_BLUEPRINTS[k] && MPI_BLUEPRINTS[k].usesPapan);
 
   const wrapMode = document.getElementById('wrap-mpi-mode');
   const wrapPapan = document.getElementById('wrap-mpi-papan');
   const qtyLbl = document.getElementById('mpi-jumlah-lbl');
   const qtySel = document.getElementById('mpi-jumlah');
 
-  if (wrapMode) wrapMode.hidden = !bp.usesMode;
-  if (wrapPapan) wrapPapan.hidden = !bp.usesPapan;
-  if (qtyLbl) qtyLbl.textContent = bp.qtyLabel;
+  if (wrapMode) wrapMode.hidden = !usesMode;
+  if (wrapPapan) wrapPapan.hidden = !usesPapan;
+  if (qtyLbl) qtyLbl.textContent = isMulti ? 'Kepadatan Konten per Modul / Tab' : firstBp.qtyLabel;
 
-  if (qtySel && (forceResetQty || lastMpiJenis !== jenisKey || qtySel.options.length === 0)) {
+  const sig = isMulti ? '__multi__' : keys[0];
+  const opts = isMulti ? MULTI_QTY_OPTIONS : firstBp.qtyOptions;
+
+  if (qtySel && (forceResetQty || lastMpiSig !== sig || qtySel.options.length === 0)) {
     const prevVal = qtySel.value;
     qtySel.innerHTML = '';
-    bp.qtyOptions.forEach(opt => {
+    opts.forEach(opt => {
       const o = document.createElement('option');
       o.value = opt.value;
       o.textContent = opt.label;
@@ -650,26 +647,42 @@ function syncMpiDynamicControls(forceResetQty = false) {
     });
     const stillValid = [...qtySel.options].some(o => o.value === prevVal);
     if (!forceResetQty && stillValid) qtySel.value = prevVal;
-    lastMpiJenis = jenisKey;
+    lastMpiSig = sig;
   }
 }
 
-/* ---------- Racik Prompt MPI (9 Blueprint Spesifik, Ringkas & Berbeda Satu Sama Lain) ---------- */
+/* ---------- Racik Prompt MPI (1 Jenis Fokus ATAU Gabungan 2+ Jenis Multi-Tab) ---------- */
 function buildMpiPrompt() {
   const g = valOf;
   syncMpiDynamicControls(false);
 
-  const jenisKey = g('mpi-jenis') || 'game-kuis';
-  const bp = MPI_BLUEPRINTS[jenisKey] || MPI_BLUEPRINTS['game-kuis'];
+  const keys = getSelectedMpiKeys();
+  const isMulti = keys.length > 1;
+  const bps = keys.map(k => MPI_BLUEPRINTS[k]).filter(Boolean);
+  const firstKey = keys[0];
+  const firstBp = bps[0] || MPI_BLUEPRINTS['game-kuis'];
+  const usesMode = bps.some(b => b.usesMode);
+  const usesPapan = bps.some(b => b.usesPapan);
   const aiTarget = getRadioVal('mpi-ai-opt');
   const sumber = getRadioVal('mpi-sumber-opt');
 
   const previewEl = document.getElementById('mpi-kind-preview');
-  if (previewEl) previewEl.innerHTML = bp.preview;
+  if (previewEl) {
+    if (!isMulti) {
+      previewEl.innerHTML = firstBp.preview;
+    } else {
+      const tabList = bps.map((b, i) => `<b>Tab ${i + 1}:</b> ${b.name}`).join(' · ');
+      const warn = keys.length > 4 ? ' <span style="color:#C95B00">(Tip: idealnya 2–4 jenis agar 1 file tetap ringan & fokus di layar PID)</span>' : '';
+      previewEl.innerHTML = `<b>Mode MPI Gabungan (${keys.length} Tab dalam 1 File HTML):</b> ${tabList}.${warn}`;
+    }
+  }
   const badgeEl = document.getElementById('mpi-badge-lbl');
-  if (badgeEl) badgeEl.textContent = bp.badge;
+  if (badgeEl) badgeEl.textContent = isMulti ? `Gabungan · ${keys.length} Jenis MPI` : firstBp.badge;
   const demoEl = document.getElementById('mpi-demo-link');
-  if (demoEl && MPI_DEMO_URL[jenisKey]) demoEl.href = MPI_DEMO_URL[jenisKey];
+  if (demoEl && MPI_DEMO_URL[firstKey]) {
+    demoEl.href = MPI_DEMO_URL[firstKey];
+    demoEl.textContent = 'Contoh MPI ↗';
+  }
 
   const refLbl = document.getElementById('mpi-ref-label');
   if (refLbl) {
@@ -684,8 +697,8 @@ function buildMpiPrompt() {
       (rpmRef ? `\nCatatan fokus tambahan: "${rpmRef}"` : '')
     : `Gunakan informasi jenjang, mata pelajaran, topik, dan tujuan pembelajaran berikut sebagai acuan utama isi MPI:\n"""\n${rpmRef || '[Tuliskan jenjang/kelas, mata pelajaran, topik materi, dan tujuan belajar yang ingin dibuatkan MPI]'}\n"""`;
 
-  const modeLine = bp.usesMode ? `\n- Mode Kelas: ${g('mpi-mode')}.` : '';
-  const papanLine = bp.usesPapan ? `\n- Mekanik Papan Pilihan: ${g('mpi-papan')}.` : '';
+  const modeLine = usesMode ? `\n- Mode Pemain (khusus modul Game/Kuis & Papan Permainan): ${g('mpi-mode')}.` : '';
+  const papanLine = usesPapan ? `\n- Mekanik Papan Pilihan: ${g('mpi-papan')}.` : '';
   const catatanExtra = g('mpi-tema') ? `\n- Permintaan Khusus: ${g('mpi-tema')}.` : '';
   const gayaVal = g('mpi-gaya') || 'adaptif';
   const desainSpec = gayaVal === 'adaptif'
@@ -695,24 +708,45 @@ function buildMpiPrompt() {
     : `- Palet Warna Pilihan: ${gayaVal}.\n` +
       `- Tipografi & Ilustrasi Tematik: Pilih pasangan 2 Google Fonts modern yang serasi dengan gaya warna dan karakter mata pelajaran (1 font judul berkarakter + 1 font sans-serif bersih untuk isi/tombol, lengkap fallback offline), serta tambahkan ilustrasi SVG/elemen visual tematik yang unik sesuai topik agar tidak terasa seperti template seragam.`;
 
+  const introLine = isMulti
+    ? `Buatkan 1 Media Pembelajaran Interaktif (MPI) GABUNGAN (Multi-Modul dalam 1 Berkas HTML) yang memadukan **${keys.length} jenis MPI** berikut dalam navigasi Tab / Menu Utama yang bersih dan terpisah rapi: ${bps.map((b, i) => `(${i + 1}) ${b.name}`).join(', ')}.`
+    : `Buatkan 1 Media Pembelajaran Interaktif (MPI) yang FOKUS, RINGKAS, ORISINAL, dan KHAS berjenis: **${firstBp.name}**.`;
+
+  const archBlock = isMulti
+    ? `ARSITEKTUR GABUNGAN (${keys.length} TAB TERPISAH — WAJIB RAPI & TIDAK MENUMPUK):\n` +
+      `- Navigasi Utama: Sediakan bilah Tab/Menu di bagian atas (tombol sentuh besar ≥48px) untuk berpindah mulus antar ${keys.length} modul. WAJIB pisahkan setiap jenis MPI ke dalam Tab/layarnya sendiri (JANGAN menumpuk semuanya dalam 1 halaman scroll panjang!), dan pastikan semua tab memakai materi yang saling selaras.\n` +
+      bps.map((b, i) => `\n[TAB ${i + 1} · ${b.name.toUpperCase()}]\n${b.focus}`).join('\n')
+    : `ARSITEKTUR KHAS "${firstBp.name.toUpperCase()}" (WAJIB DIIKUTI AGAR TIDAK SERAGAM):\n${firstBp.focus}`;
+
+  const qtyTitle = isMulti ? 'Kepadatan Konten per Modul/Tab' : firstBp.qtyLabel;
+
   document.getElementById('mpi-out').textContent =
     `Berperanlah sebagai desainer UI/UX pendidikan dan pengembang web interaktif untuk semua jenjang.\n` +
-    `Buatkan 1 Media Pembelajaran Interaktif (MPI) yang FOKUS, RINGKAS, ORISINAL, dan KHAS berjenis: **${bp.name}**.\n\n` +
+    `${introLine}\n\n` +
     `SUMBER MATERI & KONTEKS BELAJAR:\n${sumberInstruksi}\n\n` +
-    `ARSITEKTUR KHAS "${bp.name.toUpperCase()}" (WAJIB DIIKUTI AGAR TIDAK SERAGAM):\n${bp.focus}\n\n` +
+    `${archBlock}\n\n` +
     `PENGATURAN SPESIFIK:\n` +
     `- Target Keluaran: ${aiTarget}.${papanLine}\n` +
-    `- ${bp.qtyLabel}: ${g('mpi-jumlah')}.${modeLine}\n` +
+    `- ${qtyTitle}: ${g('mpi-jumlah')}.${modeLine}\n` +
     `- Audio: ${g('mpi-audio')}.${catatanExtra}\n\n` +
     `PRINSIP DESAIN MODERN, ORISINAL & RAMAH PID:\n` +
     `${desainSpec}\n` +
-    `- Standar Kerapian UI: Header ringkas (judul, badge singkat, tombol Suara/Reset/Layar Penuh), ruang napas (whitespace) lega, kontras tajam terbaca dari bangku belakang, serta warna umpan balik benar/salah yang jelas tanpa warna neon menyilaukan.\n\n` +
+    `- Standar Kerapian UI: Header ringkas (judul, badge/navigasi tab, tombol Suara/Reset/Layar Penuh), ruang napas (whitespace) lega, kontras tajam terbaca dari bangku belakang, serta warna umpan balik benar/salah yang jelas tanpa warna neon menyilaukan.\n\n` +
     `ADAPTASI JENJANG, MAPEL & STANDAR LAYAR SENTUH PID:\n` +
     `- Sesuaikan tingkat bahasa, visual, dan kerumitan interaksi dengan jenjang/usia siswa serta karakter mata pelajaran (misalnya bahasa ramah anak & visual ceria untuk PAUD/SD, eksplorasi aktif & studi kasus kontekstual untuk SMP/SMA/SMK, serta kontras jelas & ramah aksesibilitas untuk SLB).\n` +
     `- Tampilkan identitas singkat (Judul, Mapel, Jenjang/Kelas) di header/layar awal secara ringkas, tombol sentuh besar ≥48px, dukung multi-touch serentak (Pointer Events) dan klik-pilih (tap-to-select) selain drag, sediakan tombol Reset & Layar Penuh (Fullscreen).\n` +
     `- Rasio 16:9 muat 1 layar di PID/Laptop tanpa scroll berlebih serta tetap responsif di HP; 100% mandiri dalam 1 berkas HTML offline berbahasa Indonesia (tanpa aset eksternal, tanpa login, dan bebas error JavaScript).`;
   syncFilledStates();
 }
+
+document.querySelectorAll('input[name="mpijenis"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    if (!document.querySelector('input[name="mpijenis"]:checked')) {
+      cb.checked = true;
+      toast('Minimal pilih 1 jenis MPI');
+    }
+  });
+});
 
 document.getElementById('mpi-form').addEventListener('input', () => { buildMpiPrompt(); saveFormState(); });
 document.getElementById('mpi-form').addEventListener('change', () => { buildMpiPrompt(); saveFormState(); });
@@ -722,6 +756,7 @@ document.getElementById('mpi-reset').addEventListener('click', () => {
     const el = document.getElementById(k);
     if (el) el.value = MPI_DEF[k];
   }
+  setOnlyMpiKey('game-kuis');
   ['mpi-ai-opt', 'mpi-sumber-opt'].forEach(r => setRadioVal(r, RADIO_DEF[r]));
   syncMpiDynamicControls(true);
   buildMpiPrompt();
@@ -746,13 +781,12 @@ document.addEventListener('click', e => {
   if (t.dataset.mpiPreset) {
     const bp = MPI_BLUEPRINTS[t.dataset.mpiPreset];
     if (bp) {
-      const sel = document.getElementById('mpi-jenis');
-      if (sel) sel.value = t.dataset.mpiPreset;
+      setOnlyMpiKey(t.dataset.mpiPreset);
       buildMpiPrompt();
       saveFormState();
       closeM();
       go('racik-mpi');
-      toast(`Jenis MPI dipilih: ${bp.name}`);
+      toast(`Jenis MPI dipilih: ${bp.name} (bisa centang jenis lain jika ingin digabung)`);
     }
   } else if (t.dataset.go) {
     closeM();
