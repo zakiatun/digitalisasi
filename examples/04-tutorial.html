@@ -94,9 +94,9 @@ main{flex:1;max-width:1020px;width:100%;margin:0 auto;padding:20px;display:flex;
 <script>
 const STEPS = [
   { label:"1. Kenali Sisi", title:"Identifikasi <i>Panjang &amp; Lebar</i>", desc:"Lihat gambar persegi panjang di kiri. Berapakah nilai panjang (p) dan lebar (l) bangun tersebut?", opts:["p = 6 cm, l = 3 cm","p = 3 cm, l = 3 cm","p = 6 cm, l = 6 cm"], a:0, hint:"Sisi mendatar yang lebih panjang adalah p (6 cm), sisi tegak adalah l (3 cm)." },
-  { label:"2. Pilih Rumus Luas", title:"Tentukan <i>Rumus Luas</i>", desc:"Luas berarti banyaknya seluruh kotak satuan di dalam persegi panjang. Rumus manakah yang tepat?", opts:["p + l","p × l","2 × (p + l)"], a:1, hint:"Ada 6 kolom kotak ke samping dan 3 baris ke bawah, jadi kita kalikan p × l." },
+  { label:"2. Rumus Luas", title:"Tentukan <i>Rumus Luas</i>", desc:"Luas berarti banyaknya seluruh kotak satuan di dalam persegi panjang. Rumus manakah yang tepat?", opts:["p + l","p × l","2 × (p + l)"], a:1, hint:"Ada 6 kolom kotak ke samping dan 3 baris ke bawah, jadi kita kalikan p × l." },
   { label:"3. Hitung Luas", title:"Hitung <i>Luas Bangun</i>", desc:"Sekarang masukkan p = 6 cm dan l = 3 cm ke dalam rumus Luas = p × l. Berapa hasilnya?", opts:["9 cm²","12 cm²","18 cm²"], a:2, hint:"Hitung 6 × 3 = 18 kotak satuan (cm²)." },
-  { label:"4. Hitung Keliling", title:"Tantangan Akhir: <i>Keliling</i>", desc:"Keliling adalah jumlah seluruh sisi pinggirnya: 2 × (p + l). Berapakah keliling persegi panjang ini?", opts:["18 cm","12 cm","24 cm"], a:0, hint:"Jumlahkan dulu p + l = 6 + 3 = 9, lalu kalikan 2 → 2 × 9 = 18 cm." }
+  { label:"4. Keliling", title:"Tantangan Akhir: <i>Keliling</i>", desc:"Keliling adalah jumlah seluruh sisi pinggirnya: 2 × (p + l). Berapakah keliling persegi panjang ini?", opts:["18 cm","12 cm","24 cm"], a:0, hint:"Jumlahkan dulu p + l = 6 + 3 = 9, lalu kalikan 2 → 2 × 9 = 18 cm." }
 ];
 let cur=0, solved=false;
 function render(){

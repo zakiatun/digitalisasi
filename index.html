@@ -1,930 +1,1519 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Praktik Baik Pengimbasan Digitalisasi Pembelajaran: Pemanfaatan PID dengan AI</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
+
 <body>
-<div id="viewport"><div id="stage">
+  <div id="viewport">
+    <div id="stage">
 
-<!-- SLIDE 1: COVER -->
-<section id="cover" class="cover-poster active">
-<div class="cp-halo" aria-hidden="true"></div>
+      <!-- SLIDE 1: COVER -->
+      <section id="cover" class="cover-poster active">
+        <div class="cp-halo" aria-hidden="true"></div>
 
-<header class="cp-top rise d1">
-  <img class="cp-top-logo" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan">
-  <div class="cp-top-text">
-    <p class="cp-author">Zakiatun Nufus, S.Kom.</p>
-    <p class="cp-handle">@za.kiatun &bull; SMKN 1 Air Naningan &bull; Kamis, 10 Desember 2026</p>
-  </div>
-</header>
+        <header class="cp-top rise d1">
+          <img class="cp-top-logo" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan">
+          <div class="cp-top-text">
+            <p class="cp-author">Zakiatun Nufus, S.Kom.</p>
+            <p class="cp-handle">@za.kiatun &bull; SMKN 1 Air Naningan &bull; Kamis, 10 Desember 2026</p>
+          </div>
+        </header>
 
-<div class="cp-ribbon-wrap rise d2">
-  <h1 class="cp-ribbon">Digitalisasi Pembelajaran</h1>
-  <div class="cp-sticker">
-    <span>Praktik Baik Pemanfaatan PID dengan AI</span>
-    <span>Gemini &middot; ChatGPT &middot; Claude (Semua Jenjang)</span>
-  </div>
-</div>
-
-<div class="cp-stage rise d3">
-  <!-- Device Kiri: Peracik Prompt CP & RPM -->
-  <div class="cp-device cp-dev-left" aria-hidden="true">
-    <div class="cp-notch"></div>
-    <div class="cp-screen cp-scr-light">
-      <div class="cp-scr-kicker">RACIK PROMPT OTOMATIS</div>
-      <div class="cp-scr-title">CP &rarr; TP/ATP &amp; RPM</div>
-      <div class="cp-scr-card">
-        <div class="cp-scr-row"><b>Jenjang</b><span>PAUD &ndash; SMK &amp; SLB</span></div>
-        <div class="cp-scr-row"><b>Mapel</b><span>Semua Pelajaran</span></div>
-        <div class="cp-scr-row"><b>Format</b><span>Word .docx &amp; PDF</span></div>
-      </div>
-      <div class="cp-scr-cta">Salin Prompt Siap Pakai</div>
-      <div class="cp-scr-foot">
-        <span>A4 Portrait &middot; Times New Roman</span>
-        <span>Siap Cetak &amp; Ink-Friendly</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Device Kanan: MPI Interaktif Layar Sentuh PID -->
-  <div class="cp-device cp-dev-right" aria-hidden="true">
-    <div class="cp-notch"></div>
-    <div class="cp-screen cp-scr-dark">
-      <div class="cp-scr-kicker cp-k-warm">PERANGKAT INTERAKTIF DIGITAL</div>
-      <div class="cp-scr-title cp-t-light">9 Ragam MPI Layar PID</div>
-      <div class="cp-scr-mini-grid">
-        <div class="cp-mini-tile"><b>01</b><span>Game Kuis</span></div>
-        <div class="cp-mini-tile"><b>02</b><span>Simulasi</span></div>
-        <div class="cp-mini-tile"><b>03</b><span>Lab Virtual</span></div>
-        <div class="cp-mini-tile"><b>04</b><span>Board Game</span></div>
-      </div>
-      <div class="cp-scr-cta cp-cta-glow">Jalankan Offline di PID</div>
-      <div class="cp-scr-foot cp-f-dark">
-        <span>1 File HTML Mandiri</span>
-        <span>Sentuh &middot; Seret &middot; Skor Real-Time</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4 Pil Mengambang Interaktif (Adopsi Callout Referensi) -->
-  <button type="button" class="cp-pill cp-p1" data-go="racik-cp">CP &rarr; TP/ATP</button>
-  <button type="button" class="cp-pill cp-p2" data-go="racik-rpm">RPM Utuh</button>
-  <button type="button" class="cp-pill cp-p3" data-go="ide-mpi">9 Ragam MPI</button>
-  <button type="button" class="cp-pill cp-p4" data-go="racik-mpi">Layar PID</button>
-</div>
-
-<footer class="cp-bottom rise d4">
-  <div class="cp-links">
-    <a href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener">IG: @za.kiatun ↗</a>
-    <span aria-hidden="true">&middot;</span>
-    <a href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">LinkedIn: zakiatunnufus ↗</a>
-    <span aria-hidden="true">&middot;</span>
-    <a href="https://wa.me/6281273790050" target="_blank" rel="noopener">WA: 0812-7379-0050 ↗</a>
-  </div>
-  <div class="cp-actions">
-    <button type="button" class="chip solid" data-go="profil"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>Mulai Materi</button>
-    <button type="button" class="chip" data-open="help"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Petunjuk Navigasi</button>
-  </div>
-</footer>
-</section>
-
-<!-- SLIDE 2: PROFIL PEMATERI -->
-<section id="profil" class="profil-hero">
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<div class="ph-shell">
-  <div class="ph-head rise d1">
-    <div class="ph-hello-wrap">
-      <span class="ph-hello">Halo!</span>
-      <svg class="ph-spark" width="38" height="36" viewBox="0 0 38 36" fill="none" aria-hidden="true">
-        <path d="M8 22L10 6" stroke="#FF8800" stroke-width="3.6" stroke-linecap="round"/>
-        <path d="M16 25L29 11" stroke="#FF8800" stroke-width="3.6" stroke-linecap="round"/>
-        <path d="M19 31L34 26" stroke="#FF8800" stroke-width="3.6" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <h2 class="ph-title">
-      <span class="ph-title-top">Saya <span class="ph-accent">Zakiatun Nufus,</span></span>
-      <span class="ph-title-role">Guru Produktif RPL</span>
-    </h2>
-  </div>
-
-  <div class="ph-grid">
-    <div class="ph-left rise d2">
-      <svg class="ph-quote-mark" width="44" height="34" viewBox="0 0 44 34" fill="currentColor" aria-hidden="true">
-        <path d="M17.2 0C8.1 3.4 2 10.6 2 20.6C2 28.4 6.8 34 13.4 34C18.8 34 22.8 29.8 22.8 24.4C22.8 19.2 19.2 15.6 14.2 15.6C12.7 15.6 11.4 16 10.5 16.5C11.4 11.5 14.8 7.6 19.8 5.2L17.2 0ZM39.6 0C30.5 3.4 24.4 10.6 24.4 20.6C24.4 28.4 29.2 34 35.8 34C41.2 34 45.2 29.8 45.2 24.4C45.2 19.2 41.6 15.6 36.6 15.6C35.1 15.6 33.8 16 32.9 16.5C33.8 11.5 37.2 7.6 42.2 5.2L39.6 0Z" transform="translate(-2 0)"/>
-      </svg>
-      <p class="ph-quote">
-        Saya percaya kehadiran AI dan PID akan <b>memudahkan guru</b> dalam proses pembelajaran di kelas. Sebagai pendidik, kita perlu terus <span class="ph-accent-b">beradaptasi &amp; mengasah kemampuan</span> agar teknologi benar-benar membantu kita.
-      </p>
-      <p class="ph-edu"><b>S1 Ilmu Komputer</b> · Universitas Lampung (2021)</p>
-      <a class="ph-btn ph-btn-outline" href="https://wa.me/6281273790050" target="_blank" rel="noopener">Sapa di WhatsApp ↗</a>
-    </div>
-
-    <div class="ph-center rise d1">
-      <div class="ph-circle">
-        <img src="assets/profil.png" alt="Foto Zakiatun Nufus, S.Kom.">
-      </div>
-    </div>
-
-    <div class="ph-right rise d2">
-      <div class="ph-stars" aria-label="5 bintang dedikasi mengajar">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
-      </div>
-      <div class="ph-stat">5+ Tahun</div>
-      <div class="ph-stat-sub">Pengalaman Mengajar</div>
-      <p class="ph-exp-note">SMKN 1 Air Naningan (PPPK RPL)<br>eks SMKN 1 Kotaagung Barat (TKJ)</p>
-      <button type="button" class="ph-btn ph-btn-solid" data-go="beranda">Lihat Peta Materi →</button>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- SLIDE 3: BERANDA / DAFTAR ISI -->
-<section id="beranda" class="mint">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">Beranda</p>
-<h2>Peta Materi &amp; <i>Praktik</i> Hari Ini</h2>
-<div class="menu-grid">
-  <button type="button" class="mcard rise d1" data-go="profil"><span class="mnum">Perkenalan</span><h3>Profil Pemateri</h3><p>Zakiatun Nufus, S.Kom. · SMKN 1 Air Naningan</p></button>
-  <button type="button" class="mcard rise d1" data-go="alur"><span class="mnum">Bagian 01</span><h3>Alur Kegiatan</h3><p>Dari CP, RPM, MPI, Microteaching hingga RTL</p></button>
-  <button type="button" class="mcard rise d1" data-go="berteman"><span class="mnum">Bagian 02</span><h3>Berteman AI</h3><p>Kolaborasi untuk guru pemula &amp; mahir</p></button>
-  <button type="button" class="mcard rise d2" data-go="pid"><span class="mnum">Bagian 03</span><h3>Sinergi PID</h3><p>Menghidupkan layar sentuh bantuan negara</p></button>
-  <button type="button" class="mcard rise d2" data-go="ekosistem"><span class="mnum">Bagian 04</span><h3>3 AI Gratis</h3><p>Peran Gemini, ChatGPT &amp; Claude</p></button>
-  <button type="button" class="mcard hot rise d3" data-go="racik-cp"><span class="mnum">Praktik 01</span><h3>CP → TP &amp; ATP</h3><p>Dokumen analisis materi esensial, TP &amp; ATP</p></button>
-  <button type="button" class="mcard hot rise d3" data-go="racik-rpm"><span class="mnum">Praktik 02</span><h3>Racik Prompt RPM</h3><p>Susun RPM / Modul Ajar sesuai kebutuhan</p></button>
-  <button type="button" class="mcard hot rise d4" data-go="racik-mpi"><span class="mnum">Praktik 03</span><h3>Racik Prompt MPI</h3><p>Buat media interaktif layar PID</p></button>
-  <button type="button" class="mcard hot rise d4" data-go="demo-uji"><span class="mnum">Praktik 04</span><h3>Microteaching &amp; Uji PID</h3><p>Simulasi mengajar &amp; uji coba karya bersama</p></button>
-  <button type="button" class="mcard hot rise d5" data-go="unggah-rtl"><span class="mnum">Penutup</span><h3>Unggah &amp; RTL</h3><p>Folder Drive karya &amp; form RTL cetak</p></button>
-</div>
-</section>
-
-<!-- SLIDE 4: ALUR KEGIATAN -->
-<section id="alur">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">01 · Flow Kegiatan</p>
-<h2>Alur Pengimbasan: Dari CP BSKAP ke <i>Karya PID</i></h2>
-<p class="lead">Dirancang runtut dan fleksibel untuk guru semua jenjang &amp; mata pelajaran sesuai karakter sekolah dan murid masing-masing. Klik langkah mana saja untuk langsung melompat.</p>
-<div class="flow">
-  <button type="button" class="step rise d1" data-go="berteman"><span class="num">1</span><span class="title">Pola Pikir &amp; PID</span><span class="hint">Berteman dengan AI &amp; optimalisasi layar sentuh PID</span></button>
-  <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#FF8800"/></svg>
-  <button type="button" class="step hot rise d2" data-go="racik-cp"><span class="num">2</span><span class="title">CP → TP &amp; ATP</span><span class="hint">Dokumen utuh analisis materi esensial, TP &amp; ATP</span></button>
-  <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#FF8800"/></svg>
-  <button type="button" class="step hot rise d3" data-go="racik-rpm"><span class="num">3</span><span class="title">Dokumen RPM</span><span class="hint">Susun RPM / Modul Ajar &amp; LKPD sesuai kebutuhan</span></button>
-  <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#FF8800"/></svg>
-  <button type="button" class="step hot rise d4" data-go="racik-mpi"><span class="num">4</span><span class="title">MPI Layar PID</span><span class="hint">Olah RPM / materi ajar jadi media HTML interaktif</span></button>
-  <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#FF8800"/></svg>
-  <button type="button" class="step hot rise d5" data-go="demo-uji"><span class="num">5</span><span class="title">Microteaching</span><span class="hint">Uji coba &amp; praktik mengajar karya peserta bersama di PID</span></button>
-  <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24"><line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round"/><path d="M18 4 L31 12 L18 20 Z" fill="#FF8800"/></svg>
-  <button type="button" class="step plum-card rise d5" data-go="unggah-rtl"><span class="num">6</span><span class="title">Unggah &amp; RTL</span><span class="hint">Unggah karya ke Drive &amp; lengkapi komitmen RTL</span></button>
-</div>
-<div class="spacer"></div>
-<p class="target-note"><b>Target Akhir Sesi:</b> Setiap guru pulang membawa <b>Dokumen Analisis TP/ATP</b> + <b>RPM / Modul Ajar</b> + <b>1 File MPI Web (.html)</b> yang telah <b>diuji coba lewat Microteaching di PID</b> + <b>Komitmen RTL</b>.</p>
-</section>
-
-<!-- SLIDE 5: KENAPA BERTEMAN DENGAN AI -->
-<section id="berteman" class="dark">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">02 · Kenapa Harus Berteman dengan AI?</p>
-<div class="spacer"></div>
-<p class="big rise d1">AI Bukan Pengganti Guru,</p>
-<p class="statement rise d2">melainkan <span class="hl-sand">asisten kreatif</span> yang membebaskan guru dari beban teknis agar fokus mendidik manusia.</p>
-<div class="spacer"></div>
-<div class="cards cards-dark rise d3">
-  <div class="card card-glass">
-    <h3>Bagi Guru Pemula</h3>
-    <p class="desc">Tidak perlu jago <i>coding</i> atau desain grafis. Cukup bisa bercerita tentang kebutuhan kelas dalam bahasa Indonesia sehari-hari.</p>
-  </div>
-  <div class="card card-glass">
-    <h3>Bagi Guru yang Sudah Mahir</h3>
-    <p class="desc">AI mempercepat riset, diferensiasi materi lintas jenjang, pembuatan simulasi interaktif, hingga penyusunan rubrik asesmen dalam hitungan menit.</p>
-  </div>
-  <div class="card card-glass">
-    <h3>Guru Tetap Nahkoda</h3>
-    <p class="desc">AI menyusun draf dan kode; guru memvalidasi kebenaran konsep, kesesuaian CP/TP, serta konteks karakter murid.</p>
-  </div>
-</div>
-</section>
-
-<!-- SLIDE 6: MEMANFAATKAN PID BANTUAN NEGARA -->
-<section id="pid" class="mint">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">03 · Optimalisasi Perangkat Interaktif Digital (PID)</p>
-<h2>Jangan Biarkan PID Hanya Jadi <i>Layar Presentasi</i></h2>
-<div class="compare">
-  <div class="col plain rise d1">
-    <h3 class="col-title-plain">Pola Lama (Pasif)</h3>
-    <p class="col-sub-plain">PID hanya menggantikan proyektor</p>
-    <div class="row"><p>1. Menampilkan salindia PPT atau dokumen PDF statis.</p></div>
-    <div class="row"><p>2. Siswa hanya duduk menonton dari bangku masing-masing.</p></div>
-    <div class="row"><p>3. Fitur layar sentuh canggih PID belum dimanfaatkan optimal.</p></div>
-  </div>
-  <div class="col live rise d2">
-    <h3 class="col-title-live">Pola Baru dengan AI (Interaktif)</h3>
-    <p class="col-sub-live">PID menjadi laboratorium &amp; arena belajar</p>
-    <div class="row"><p>1. Guru membuat <b>MPI berbasis HTML</b> dengan bantuan AI sesuai TP.</p></div>
-    <div class="row"><p>2. Siswa maju menyentuh layar PID: menyeret komponen, simulasi praktik SMK, atau kuis tim SMA.</p></div>
-    <div class="row"><p>3. Media berjalan <b>offline maupun online</b> di peramban PID tanpa instal aplikasi rumit.</p></div>
-  </div>
-</div>
-<div class="actions">
-  <button type="button" class="chip solid" data-go="ide-mpi">Lihat 9 Jenis MPI PID →</button>
-</div>
-</section>
-
-<!-- SLIDE 7: 9 JENIS MPI YANG DAPAT DIBUAT UNTUK PID -->
-<section id="ide-mpi">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">03B · Ragam Media Pembelajaran Interaktif (MPI)</p>
-<h2>9 Jenis <i>MPI Spesifik</i> untuk Layar PID</h2>
-<p class="lead">Setiap jenis MPI punya bentuk, alur, dan fungsi belajar yang <b>berbeda &amp; fokus</b>. Buka contohnya di tab baru atau langsung racik prompt-nya!</p>
-<div class="mpi-grid">
-  <article class="mpi-card rise d1">
-    <div class="mpi-top"><span class="mpi-num">01</span><span class="mpi-ex">Skor · Timer · Tim</span></div>
-    <h3>Game Edukasi / Kuis Interaktif</h3>
-    <p>Arena kuis cepat multi-touch: layar terbelah sesuai jumlah pemain (1–4 kolom serentak) lengkap skor &amp; podium.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/01-game-kuis.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="game-kuis">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d1">
-    <div class="mpi-top"><span class="mpi-num">02</span><span class="mpi-ex">Slider · Animasi Live</span></div>
-    <h3>Simulasi / Animasi Interaktif</h3>
-    <p>Visualisasi proses yang berubah langsung saat siswa menggeser variabel atau kontrol.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/02-simulasi.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="simulasi">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d1">
-    <div class="mpi-top"><span class="mpi-num">03</span><span class="mpi-ex">Navigasi · Coretan Stylus</span></div>
-    <h3>Modul / Slide Interaktif</h3>
-    <p>Salindia ajar terstruktur dengan tombol navigasi dan ruang coretan stylus PID.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/03-modul-slide.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="modul-slide">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d2">
-    <div class="mpi-top"><span class="mpi-num">04</span><span class="mpi-ex">Step-by-Step · Hint</span></div>
-    <h3>Tutorial Interaktif</h3>
-    <p>Panduan langkah demi langkah bertahap—selesaikan aksi tiap tahap sebelum lanjut.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/04-tutorial.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="tutorial">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d2">
-    <div class="mpi-top"><span class="mpi-num">05</span><span class="mpi-ex">Level · Ulangi Salah</span></div>
-    <h3>Latihan Soal / Drill Interaktif</h3>
-    <p>Latihan berjenjang (Mudah→HOTS) dengan petunjuk, pembahasan instan, dan ulangi salah.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/05-drill.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="drill">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d2">
-    <div class="mpi-top"><span class="mpi-num">06</span><span class="mpi-ex">Kanvas Visual · Hotspot</span></div>
-    <h3>Peta Konsep / Diagram / Infografis</h3>
-    <p>Satu bagan visual utama dengan simpul &amp; hotspot sentuh untuk menggali info detail.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/06-infografis.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="infografis">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d3">
-    <div class="mpi-top"><span class="mpi-num">07</span><span class="mpi-ex">Flip 3D · Paham/Ulangi</span></div>
-    <h3>Flashcard / Kartu Pintar Interaktif</h3>
-    <p>Kartu 2 sisi yang dibalik di layar untuk hafalan istilah/konsep + pelacak penguasaan.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/07-flashcard.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="flashcard">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d3">
-    <div class="mpi-top"><span class="mpi-num">08</span><span class="mpi-ex">Alat · Uji · Tabel Data</span></div>
-    <h3>Eksperimen / Laboratorium Virtual</h3>
-    <p>Meja praktikum virtual: pilih alat/bahan, lakukan uji coba, dan catat tabel pengamatan.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/08-lab-virtual.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="lab-virtual">Racik Prompt →</button>
-    </div>
-  </article>
-  <article class="mpi-card rise d3">
-    <div class="mpi-top"><span class="mpi-num">09</span><span class="mpi-ex">Wheel · Bidak · Drag-Drop</span></div>
-    <h3>Papan Permainan Edukatif</h3>
-    <p>Board game, roda putar (<i>wheel spinner</i>), atau papan <i>drag-and-drop</i> split-screen serentak untuk 2–4 pemain.</p>
-    <div class="mpi-card-acts">
-      <a class="mpi-act demo" href="examples/09-board-game.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
-      <button type="button" class="mpi-act" data-mpi-preset="board-game">Racik Prompt →</button>
-    </div>
-  </article>
-</div>
-</section>
-
-<!-- SLIDE 7: EKOSISTEM AI GRATIS (GEMINI, CHATGPT & CLAUDE) -->
-<section id="ekosistem">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">04 · Strategi Trio AI Gratis</p>
-<h2>Trio <i>AI Gratis</i>: Gemini, ChatGPT &amp; Claude</h2>
-<p class="lead">Semua bisa dipakai gratis! Pilih atau kombinasikan ketiganya sesuai kebutuhan penyusunan perangkat ajar Anda.</p>
-<div class="cards cards-trio">
-  <div class="card card-indigo rise d1">
-    <div class="card-head">
-      <h3>Google Gemini</h3>
-      <span class="tag bg-sand">CP, RPM &amp; Canvas</span>
-    </div>
-    <p class="desc desc-ink"><b>Akses super mudah:</b> Tinggal masuk pakai akun Google / Belajar.id.</p>
-    <p class="desc"><b>Andalan untuk:</b> Membedah CP BSKAP menjadi TP &amp; ATP kontekstual, menyusun <b>RPM / Modul Ajar</b> lengkap, serta pratinjau kode HTML di fitur <i>Canvas</i>.</p>
-  </div>
-
-  <div class="card card-navy rise d2">
-    <div class="card-head">
-      <h3>ChatGPT</h3>
-      <span class="tag bg-rose">Ide, Soal &amp; Canvas</span>
-    </div>
-    <p class="desc desc-cream"><b>Teman diskusi luwes:</b> Sangat enak diajak <i>brainstorming</i> konteks lokal siswa SMA/SMK.</p>
-    <p class="desc desc-soft-light"><b>Andalan untuk:</b> Merumuskan studi kasus kejuruan/SMA, variasi soal HOTS, draf RPM, maupun kode MPI HTML lewat fitur <i>Canvas</i>.</p>
-  </div>
-
-  <div class="card card-plum rise d3">
-    <div class="card-head">
-      <h3>Claude AI</h3>
-      <span class="tag bg-plum">MPI &amp; Artifacts</span>
-    </div>
-    <p class="desc desc-ink"><b>Spesialis antarmuka web:</b> Fitur <i>Artifacts</i> langsung menampilkan media interaktif di samping chat.</p>
-    <p class="desc"><b>Andalan untuk:</b> Membangun <b>MPI berbasis HTML</b> dengan tombol besar ramah layar sentuh PID dalam sekali instruksi matang.</p>
-  </div>
-</div>
-<div class="actions">
-  <a class="chip" href="https://gemini.google.com" target="_blank" rel="noopener">Buka Gemini ↗</a>
-  <a class="chip" href="https://chatgpt.com" target="_blank" rel="noopener">Buka ChatGPT ↗</a>
-  <a class="chip solid" href="https://claude.ai" target="_blank" rel="noopener">Buka Claude AI ↗</a>
-</div>
-</section>
-
-<!-- SLIDE 9: RACIK PROMPT CP BSKAP KE MATERI ESENSIAL, TP & ATP -->
-<section id="racik-cp" class="mint">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">Praktik 01 · Bedah CP BSKAP ke Materi Esensial, TP &amp; ATP</p>
-<h2>Racik <i>Prompt</i> Analisis Materi Esensial, TP &amp; ATP</h2>
-<div class="racik">
-  <div class="racik-form-card">
-    <form class="fgrid" id="cp-form" autocomplete="off">
-      <div class="fsec-title">1 · Identitas Kelas &amp; Alokasi Waktu</div>
-      <label class="fld"><span>Jenjang &amp; Fase</span>
-        <select id="cp-jenjang">
-          <option value="PAUD / TK / RA (Fase Fondasi)">PAUD / TK / RA (Fase Fondasi)</option>
-          <option value="SD / MI Kelas I–II (Fase A)">SD / MI Kelas I–II (Fase A)</option>
-          <option value="SD / MI Kelas III–IV (Fase B)">SD / MI Kelas III–IV (Fase B)</option>
-          <option value="SD / MI Kelas V–VI (Fase C)">SD / MI Kelas V–VI (Fase C)</option>
-          <option value="SMP / MTs Kelas VII–IX (Fase D)">SMP / MTs Kelas VII–IX (Fase D)</option>
-          <option value="SMA / MA Kelas X (Fase E)" selected>SMA / MA Kelas X (Fase E)</option>
-          <option value="SMA / MA Kelas XI–XII (Fase F)">SMA / MA Kelas XI–XII (Fase F)</option>
-          <option value="SMK / MAK Kelas X (Fase E)">SMK / MAK Kelas X (Fase E)</option>
-          <option value="SMK / MAK Kelas XI–XII (Fase F)">SMK / MAK Kelas XI–XII (Fase F)</option>
-          <option value="SLB / Pendidikan Khusus (Fase A–F)">SLB / Pendidikan Khusus (Fase A–F)</option>
-        </select>
-      </label>
-      <label class="fld"><span>Mata Pelajaran / Tema / Bidang</span><input id="cp-mapel" value="Matematika"></label>
-      <div class="meta-3col">
-        <label class="fld"><span>Semester</span>
-          <select id="cp-semester" data-sync="semester">
-            <option value="Ganjil (Semester 1)" selected>Ganjil (Sem. 1)</option>
-            <option value="Genap (Semester 2)">Genap (Sem. 2)</option>
-            <option value="Ganjil & Genap (1 Tahun Pelajaran)">1 Tahun Penuh</option>
-          </select>
-        </label>
-        <label class="fld"><span>Tahun Ajaran</span><input id="cp-tahun" data-sync="tahun" value="2026/2027"></label>
-        <label class="fld"><span>Alokasi JP</span><input id="cp-jp" value="54 JP / Semester"></label>
-      </div>
-
-      <div class="fsec-title">2 · Bahan CP BSKAP &amp; Konteks Sekolah</div>
-      <label class="fld full"><span>Elemen CP / Lingkup Materi</span><input id="cp-elemen" value="Bilangan — Eksponen dan Logaritma"></label>
-      <label class="fld full"><span>Kutipan CP (Acuan: KepKa BSKAP No. 046/2025)</span>
-        <textarea id="cp-teks" rows="2">Di akhir fase E, peserta didik dapat menggeneralisasi sifat-sifat bilangan berpangkat (termasuk bilangan pangkat pecahan) serta menerapkan konsep eksponen dan logaritma untuk menyelesaikan masalah kontekstual.</textarea>
-      </label>
-      <label class="fld full"><span>Latar Belakang Siswa &amp; Konteks Lokal Sekolah</span>
-        <textarea id="cp-konteks" rows="2">Siswa kelas X dengan tingkat kemampuan numerasi beragam, terbiasa menggunakan ponsel, dan lebih cepat memahami konsep abstrak melalui visualisasi grafik serta kasus nyata pertumbuhan/keuangan sehari-hari.</textarea>
-      </label>
-
-      <div class="fsec-title">3 · Keluaran Dokumen Utuh Siap Cetak</div>
-      <label class="fld full"><span>Cakupan TP &amp; ATP yang Dihasilkan</span>
-        <select id="cp-jumlah">
-          <option value="3 sampai 5 Tujuan Pembelajaran (TP) yang disusun menjadi Alur Tujuan Pembelajaran (ATP) berurutan dari mudah ke kompleks (1 Elemen / 1 Bab)" selected>3–5 TP + ATP Berurutan (1 Elemen / Bab)</option>
-          <option value="1 sampai 2 Tujuan Pembelajaran (TP) inti beserta posisinya dalam Alur Tujuan Pembelajaran (ATP) yang siap langsung diturunkan ke RPM">1–2 TP Fokus (Siap Langsung ke RPM)</option>
-          <option value="6 sampai 8 Tujuan Pembelajaran (TP) komprehensif lengkap dengan pemetaan ATP untuk 1 semester">6–8 TP + ATP Lengkap (1 Semester)</option>
-          <option value="pemetaan TP & ATP lengkap untuk 1 tahun pelajaran (Semester Ganjil dan Genap) yang terdistribusi merata">Pemetaan TP &amp; ATP 1 Tahun Pelajaran</option>
-          <option value="pemetaan TP & ATP bertingkat (dasar, menengah, mahir) sesuai diferensiasi kesiapan belajar siswa">TP &amp; ATP Bertingkat (Dasar – Mahir)</option>
-        </select>
-      </label>
-      <div class="fld full"><span>Format File Unduhan (A4 Portrait · Times New Roman · Ink-Friendly)</span>
-        <div class="pills seg-pills">
-          <label class="pill"><input type="radio" name="cp-file-opt" value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" checked><b>Word (.docx)</b></label>
-          <label class="pill"><input type="radio" name="cp-file-opt" value="dokumen PDF (.pdf) utuh rapi siap cetak"><b>PDF (.pdf)</b></label>
-          <label class="pill"><input type="radio" name="cp-file-opt" value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf) utuh siap cetak"><b>Keduanya (.docx &amp; .pdf)</b></label>
+        <div class="cp-ribbon-wrap rise d2">
+          <h1 class="cp-ribbon">Digitalisasi Pembelajaran</h1>
+          <div class="cp-sticker">
+            <span>Praktik Baik Pemanfaatan PID dengan AI</span>
+            <span>Gemini &middot; ChatGPT &middot; Claude (Semua Jenjang)</span>
+          </div>
         </div>
-      </div>
-      <div class="doc-meta-row">
-        <label class="fld"><span>Nama Sekolah</span><input id="cp-sekolah" data-sync="sekolah"></label>
-        <label class="fld"><span>Kota/Kab. &amp; Tanggal TTD</span><input id="cp-ttd" data-sync="ttd"></label>
-        <label class="fld"><span>Penyusun (Nama &amp; NIP/NUPTK)</span><input id="cp-penulis" data-sync="penulis"></label>
-        <label class="fld"><span>Kepala Sekolah (Nama &amp; NIP)</span><input id="cp-ks" data-sync="ks"></label>
-      </div>
 
-      <details class="adv-box">
-        <summary>
-          <span class="adv-lbl">⚙ Pengaturan Tambahan (Opsional)</span>
-          <span class="adv-hint">Fokus Kontekstualisasi · Catatan Khusus</span>
-        </summary>
-        <div class="adv-grid">
-          <label class="fld full"><span>Fokus Kontekstualisasi</span>
-            <select id="cp-fokus">
-              <option value="mengaitkan materi dengan kehidupan sehari-hari, lingkungan sekitar, dan pengalaman nyata peserta didik" selected>Kehidupan Sehari-hari &amp; Lingkungan Sekitar</option>
-              <option value="pembelajaran berdiferensiasi (konten, proses, produk) sesuai kesiapan, minat, dan profil belajar siswa">Diferensiasi Profil Siswa</option>
-              <option value="pemecahan masalah nyata (problem-based) yang dekat dengan keseharian siswa">Problem-Based Keseharian</option>
-              <option value="penguatan literasi, numerasi, dan penalaran kritis melalui eksplorasi visual di layar PID">Literasi, Numerasi &amp; PID</option>
-              <option value="kearifan lokal, budaya daerah, dan nilai karakter/profil lulusan sesuai lingkungan sekolah">Kearifan Lokal &amp; Karakter</option>
-              <option value="dunia bermain, cerita, dan eksplorasi konkret yang ramah usia anak (PAUD / SD)">Dunia Bermain &amp; Eksploratif (PAUD / SD)</option>
-              <option value="potensi daerah, dunia kerja/industri, dan proyek kewirausahaan (SMA / SMK)">Potensi Daerah &amp; Dunia Kerja (SMA / SMK)</option>
-            </select>
-          </label>
-          <label class="fld full"><span>Catatan Khusus Tambahan (Opsional)</span>
-            <input id="cp-catatan">
-          </label>
-        </div>
-      </details>
-    </form>
-  </div>
-
-  <div class="racik-right">
-    <div class="racik-out-head">
-      <span>Pratinjau Prompt Otomatis</span>
-      <span class="racik-badge">Tahap 1 · Dokumen CP/TP/ATP</span>
-    </div>
-    <pre class="racik-out" id="cp-out" aria-label="Pratinjau Prompt Analisis Materi Esensial, TP dan ATP"></pre>
-    <div class="racik-btns">
-      <button type="button" class="chip solid" data-copy-el="cp-out">Salin Prompt CP → TP/ATP</button>
-      <button type="button" class="chip" id="cp-reset">Reset</button>
-    </div>
-    <div class="racik-links">
-      <a class="chip chip-sm" href="https://bpmpbabel.kemendikdasmen.go.id/PPID/wp-content/uploads/2025/07/KepKaBSKAP-046_2025-ttg-CP.pdf" target="_blank" rel="noopener">PDF CP 046/2025 ↗</a>
-      <a class="chip chip-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
-      <a class="chip chip-sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
-      <a class="chip chip-sm" href="https://claude.ai" target="_blank" rel="noopener">Claude ↗</a>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- SLIDE 10: RACIK PROMPT RPM / MODUL AJAR (FLEKSIBEL) -->
-<section id="racik-rpm" class="mint">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">Praktik 02 · Penyusunan Dokumen Utuh RPM / Modul Ajar (Fleksibel)</p>
-<h2>Racik <i>Prompt</i> RPM / Modul Ajar (Semua Jenjang &amp; Mapel)</h2>
-<div class="racik">
-  <div class="racik-form-card">
-    <form class="fgrid" id="rpm-form" autocomplete="off">
-      <div class="fsec-title">1 · Identitas, Cakupan &amp; Target Pembelajaran</div>
-      <label class="fld"><span>Jenjang &amp; Fase</span>
-        <select id="rpm-jenjang">
-          <option value="PAUD / TK / RA (Fase Fondasi)">PAUD / TK / RA (Fase Fondasi)</option>
-          <option value="SD / MI Kelas I–II (Fase A)">SD / MI Kelas I–II (Fase A)</option>
-          <option value="SD / MI Kelas III–IV (Fase B)">SD / MI Kelas III–IV (Fase B)</option>
-          <option value="SD / MI Kelas V–VI (Fase C)">SD / MI Kelas V–VI (Fase C)</option>
-          <option value="SMP / MTs Kelas VII–IX (Fase D)">SMP / MTs Kelas VII–IX (Fase D)</option>
-          <option value="SMA / MA Kelas X (Fase E)" selected>SMA / MA Kelas X (Fase E)</option>
-          <option value="SMA / MA Kelas XI–XII (Fase F)">SMA / MA Kelas XI–XII (Fase F)</option>
-          <option value="SMK / MAK Kelas X (Fase E)">SMK / MAK Kelas X (Fase E)</option>
-          <option value="SMK / MAK Kelas XI–XII (Fase F)">SMK / MAK Kelas XI–XII (Fase F)</option>
-          <option value="SLB / Pendidikan Khusus (Fase A–F)">SLB / Pendidikan Khusus (Fase A–F)</option>
-        </select>
-      </label>
-      <label class="fld"><span>Mata Pelajaran / Tema / Bidang</span><input id="rpm-mapel" value="Matematika"></label>
-      <label class="fld full"><span>Basis / Cakupan Penyusunan RPM (Sesuai Kebutuhan Guru)</span>
-        <select id="rpm-cakupan">
-          <option value="gabungan beberapa Tujuan Pembelajaran (TP) sekaligus dalam 1 Bab / 1 Topik / 1 Tema secara terpadu" selected>Beberapa TP dalam 1 Bab / Topik / Tema (Terpadu)</option>
-          <option value="1 Tujuan Pembelajaran (TP) spesifik secara mendalam">Fokus 1 Tujuan Pembelajaran (TP)</option>
-          <option value="1 pertemuan tatap muka / RPP harian langsung dari topik materi">1 Pertemuan Tatap Muka / RPP Harian</option>
-          <option value="1 unit proyek (PjBL) atau tema lintas mata pelajaran selama beberapa pertemuan">Unit Proyek / Tema Lintas Mapel (Multi-Pertemuan)</option>
-        </select>
-      </label>
-      <label class="fld full"><span>Topik / Materi Pokok / Tema</span><input id="rpm-materi" value="Fungsi Eksponen, Pertumbuhan &amp; Peluruhan dalam Kehidupan Nyata"></label>
-      <label class="fld"><span>Jumlah / Urutan Pertemuan</span><input id="rpm-pertemuan" value="2 Pertemuan (Pertemuan 1–2)"></label>
-      <label class="fld"><span>Alokasi Waktu</span><input id="rpm-waktu" value="4 JP (2 x 2 JP @ 45 menit)"></label>
-      <label class="fld full"><span>Tujuan Pembelajaran (TP) / Target Kompetensi (Boleh 1 TP, Beberapa TP, atau Ringkasan Target)</span>
-        <textarea id="rpm-tp" rows="2">1) Peserta didik mampu menggeneralisasi sifat-sifat bilangan berpangkat dan fungsi eksponen; 2) Peserta didik mampu memodelkan dan menyelesaikan masalah kontekstual pertumbuhan serta peluruhan menggunakan eksponen.</textarea>
-      </label>
-
-      <div class="fsec-title">2 · Pendekatan &amp; Format Dokumen Utuh</div>
-      <label class="fld full"><span>Model / Pendekatan Pembelajaran</span>
-        <select id="rpm-model">
-          <option value="Pembelajaran Mendalam (Deep Learning: Berkesadaran, Bermakna, Menggembirakan)" selected>Pembelajaran Mendalam (Deep Learning)</option>
-          <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
-          <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
-          <option value="Discovery / Inquiry Learning">Discovery / Inquiry Learning</option>
-          <option value="Pembelajaran Berdiferensiasi (Konten, Proses, Produk)">Pembelajaran Berdiferensiasi</option>
-          <option value="Bermain Sambil Belajar & Eksplorasi Konkret (PAUD / SD Awal)">Bermain Sambil Belajar &amp; Eksploratif (PAUD / SD)</option>
-        </select>
-      </label>
-      <div class="fld full"><span>Format File Unduhan (A4 Portrait · Times New Roman · Ink-Friendly)</span>
-        <div class="pills seg-pills">
-          <label class="pill"><input type="radio" name="rpm-file-opt" value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" checked><b>Word (.docx)</b></label>
-          <label class="pill"><input type="radio" name="rpm-file-opt" value="dokumen PDF (.pdf) utuh rapi siap cetak"><b>PDF (.pdf)</b></label>
-          <label class="pill"><input type="radio" name="rpm-file-opt" value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf) utuh siap cetak"><b>Keduanya (.docx &amp; .pdf)</b></label>
-        </div>
-      </div>
-      <div class="doc-meta-row">
-        <label class="fld"><span>Nama Sekolah</span><input id="rpm-sekolah" data-sync="sekolah"></label>
-        <label class="fld"><span>Kota/Kab. &amp; Tanggal TTD</span><input id="rpm-ttd" data-sync="ttd"></label>
-        <label class="fld"><span>Penyusun (Nama &amp; NIP/NUPTK)</span><input id="rpm-penulis" data-sync="penulis"></label>
-        <label class="fld"><span>Kepala Sekolah (Nama &amp; NIP)</span><input id="rpm-ks" data-sync="ks"></label>
-      </div>
-
-      <details class="adv-box">
-        <summary>
-          <span class="adv-lbl">⚙ Pengaturan Tambahan (Opsional)</span>
-          <span class="adv-hint">8 Dimensi Profil · Asesmen &amp; LKPD · Karakteristik Siswa · Media</span>
-        </summary>
-        <div class="adv-grid">
-          <div class="fld full"><span>Dimensi Profil Lulusan (8 Dimensi)</span>
-            <div class="pills pills-compact">
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Keimanan dan Ketakwaan terhadap Tuhan YME"><b>Keimanan &amp; Ketakwaan</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Kewargaan"><b>Kewargaan</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Penalaran Kritis" checked><b>Penalaran Kritis</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Kreativitas" checked><b>Kreativitas</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Kolaborasi" checked><b>Kolaborasi</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Kemandirian"><b>Kemandirian</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Kesehatan"><b>Kesehatan</b></label>
-              <label class="pill"><input type="checkbox" name="rpmdim" value="Komunikasi" checked><b>Komunikasi</b></label>
+        <div class="cp-stage rise d3">
+          <!-- Device Kiri: Peracik Prompt CP & RPM -->
+          <div class="cp-device cp-dev-left" aria-hidden="true">
+            <div class="cp-notch"></div>
+            <div class="cp-screen cp-scr-light">
+              <div class="cp-scr-kicker">RACIK PROMPT OTOMATIS</div>
+              <div class="cp-scr-title">CP &rarr; TP/ATP &amp; RPM</div>
+              <div class="cp-scr-card">
+                <div class="cp-scr-row"><b>Jenjang</b><span>PAUD &ndash; SMK &amp; SLB</span></div>
+                <div class="cp-scr-row"><b>Mapel</b><span>Semua Pelajaran</span></div>
+                <div class="cp-scr-row"><b>Format</b><span>Word .docx &amp; PDF</span></div>
+              </div>
+              <div class="cp-scr-cta">Salin Prompt Siap Pakai</div>
+              <div class="cp-scr-foot">
+                <span>A4 Portrait &middot; Times New Roman</span>
+                <span>Siap Cetak &amp; Ink-Friendly</span>
+              </div>
             </div>
           </div>
-          <div class="fld full"><span>Jenis Asesmen &amp; Perangkat Evaluasi</span>
-            <div class="pills pills-compact">
-              <label class="pill"><input type="checkbox" name="rpmases" value="Asesmen Awal (diagnostik kesiapan belajar)" checked><b>Asesmen Awal</b></label>
-              <label class="pill"><input type="checkbox" name="rpmases" value="Asesmen Formatif (observasi proses & kuis interaktif di PID)" checked><b>Formatif</b></label>
-              <label class="pill"><input type="checkbox" name="rpmases" value="Asesmen Sumatif (uji ketercapaian target lengkap kunci jawaban)"><b>Sumatif</b></label>
-              <label class="pill"><input type="checkbox" name="rpmases" value="LKPD utuh siap cetak lengkap langkah kerja dan soal" checked><b>LKPD Siap Cetak</b></label>
-              <label class="pill"><input type="checkbox" name="rpmases" value="Rubrik penilaian sikap, pengetahuan, dan keterampilan berbentuk tabel" checked><b>Rubrik Tabel</b></label>
+
+          <!-- Device Kanan: MPI Interaktif Layar Sentuh PID -->
+          <div class="cp-device cp-dev-right" aria-hidden="true">
+            <div class="cp-notch"></div>
+            <div class="cp-screen cp-scr-dark">
+              <div class="cp-scr-kicker cp-k-warm">PERANGKAT INTERAKTIF DIGITAL</div>
+              <div class="cp-scr-title cp-t-light">9 Ragam MPI Layar PID</div>
+              <div class="cp-scr-mini-grid">
+                <div class="cp-mini-tile"><b>01</b><span>Game Kuis</span></div>
+                <div class="cp-mini-tile"><b>02</b><span>Simulasi</span></div>
+                <div class="cp-mini-tile"><b>03</b><span>Lab Virtual</span></div>
+                <div class="cp-mini-tile"><b>04</b><span>Board Game</span></div>
+              </div>
+              <div class="cp-scr-cta cp-cta-glow">Jalankan Offline di PID</div>
+              <div class="cp-scr-foot cp-f-dark">
+                <span>1 File HTML Mandiri</span>
+                <span>Sentuh &middot; Seret &middot; Skor Real-Time</span>
+              </div>
             </div>
           </div>
-          <label class="fld full"><span>Karakteristik &amp; Kesiapan Siswa</span>
-            <textarea id="rpm-siswa" rows="2">Peserta didik kelas X memiliki kesiapan numerasi beragam, aktif saat mengeksplorasi grafik interaktif dan berdiskusi kelompok di depan layar sentuh PID.</textarea>
-          </label>
-          <label class="fld full"><span>Media, Alat &amp; Bahan</span>
-            <input id="rpm-media" value="Perangkat Interaktif Digital (PID), MPI interaktif, papan tulis, LKPD cetak, alat tulis &amp; grafik">
-          </label>
+
+          <!-- 4 Pil Mengambang Interaktif (Adopsi Callout Referensi) -->
+          <button type="button" class="cp-pill cp-p1" data-go="racik-cp">CP &rarr; TP/ATP</button>
+          <button type="button" class="cp-pill cp-p2" data-go="racik-rpm">RPM Utuh</button>
+          <button type="button" class="cp-pill cp-p3" data-go="ide-mpi">9 Ragam MPI</button>
+          <button type="button" class="cp-pill cp-p4" data-go="racik-mpi">Layar PID</button>
         </div>
-      </details>
-    </form>
+
+        <footer class="cp-bottom rise d4">
+          <div class="cp-links">
+            <a href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener">IG: @za.kiatun ↗</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">LinkedIn: zakiatunnufus
+              ↗</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://wa.me/6281273790050" target="_blank" rel="noopener">WA: 0812-7379-0050 ↗</a>
+          </div>
+          <div class="cp-actions">
+            <button type="button" class="chip solid" data-go="profil"><svg aria-hidden="true" width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>Mulai Materi</button>
+            <button type="button" class="chip" data-open="help"><svg aria-hidden="true" width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>Petunjuk Navigasi</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- SLIDE 2: PROFIL PEMATERI -->
+      <section id="profil" class="profil-hero">
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <div class="ph-shell">
+          <div class="ph-head rise d1">
+            <div class="ph-hello-wrap">
+              <span class="ph-hello">Halo!</span>
+              <svg class="ph-spark" width="38" height="36" viewBox="0 0 38 36" fill="none" aria-hidden="true">
+                <path d="M8 22L10 6" stroke="#FF8800" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M16 25L29 11" stroke="#FF8800" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M19 31L34 26" stroke="#FF8800" stroke-width="3.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h2 class="ph-title">
+              <span class="ph-title-top">Saya <span class="ph-accent">Zakiatun Nufus,</span></span>
+              <span class="ph-title-role">Guru Produktif RPL</span>
+            </h2>
+          </div>
+
+          <div class="ph-grid">
+            <div class="ph-left rise d2">
+              <svg class="ph-quote-mark" width="44" height="34" viewBox="0 0 44 34" fill="currentColor"
+                aria-hidden="true">
+                <path
+                  d="M17.2 0C8.1 3.4 2 10.6 2 20.6C2 28.4 6.8 34 13.4 34C18.8 34 22.8 29.8 22.8 24.4C22.8 19.2 19.2 15.6 14.2 15.6C12.7 15.6 11.4 16 10.5 16.5C11.4 11.5 14.8 7.6 19.8 5.2L17.2 0ZM39.6 0C30.5 3.4 24.4 10.6 24.4 20.6C24.4 28.4 29.2 34 35.8 34C41.2 34 45.2 29.8 45.2 24.4C45.2 19.2 41.6 15.6 36.6 15.6C35.1 15.6 33.8 16 32.9 16.5C33.8 11.5 37.2 7.6 42.2 5.2L39.6 0Z"
+                  transform="translate(-2 0)" />
+              </svg>
+              <p class="ph-quote">
+                Saya percaya kehadiran AI dan PID akan <b>memudahkan guru</b> dalam proses pembelajaran di kelas.
+                Sebagai pendidik, kita perlu terus <span class="ph-accent-b">beradaptasi &amp; mengasah kemampuan</span>
+                agar teknologi benar-benar membantu kita.
+              </p>
+              <p class="ph-edu"><b>S1 Ilmu Komputer</b> · Universitas Lampung (2021)</p>
+              <a class="ph-btn ph-btn-outline" href="https://wa.me/6281273790050" target="_blank" rel="noopener">Sapa di
+                WhatsApp ↗</a>
+            </div>
+
+            <div class="ph-center rise d1">
+              <div class="ph-circle">
+                <img src="assets/profil.png" alt="Foto Zakiatun Nufus, S.Kom.">
+              </div>
+            </div>
+
+            <div class="ph-right rise d2">
+              <div class="ph-stars" aria-label="5 bintang dedikasi mengajar">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                </svg>
+              </div>
+              <div class="ph-stat">5+ Tahun</div>
+              <div class="ph-stat-sub">Pengalaman Mengajar</div>
+              <p class="ph-exp-note">SMKN 1 Air Naningan (PPPK RPL)<br>eks SMKN 1 Kotaagung Barat (TKJ)</p>
+              <button type="button" class="ph-btn ph-btn-solid" data-go="beranda">Lihat Peta Materi →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: BERANDA / DAFTAR ISI -->
+      <section id="beranda" class="mint">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">Beranda</p>
+        <h2>Peta Materi &amp; <i>Praktik</i> Hari Ini</h2>
+        <div class="menu-grid">
+          <button type="button" class="mcard rise d1" data-go="profil"><span class="mnum">Perkenalan</span>
+            <h3>Profil Pemateri</h3>
+            <p>Zakiatun Nufus, S.Kom. · SMKN 1 Air Naningan</p>
+          </button>
+          <button type="button" class="mcard rise d1" data-go="alur"><span class="mnum">Bagian 01</span>
+            <h3>Alur Kegiatan</h3>
+            <p>Dari CP, RPM, MPI, Microteaching hingga RTL</p>
+          </button>
+          <button type="button" class="mcard rise d1" data-go="berteman"><span class="mnum">Bagian 02</span>
+            <h3>Berteman AI</h3>
+            <p>Kolaborasi untuk guru pemula &amp; mahir</p>
+          </button>
+          <button type="button" class="mcard rise d2" data-go="pid"><span class="mnum">Bagian 03</span>
+            <h3>Sinergi PID</h3>
+            <p>Menghidupkan layar sentuh bantuan negara</p>
+          </button>
+          <button type="button" class="mcard rise d2" data-go="ekosistem"><span class="mnum">Bagian 04</span>
+            <h3>3 AI Gratis</h3>
+            <p>Peran Gemini, ChatGPT &amp; Claude</p>
+          </button>
+          <button type="button" class="mcard hot rise d3" data-go="racik-cp"><span class="mnum">Praktik 01</span>
+            <h3>CP → TP &amp; ATP</h3>
+            <p>Dokumen analisis materi esensial, TP &amp; ATP</p>
+          </button>
+          <button type="button" class="mcard hot rise d3" data-go="racik-rpm"><span class="mnum">Praktik 02</span>
+            <h3>Racik Prompt RPM</h3>
+            <p>Susun RPM / Modul Ajar sesuai kebutuhan</p>
+          </button>
+          <button type="button" class="mcard hot rise d4" data-go="racik-mpi"><span class="mnum">Praktik 03</span>
+            <h3>Racik Prompt MPI</h3>
+            <p>Buat media interaktif layar PID</p>
+          </button>
+          <button type="button" class="mcard hot rise d4" data-go="demo-uji"><span class="mnum">Praktik 04</span>
+            <h3>Microteaching &amp; Uji PID</h3>
+            <p>Simulasi mengajar &amp; uji coba karya bersama</p>
+          </button>
+          <button type="button" class="mcard hot rise d5" data-go="unggah-rtl"><span class="mnum">Penutup</span>
+            <h3>Unggah &amp; RTL</h3>
+            <p>Folder Drive karya &amp; form RTL cetak</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ALUR KEGIATAN -->
+      <section id="alur">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">01 · Flow Kegiatan</p>
+        <h2>Alur Pengimbasan: Dari CP BSKAP ke <i>Karya PID</i></h2>
+        <p class="lead">Dirancang runtut dan fleksibel untuk guru semua jenjang &amp; mata pelajaran sesuai karakter
+          sekolah dan murid masing-masing. Klik langkah mana saja untuk langsung melompat.</p>
+        <div class="flow">
+          <button type="button" class="step rise d1" data-go="berteman"><span class="num">1</span><span
+              class="title">Pola Pikir &amp; PID</span><span class="hint">Berteman dengan AI &amp; optimalisasi layar
+              sentuh PID</span></button>
+          <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24">
+            <line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M18 4 L31 12 L18 20 Z" fill="#FF8800" />
+          </svg>
+          <button type="button" class="step hot rise d2" data-go="racik-cp"><span class="num">2</span><span
+              class="title">CP → TP &amp; ATP</span><span class="hint">Dokumen utuh analisis materi esensial, TP &amp;
+              ATP</span></button>
+          <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24">
+            <line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M18 4 L31 12 L18 20 Z" fill="#FF8800" />
+          </svg>
+          <button type="button" class="step hot rise d3" data-go="racik-rpm"><span class="num">3</span><span
+              class="title">Dokumen RPM</span><span class="hint">Susun RPM / Modul Ajar &amp; LKPD sesuai
+              kebutuhan</span></button>
+          <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24">
+            <line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M18 4 L31 12 L18 20 Z" fill="#FF8800" />
+          </svg>
+          <button type="button" class="step hot rise d4" data-go="racik-mpi"><span class="num">4</span><span
+              class="title">MPI Layar PID</span><span class="hint">Olah RPM / materi ajar jadi media HTML
+              interaktif</span></button>
+          <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24">
+            <line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M18 4 L31 12 L18 20 Z" fill="#FF8800" />
+          </svg>
+          <button type="button" class="step hot rise d5" data-go="demo-uji"><span class="num">5</span><span
+              class="title">Microteaching</span><span class="hint">Uji coba &amp; praktik mengajar karya peserta bersama
+              di PID</span></button>
+          <svg class="fconn" aria-hidden="true" width="24" height="20" viewBox="0 0 32 24">
+            <line x1="2" y1="12" x2="20" y2="12" stroke="#FF8800" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M18 4 L31 12 L18 20 Z" fill="#FF8800" />
+          </svg>
+          <button type="button" class="step plum-card rise d5" data-go="unggah-rtl"><span class="num">6</span><span
+              class="title">Unggah &amp; RTL</span><span class="hint">Unggah karya ke Drive &amp; lengkapi komitmen
+              RTL</span></button>
+        </div>
+        <div class="spacer"></div>
+        <p class="target-note"><b>Target Akhir Sesi:</b> Setiap guru pulang membawa <b>Dokumen Analisis TP/ATP</b> +
+          <b>RPM / Modul Ajar</b> + <b>1 File MPI Web (.html)</b> yang telah <b>diuji coba lewat Microteaching di
+            PID</b> + <b>Komitmen RTL</b>.</p>
+      </section>
+
+      <!-- SLIDE 5: KENAPA BERTEMAN DENGAN AI -->
+      <section id="berteman" class="dark">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">02 · Kenapa Harus Berteman dengan AI?</p>
+        <div class="spacer"></div>
+        <p class="big rise d1">AI Bukan Pengganti Guru,</p>
+        <p class="statement rise d2">melainkan <span class="hl-sand">asisten kreatif</span> yang membebaskan guru dari
+          beban teknis agar fokus mendidik manusia.</p>
+        <div class="spacer"></div>
+        <div class="cards cards-dark rise d3">
+          <div class="card card-glass">
+            <h3>Bagi Guru Pemula</h3>
+            <p class="desc">Tidak perlu jago <i>coding</i> atau desain grafis. Cukup bisa bercerita tentang kebutuhan
+              kelas dalam bahasa Indonesia sehari-hari.</p>
+          </div>
+          <div class="card card-glass">
+            <h3>Bagi Guru yang Sudah Mahir</h3>
+            <p class="desc">AI mempercepat riset, diferensiasi materi lintas jenjang, pembuatan simulasi interaktif,
+              hingga penyusunan rubrik asesmen dalam hitungan menit.</p>
+          </div>
+          <div class="card card-glass">
+            <h3>Guru Tetap Nahkoda</h3>
+            <p class="desc">AI menyusun draf dan kode; guru memvalidasi kebenaran konsep, kesesuaian CP/TP, serta
+              konteks karakter murid.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: MEMANFAATKAN PID BANTUAN NEGARA -->
+      <section id="pid" class="mint">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">03 · Optimalisasi Perangkat Interaktif Digital (PID)</p>
+        <h2>Jangan Biarkan PID Hanya Jadi <i>Layar Presentasi</i></h2>
+        <div class="compare">
+          <div class="col plain rise d1">
+            <h3 class="col-title-plain">Pola Lama (Pasif)</h3>
+            <p class="col-sub-plain">PID hanya menggantikan proyektor</p>
+            <div class="row">
+              <p>1. Menampilkan salindia PPT atau dokumen PDF statis.</p>
+            </div>
+            <div class="row">
+              <p>2. Siswa hanya duduk menonton dari bangku masing-masing.</p>
+            </div>
+            <div class="row">
+              <p>3. Fitur layar sentuh canggih PID belum dimanfaatkan optimal.</p>
+            </div>
+          </div>
+          <div class="col live rise d2">
+            <h3 class="col-title-live">Pola Baru dengan AI (Interaktif)</h3>
+            <p class="col-sub-live">PID menjadi laboratorium &amp; arena belajar</p>
+            <div class="row">
+              <p>1. Guru membuat <b>MPI berbasis HTML</b> dengan bantuan AI sesuai TP.</p>
+            </div>
+            <div class="row">
+              <p>2. Siswa maju menyentuh layar PID: menyeret komponen, simulasi praktik SMK, atau kuis tim SMA.</p>
+            </div>
+            <div class="row">
+              <p>3. Media berjalan <b>offline maupun online</b> di peramban PID tanpa instal aplikasi rumit.</p>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="chip solid" data-go="ide-mpi">Lihat 9 Jenis MPI PID →</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 9 JENIS MPI YANG DAPAT DIBUAT UNTUK PID -->
+      <section id="ide-mpi">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">03B · Ragam Media Pembelajaran Interaktif (MPI)</p>
+        <h2>9 Jenis <i>MPI Spesifik</i> untuk Layar PID</h2>
+        <p class="lead">Setiap jenis MPI punya bentuk, alur, dan fungsi belajar yang <b>berbeda &amp; fokus</b>. Buka
+          contohnya di tab baru atau langsung racik prompt-nya!</p>
+        <div class="mpi-grid">
+          <article class="mpi-card rise d1">
+            <div class="mpi-top"><span class="mpi-num">01</span><span class="mpi-ex">Skor · Split-Screen</span></div>
+            <h3>Game Edukasi / Kuis Interaktif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/01-game-kuis.html" target="_blank" rel="noopener">Lihat Contoh
+                ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="game-kuis">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d1">
+            <div class="mpi-top"><span class="mpi-num">02</span><span class="mpi-ex">Slider · Animasi Live</span>
+            </div>
+            <h3>Simulasi / Animasi Interaktif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/02-simulasi.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="simulasi">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d1">
+            <div class="mpi-top"><span class="mpi-num">03</span><span class="mpi-ex">Navigasi · Stylus</span></div>
+            <h3>Modul / Slide Interaktif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/03-modul-slide.html" target="_blank" rel="noopener">Lihat Contoh
+                ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="modul-slide">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d2">
+            <div class="mpi-top"><span class="mpi-num">04</span><span class="mpi-ex">Step-by-Step · Hint</span></div>
+            <h3>Tutorial Interaktif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/04-tutorial.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="tutorial">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d2">
+            <div class="mpi-top"><span class="mpi-num">05</span><span class="mpi-ex">Level · Ulangi Salah</span>
+            </div>
+            <h3>Latihan Soal / Drill Interaktif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/05-drill.html" target="_blank" rel="noopener">Lihat Contoh ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="drill">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d2">
+            <div class="mpi-top"><span class="mpi-num">06</span><span class="mpi-ex">Visual · Hotspot</span></div>
+            <h3>Peta Konsep / Diagram / Infografis</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/06-infografis.html" target="_blank" rel="noopener">Lihat Contoh
+                ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="infografis">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d3">
+            <div class="mpi-top"><span class="mpi-num">07</span><span class="mpi-ex">Flip 3D · Penguasaan</span>
+            </div>
+            <h3>Flashcard / Kartu Pintar Interaktif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/07-flashcard.html" target="_blank" rel="noopener">Lihat Contoh
+                ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="flashcard">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d3">
+            <div class="mpi-top"><span class="mpi-num">08</span><span class="mpi-ex">Seret · Uji · Tabel</span></div>
+            <h3>Eksperimen / Laboratorium Virtual</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/08-lab-virtual.html" target="_blank" rel="noopener">Lihat Contoh
+                ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="lab-virtual">Racik Prompt →</button>
+            </div>
+          </article>
+          <article class="mpi-card rise d3">
+            <div class="mpi-top"><span class="mpi-num">09</span><span class="mpi-ex">Wheel · Drag-Drop</span></div>
+            <h3>Papan Permainan Edukatif</h3>
+            <div class="mpi-card-acts">
+              <a class="mpi-act demo" href="examples/09-board-game.html" target="_blank" rel="noopener">Lihat Contoh
+                ↗</a>
+              <button type="button" class="mpi-act" data-mpi-preset="board-game">Racik Prompt →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: EKOSISTEM AI GRATIS (GEMINI, CHATGPT & CLAUDE) -->
+      <section id="ekosistem">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">04 · Strategi Trio AI Gratis</p>
+        <h2>Trio <i>AI Gratis</i>: Gemini, ChatGPT &amp; Claude</h2>
+        <p class="lead">Semua bisa dipakai gratis! Pilih atau kombinasikan ketiganya sesuai kebutuhan penyusunan
+          perangkat ajar Anda.</p>
+        <div class="cards cards-trio">
+          <div class="card card-indigo rise d1">
+            <div class="card-head">
+              <h3>Google Gemini</h3>
+              <span class="tag bg-sand">CP, RPM &amp; Canvas</span>
+            </div>
+            <p class="desc desc-ink"><b>Akses super mudah:</b> Tinggal masuk pakai akun Google / Belajar.id.</p>
+            <p class="desc"><b>Andalan untuk:</b> Membedah CP BSKAP menjadi TP &amp; ATP kontekstual, menyusun <b>RPM /
+                Modul Ajar</b> lengkap, serta pratinjau kode HTML di fitur <i>Canvas</i>.</p>
+          </div>
+
+          <div class="card card-navy rise d2">
+            <div class="card-head">
+              <h3>ChatGPT</h3>
+              <span class="tag bg-rose">Ide, Soal &amp; Canvas</span>
+            </div>
+            <p class="desc desc-cream"><b>Teman diskusi luwes:</b> Sangat enak diajak <i>brainstorming</i> konteks lokal
+              siswa SMA/SMK.</p>
+            <p class="desc desc-soft-light"><b>Andalan untuk:</b> Merumuskan studi kasus kejuruan/SMA, variasi soal
+              HOTS, draf RPM, maupun kode MPI HTML lewat fitur <i>Canvas</i>.</p>
+          </div>
+
+          <div class="card card-plum rise d3">
+            <div class="card-head">
+              <h3>Claude AI</h3>
+              <span class="tag bg-plum">MPI &amp; Artifacts</span>
+            </div>
+            <p class="desc desc-ink"><b>Spesialis antarmuka web:</b> Fitur <i>Artifacts</i> langsung menampilkan media
+              interaktif di samping chat.</p>
+            <p class="desc"><b>Andalan untuk:</b> Membangun <b>MPI berbasis HTML</b> dengan tombol besar ramah layar
+              sentuh PID dalam sekali instruksi matang.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="chip" href="https://gemini.google.com" target="_blank" rel="noopener">Buka Gemini ↗</a>
+          <a class="chip" href="https://chatgpt.com" target="_blank" rel="noopener">Buka ChatGPT ↗</a>
+          <a class="chip solid" href="https://claude.ai" target="_blank" rel="noopener">Buka Claude AI ↗</a>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: RACIK PROMPT CP BSKAP KE MATERI ESENSIAL, TP & ATP -->
+      <section id="racik-cp" class="mint">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">Praktik 01 · Bedah CP BSKAP ke Materi Esensial, TP &amp; ATP</p>
+        <h2>Racik <i>Prompt</i> Analisis Materi Esensial, TP &amp; ATP</h2>
+        <div class="racik">
+          <div class="racik-form-card">
+            <form class="fgrid" id="cp-form" autocomplete="off">
+              <div class="fsec-title">1 · Identitas Kelas &amp; Alokasi Waktu</div>
+              <label class="fld"><span>Jenjang &amp; Fase</span>
+                <select id="cp-jenjang">
+                  <option value="PAUD / TK / RA (Fase Fondasi)">PAUD / TK / RA (Fase Fondasi)</option>
+                  <option value="SD / MI Kelas I–II (Fase A)">SD / MI Kelas I–II (Fase A)</option>
+                  <option value="SD / MI Kelas III–IV (Fase B)">SD / MI Kelas III–IV (Fase B)</option>
+                  <option value="SD / MI Kelas V–VI (Fase C)">SD / MI Kelas V–VI (Fase C)</option>
+                  <option value="SMP / MTs Kelas VII–IX (Fase D)">SMP / MTs Kelas VII–IX (Fase D)</option>
+                  <option value="SMA / MA Kelas X (Fase E)" selected>SMA / MA Kelas X (Fase E)</option>
+                  <option value="SMA / MA Kelas XI–XII (Fase F)">SMA / MA Kelas XI–XII (Fase F)</option>
+                  <option value="SMK / MAK Kelas X (Fase E)">SMK / MAK Kelas X (Fase E)</option>
+                  <option value="SMK / MAK Kelas XI–XII (Fase F)">SMK / MAK Kelas XI–XII (Fase F)</option>
+                  <option value="SLB / Pendidikan Khusus (Fase A–F)">SLB / Pendidikan Khusus (Fase A–F)</option>
+                </select>
+              </label>
+              <label class="fld"><span>Mata Pelajaran / Tema / Bidang</span><input id="cp-mapel"
+                  value="Matematika"></label>
+              <div class="meta-3col">
+                <label class="fld"><span>Semester</span>
+                  <select id="cp-semester" data-sync="semester">
+                    <option value="Ganjil (Semester 1)" selected>Ganjil (Sem. 1)</option>
+                    <option value="Genap (Semester 2)">Genap (Sem. 2)</option>
+                    <option value="Ganjil & Genap (1 Tahun Pelajaran)">1 Tahun Penuh</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Tahun Ajaran</span><input id="cp-tahun" data-sync="tahun"
+                    value="2026/2027"></label>
+                <label class="fld"><span>Alokasi JP</span><input id="cp-jp" value="54 JP / Semester"></label>
+              </div>
+
+              <div class="fsec-title">2 · Bahan CP BSKAP &amp; Konteks Sekolah</div>
+              <label class="fld full"><span>Elemen CP / Lingkup Materi</span><input id="cp-elemen"
+                  value="Bilangan — Eksponen dan Logaritma"></label>
+              <label class="fld full"><span>Kutipan CP (Acuan: KepKa BSKAP No. 046/2025)</span>
+                <textarea id="cp-teks"
+                  rows="2">Di akhir fase E, peserta didik dapat menggeneralisasi sifat-sifat bilangan berpangkat (termasuk bilangan pangkat pecahan) serta menerapkan konsep eksponen dan logaritma untuk menyelesaikan masalah kontekstual.</textarea>
+              </label>
+              <label class="fld full"><span>Latar Belakang Siswa &amp; Konteks Lokal Sekolah</span>
+                <textarea id="cp-konteks"
+                  rows="2">Siswa kelas X dengan tingkat kemampuan numerasi beragam, terbiasa menggunakan ponsel, dan lebih cepat memahami konsep abstrak melalui visualisasi grafik serta kasus nyata pertumbuhan/keuangan sehari-hari.</textarea>
+              </label>
+
+              <div class="fsec-title">3 · Keluaran Dokumen Utuh Siap Cetak</div>
+              <label class="fld full"><span>Cakupan TP &amp; ATP yang Dihasilkan</span>
+                <select id="cp-jumlah">
+                  <option
+                    value="3 sampai 5 Tujuan Pembelajaran (TP) yang disusun menjadi Alur Tujuan Pembelajaran (ATP) berurutan dari mudah ke kompleks (1 Elemen / 1 Bab)"
+                    selected>3–5 TP + ATP Berurutan (1 Elemen / Bab)</option>
+                  <option
+                    value="1 sampai 2 Tujuan Pembelajaran (TP) inti beserta posisinya dalam Alur Tujuan Pembelajaran (ATP) yang siap langsung diturunkan ke RPM">
+                    1–2 TP Fokus (Siap Langsung ke RPM)</option>
+                  <option
+                    value="6 sampai 8 Tujuan Pembelajaran (TP) komprehensif lengkap dengan pemetaan ATP untuk 1 semester">
+                    6–8 TP + ATP Lengkap (1 Semester)</option>
+                  <option
+                    value="pemetaan TP & ATP lengkap untuk 1 tahun pelajaran (Semester Ganjil dan Genap) yang terdistribusi merata">
+                    Pemetaan TP &amp; ATP 1 Tahun Pelajaran</option>
+                  <option
+                    value="pemetaan TP & ATP bertingkat (dasar, menengah, mahir) sesuai diferensiasi kesiapan belajar siswa">
+                    TP &amp; ATP Bertingkat (Dasar – Mahir)</option>
+                </select>
+              </label>
+              <div class="fld full"><span>Format File Unduhan (A4 Portrait · Times New Roman · Ink-Friendly)</span>
+                <div class="pills seg-pills">
+                  <label class="pill"><input type="radio" name="cp-file-opt"
+                      value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" checked><b>Word
+                      (.docx)</b></label>
+                  <label class="pill"><input type="radio" name="cp-file-opt"
+                      value="dokumen PDF (.pdf) utuh rapi siap cetak"><b>PDF (.pdf)</b></label>
+                  <label class="pill"><input type="radio" name="cp-file-opt"
+                      value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf) utuh siap cetak"><b>Keduanya
+                      (.docx &amp; .pdf)</b></label>
+                </div>
+              </div>
+              <div class="doc-meta-row">
+                <label class="fld"><span>Nama Sekolah</span><input id="cp-sekolah" data-sync="sekolah"></label>
+                <label class="fld"><span>Kota/Kab. &amp; Tanggal TTD</span><input id="cp-ttd" data-sync="ttd"></label>
+                <label class="fld"><span>Penyusun (Nama &amp; NIP/NUPTK)</span><input id="cp-penulis"
+                    data-sync="penulis"></label>
+                <label class="fld"><span>Kepala Sekolah (Nama &amp; NIP)</span><input id="cp-ks" data-sync="ks"></label>
+              </div>
+
+              <details class="adv-box">
+                <summary>
+                  <span class="adv-lbl">⚙ Pengaturan Tambahan (Opsional)</span>
+                  <span class="adv-hint">Fokus Kontekstualisasi · Catatan Khusus</span>
+                </summary>
+                <div class="adv-grid">
+                  <label class="fld full"><span>Fokus Kontekstualisasi</span>
+                    <select id="cp-fokus">
+                      <option
+                        value="mengaitkan materi dengan kehidupan sehari-hari, lingkungan sekitar, dan pengalaman nyata peserta didik"
+                        selected>Kehidupan Sehari-hari &amp; Lingkungan Sekitar</option>
+                      <option
+                        value="pembelajaran berdiferensiasi (konten, proses, produk) sesuai kesiapan, minat, dan profil belajar siswa">
+                        Diferensiasi Profil Siswa</option>
+                      <option value="pemecahan masalah nyata (problem-based) yang dekat dengan keseharian siswa">
+                        Problem-Based Keseharian</option>
+                      <option
+                        value="penguatan literasi, numerasi, dan penalaran kritis melalui eksplorasi visual di layar PID">
+                        Literasi, Numerasi &amp; PID</option>
+                      <option
+                        value="kearifan lokal, budaya daerah, dan nilai karakter/profil lulusan sesuai lingkungan sekolah">
+                        Kearifan Lokal &amp; Karakter</option>
+                      <option value="dunia bermain, cerita, dan eksplorasi konkret yang ramah usia anak (PAUD / SD)">
+                        Dunia Bermain &amp; Eksploratif (PAUD / SD)</option>
+                      <option value="potensi daerah, dunia kerja/industri, dan proyek kewirausahaan (SMA / SMK)">Potensi
+                        Daerah &amp; Dunia Kerja (SMA / SMK)</option>
+                    </select>
+                  </label>
+                  <label class="fld full"><span>Catatan Khusus Tambahan (Opsional)</span>
+                    <input id="cp-catatan">
+                  </label>
+                </div>
+              </details>
+            </form>
+          </div>
+
+          <div class="racik-right">
+            <div class="racik-out-head">
+              <span>Pratinjau Prompt Otomatis</span>
+              <span class="racik-badge">Tahap 1 · Dokumen CP/TP/ATP</span>
+            </div>
+            <pre class="racik-out" id="cp-out" aria-label="Pratinjau Prompt Analisis Materi Esensial, TP dan ATP"></pre>
+            <div class="racik-btns">
+              <button type="button" class="chip solid" data-copy-el="cp-out">Salin Prompt CP → TP/ATP</button>
+              <button type="button" class="chip" id="cp-reset">Reset</button>
+            </div>
+            <div class="racik-links">
+              <a class="chip chip-sm"
+                href="https://bpmpbabel.kemendikdasmen.go.id/PPID/wp-content/uploads/2025/07/KepKaBSKAP-046_2025-ttg-CP.pdf"
+                target="_blank" rel="noopener">PDF CP 046/2025 ↗</a>
+              <a class="chip chip-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
+              <a class="chip chip-sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
+              <a class="chip chip-sm" href="https://claude.ai" target="_blank" rel="noopener">Claude ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: RACIK PROMPT RPM / MODUL AJAR (FLEKSIBEL) -->
+      <section id="racik-rpm" class="mint">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">Praktik 02 · Penyusunan Dokumen Utuh RPM / Modul Ajar (Fleksibel)</p>
+        <h2>Racik <i>Prompt</i> RPM / Modul Ajar (Semua Jenjang &amp; Mapel)</h2>
+        <div class="racik">
+          <div class="racik-form-card">
+            <form class="fgrid" id="rpm-form" autocomplete="off">
+              <div class="fsec-title">1 · Identitas, Cakupan &amp; Target Pembelajaran</div>
+              <label class="fld"><span>Jenjang &amp; Fase</span>
+                <select id="rpm-jenjang">
+                  <option value="PAUD / TK / RA (Fase Fondasi)">PAUD / TK / RA (Fase Fondasi)</option>
+                  <option value="SD / MI Kelas I–II (Fase A)">SD / MI Kelas I–II (Fase A)</option>
+                  <option value="SD / MI Kelas III–IV (Fase B)">SD / MI Kelas III–IV (Fase B)</option>
+                  <option value="SD / MI Kelas V–VI (Fase C)">SD / MI Kelas V–VI (Fase C)</option>
+                  <option value="SMP / MTs Kelas VII–IX (Fase D)">SMP / MTs Kelas VII–IX (Fase D)</option>
+                  <option value="SMA / MA Kelas X (Fase E)" selected>SMA / MA Kelas X (Fase E)</option>
+                  <option value="SMA / MA Kelas XI–XII (Fase F)">SMA / MA Kelas XI–XII (Fase F)</option>
+                  <option value="SMK / MAK Kelas X (Fase E)">SMK / MAK Kelas X (Fase E)</option>
+                  <option value="SMK / MAK Kelas XI–XII (Fase F)">SMK / MAK Kelas XI–XII (Fase F)</option>
+                  <option value="SLB / Pendidikan Khusus (Fase A–F)">SLB / Pendidikan Khusus (Fase A–F)</option>
+                </select>
+              </label>
+              <label class="fld"><span>Mata Pelajaran / Tema / Bidang</span><input id="rpm-mapel"
+                  value="Matematika"></label>
+              <label class="fld full"><span>Basis / Cakupan Penyusunan RPM (Sesuai Kebutuhan Guru)</span>
+                <select id="rpm-cakupan">
+                  <option
+                    value="gabungan beberapa Tujuan Pembelajaran (TP) sekaligus dalam 1 Bab / 1 Topik / 1 Tema secara terpadu"
+                    selected>Beberapa TP dalam 1 Bab / Topik / Tema (Terpadu)</option>
+                  <option value="1 Tujuan Pembelajaran (TP) spesifik secara mendalam">Fokus 1 Tujuan Pembelajaran (TP)
+                  </option>
+                  <option value="1 pertemuan tatap muka / RPP harian langsung dari topik materi">1 Pertemuan Tatap Muka
+                    / RPP Harian</option>
+                  <option value="1 unit proyek (PjBL) atau tema lintas mata pelajaran selama beberapa pertemuan">Unit
+                    Proyek / Tema Lintas Mapel (Multi-Pertemuan)</option>
+                </select>
+              </label>
+              <label class="fld full"><span>Topik / Materi Pokok / Tema</span><input id="rpm-materi"
+                  value="Fungsi Eksponen, Pertumbuhan &amp; Peluruhan dalam Kehidupan Nyata"></label>
+              <label class="fld"><span>Jumlah / Urutan Pertemuan</span><input id="rpm-pertemuan"
+                  value="2 Pertemuan (Pertemuan 1–2)"></label>
+              <label class="fld"><span>Alokasi Waktu</span><input id="rpm-waktu"
+                  value="4 JP (2 x 2 JP @ 45 menit)"></label>
+              <label class="fld full"><span>Tujuan Pembelajaran (TP) / Target Kompetensi (Boleh 1 TP, Beberapa TP, atau
+                  Ringkasan Target)</span>
+                <textarea id="rpm-tp"
+                  rows="2">1) Peserta didik mampu menggeneralisasi sifat-sifat bilangan berpangkat dan fungsi eksponen; 2) Peserta didik mampu memodelkan dan menyelesaikan masalah kontekstual pertumbuhan serta peluruhan menggunakan eksponen.</textarea>
+              </label>
+
+              <div class="fsec-title">2 · Pendekatan &amp; Format Dokumen Utuh</div>
+              <label class="fld full"><span>Model / Pendekatan Pembelajaran</span>
+                <select id="rpm-model">
+                  <option value="Pembelajaran Mendalam (Deep Learning: Berkesadaran, Bermakna, Menggembirakan)"
+                    selected>Pembelajaran Mendalam (Deep Learning)</option>
+                  <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
+                  <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
+                  <option value="Discovery / Inquiry Learning">Discovery / Inquiry Learning</option>
+                  <option value="Pembelajaran Berdiferensiasi (Konten, Proses, Produk)">Pembelajaran Berdiferensiasi
+                  </option>
+                  <option value="Bermain Sambil Belajar & Eksplorasi Konkret (PAUD / SD Awal)">Bermain Sambil Belajar
+                    &amp; Eksploratif (PAUD / SD)</option>
+                </select>
+              </label>
+              <div class="fld full"><span>Format File Unduhan (A4 Portrait · Times New Roman · Ink-Friendly)</span>
+                <div class="pills seg-pills">
+                  <label class="pill"><input type="radio" name="rpm-file-opt"
+                      value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" checked><b>Word
+                      (.docx)</b></label>
+                  <label class="pill"><input type="radio" name="rpm-file-opt"
+                      value="dokumen PDF (.pdf) utuh rapi siap cetak"><b>PDF (.pdf)</b></label>
+                  <label class="pill"><input type="radio" name="rpm-file-opt"
+                      value="dua file unduhan sekaligus: Microsoft Word (.docx) dan PDF (.pdf) utuh siap cetak"><b>Keduanya
+                      (.docx &amp; .pdf)</b></label>
+                </div>
+              </div>
+              <div class="doc-meta-row">
+                <label class="fld"><span>Nama Sekolah</span><input id="rpm-sekolah" data-sync="sekolah"></label>
+                <label class="fld"><span>Kota/Kab. &amp; Tanggal TTD</span><input id="rpm-ttd" data-sync="ttd"></label>
+                <label class="fld"><span>Penyusun (Nama &amp; NIP/NUPTK)</span><input id="rpm-penulis"
+                    data-sync="penulis"></label>
+                <label class="fld"><span>Kepala Sekolah (Nama &amp; NIP)</span><input id="rpm-ks"
+                    data-sync="ks"></label>
+              </div>
+
+              <details class="adv-box">
+                <summary>
+                  <span class="adv-lbl">⚙ Pengaturan Tambahan (Opsional)</span>
+                  <span class="adv-hint">8 Dimensi Profil · Asesmen &amp; LKPD · Karakteristik Siswa · Media</span>
+                </summary>
+                <div class="adv-grid">
+                  <div class="fld full"><span>Dimensi Profil Lulusan (8 Dimensi)</span>
+                    <div class="pills pills-compact">
+                      <label class="pill"><input type="checkbox" name="rpmdim"
+                          value="Keimanan dan Ketakwaan terhadap Tuhan YME"><b>Keimanan &amp; Ketakwaan</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim"
+                          value="Kewargaan"><b>Kewargaan</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim" value="Penalaran Kritis"
+                          checked><b>Penalaran Kritis</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim" value="Kreativitas"
+                          checked><b>Kreativitas</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim" value="Kolaborasi"
+                          checked><b>Kolaborasi</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim"
+                          value="Kemandirian"><b>Kemandirian</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim"
+                          value="Kesehatan"><b>Kesehatan</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmdim" value="Komunikasi"
+                          checked><b>Komunikasi</b></label>
+                    </div>
+                  </div>
+                  <div class="fld full"><span>Jenis Asesmen &amp; Perangkat Evaluasi</span>
+                    <div class="pills pills-compact">
+                      <label class="pill"><input type="checkbox" name="rpmases"
+                          value="Asesmen Awal (diagnostik kesiapan belajar)" checked><b>Asesmen Awal</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmases"
+                          value="Asesmen Formatif (observasi proses & kuis interaktif di PID)"
+                          checked><b>Formatif</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmases"
+                          value="Asesmen Sumatif (uji ketercapaian target lengkap kunci jawaban)"><b>Sumatif</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmases"
+                          value="LKPD utuh siap cetak lengkap langkah kerja dan soal" checked><b>LKPD Siap
+                          Cetak</b></label>
+                      <label class="pill"><input type="checkbox" name="rpmases"
+                          value="Rubrik penilaian sikap, pengetahuan, dan keterampilan berbentuk tabel"
+                          checked><b>Rubrik Tabel</b></label>
+                    </div>
+                  </div>
+                  <label class="fld full"><span>Karakteristik &amp; Kesiapan Siswa</span>
+                    <textarea id="rpm-siswa"
+                      rows="2">Peserta didik kelas X memiliki kesiapan numerasi beragam, aktif saat mengeksplorasi grafik interaktif dan berdiskusi kelompok di depan layar sentuh PID.</textarea>
+                  </label>
+                  <label class="fld full"><span>Media, Alat &amp; Bahan</span>
+                    <input id="rpm-media"
+                      value="Perangkat Interaktif Digital (PID), MPI interaktif, papan tulis, LKPD cetak, alat tulis &amp; grafik">
+                  </label>
+                </div>
+              </details>
+            </form>
+          </div>
+
+          <div class="racik-right">
+            <div class="racik-out-head">
+              <span>Pratinjau Prompt Otomatis</span>
+              <span class="racik-badge">Tahap 2 · Dokumen RPM Utuh</span>
+            </div>
+            <pre class="racik-out" id="rpm-out" aria-label="Pratinjau Prompt RPM"></pre>
+            <div class="racik-btns">
+              <button type="button" class="chip solid" data-copy-el="rpm-out">Salin Prompt RPM</button>
+              <button type="button" class="chip" id="rpm-reset">Reset</button>
+            </div>
+            <div class="racik-links">
+              <a class="chip chip-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
+              <a class="chip chip-sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
+              <a class="chip chip-sm" href="https://claude.ai" target="_blank" rel="noopener">Claude ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: RACIK PROMPT MPI (PEMANFAATAN PID) -->
+      <section id="racik-mpi">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">Praktik 03 · Media Pembelajaran Interaktif (MPI) untuk PID</p>
+        <h2>Racik <i>Prompt</i> MPI Spesifik Sesuai Jenisnya</h2>
+        <div class="racik">
+          <div class="racik-form-card">
+            <form class="fgrid" id="mpi-form" autocomplete="off">
+              <div class="fld full">
+                <span>1 · Pilih Jenis MPI (Pilih 1 untuk Fokus, atau Centang 2+ untuk MPI Gabungan Bertab)</span>
+                <div class="pills mpi-kind-pills" id="mpi-jenis-pills">
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="game-kuis" checked><b>01 · Game /
+                      Kuis</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="simulasi"><b>02 ·
+                      Simulasi</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="modul-slide"><b>03 · Modul /
+                      Slide</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="tutorial"><b>04 ·
+                      Tutorial</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="drill"><b>05 · Latihan /
+                      Drill</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="infografis"><b>06 ·
+                      Infografis</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="flashcard"><b>07 · Flashcard
+                      3D</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="lab-virtual"><b>08 · Lab
+                      Virtual</b></label>
+                  <label class="pill"><input type="checkbox" name="mpijenis" value="board-game"><b>09 · Papan
+                      Permainan</b></label>
+                </div>
+              </div>
+              <div class="mpi-kind-preview" id="mpi-kind-preview" aria-live="polite"></div>
+
+              <div class="mpi-dynamic-row" id="mpi-dynamic-row">
+                <label class="fld" id="wrap-mpi-papan" hidden><span>Bentuk Papan Permainan</span>
+                  <select id="mpi-papan">
+                    <option value="Roda Putar (Spin Wheel) warna-warni yang memicu kartu tantangan dari RPM" selected>
+                      Roda Putar (Spin Wheel)</option>
+                    <option
+                      value="Papan Jalur Petak Bernomor lengkap dadu digital dan bidak bergerak mandiri di tiap kolom pemain">
+                      Papan Jalur Petak &amp; Bidak</option>
+                    <option
+                      value="Papan Klasifikasi Drag-and-Drop / Tap-to-Place untuk menyusun konsep ke zona yang tepat">
+                      Papan Drag-and-Drop / Klasifikasi</option>
+                  </select>
+                </label>
+                <label class="fld" id="wrap-mpi-jumlah"><span id="mpi-jumlah-lbl">Jumlah Soal Kuis</span>
+                  <select id="mpi-jumlah"></select>
+                </label>
+                <label class="fld" id="wrap-mpi-mode"><span>Mode Pemain (Split-Screen PID)</span>
+                  <select id="mpi-mode">
+                    <option
+                      value="Dual Mode: tersedia pilihan 1 Pemain (layar penuh) atau 2, 3, hingga 4 Pemain/Tim SERENTAK dalam tampilan Split-Screen (layar terbelah menjadi 2/3/4 kolom sejajar sesuai jumlah pemain agar semua bermain bersamaan tanpa bergantian)"
+                      selected>Dual Mode (1 Pemain &amp; Split-Screen 2–4 Pemain)</option>
+                    <option
+                      value="Mode Multi-Pemain Split-Screen: pilih 2, 3, atau 4 Pemain/Tim di layar awal; layar PID langsung terbelah menjadi 2/3/4 kolom sejajar dengan area tantangan, tombol sentuh, dan skor mandiri yang dimainkan SERENTAK tanpa menunggu giliran">
+                      Split-Screen 2–4 Pemain Serentak</option>
+                    <option value="Mode 1 Pemain (tampilan 1 kolom layar penuh di layar PID)">Mode 1 Pemain (Layar
+                      Penuh)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="fld full"><span>2 · Sumber Materi Pembelajaran</span>
+                <div class="pills seg-pills">
+                  <label class="pill"><input type="radio" name="mpi-sumber-opt" value="lampir" checked><b>Lampirkan File
+                      RPM / Modul (.docx/.pdf)</b></label>
+                  <label class="pill"><input type="radio" name="mpi-sumber-opt" value="teks"><b>Tanpa File (Tulis
+                      Jenjang, Mapel &amp; Materi Langsung)</b></label>
+                </div>
+              </div>
+
+              <label class="fld full"><span id="mpi-ref-label">Catatan Fokus Materi / Jenjang (Opsional jika File
+                  Dilampirkan)</span>
+                <textarea id="mpi-rpm-ref"
+                  rows="2">SMA / MA Kelas X (Fase E) · Mata Pelajaran Matematika — Topik: Fungsi Eksponen, Pertumbuhan &amp; Peluruhan dalam Kehidupan Nyata.</textarea>
+              </label>
+
+              <div class="fld full"><span>3 · Pilih AI Pembuat MPI</span>
+                <div class="pills seg-pills">
+                  <label class="pill"><input type="radio" name="mpi-ai-opt"
+                      value="Claude (buat dalam bentuk Artifact HTML tunggal)" checked><b>Claude (Artifact)</b></label>
+                  <label class="pill"><input type="radio" name="mpi-ai-opt"
+                      value="Google Gemini (buat dalam satu file HTML lengkap siap pratinjau Canvas)"><b>Gemini
+                      (Canvas)</b></label>
+                  <label class="pill"><input type="radio" name="mpi-ai-opt"
+                      value="ChatGPT (buat dalam satu file HTML lengkap siap pratinjau Canvas)"><b>ChatGPT
+                      (Canvas)</b></label>
+                </div>
+              </div>
+
+              <details class="adv-box">
+                <summary>
+                  <span class="adv-lbl">⚙ Tampilan &amp; Audio (Opsional)</span>
+                  <span class="adv-hint">Tema Warna · Suara Efek · Permintaan Khusus</span>
+                </summary>
+                <div class="adv-grid">
+                  <label class="fld full"><span>Tema Warna, Tipografi &amp; Gaya Stiker / Emoji</span>
+                    <select id="mpi-gaya">
+                      <option value="adaptif" selected>00 · ✨ Adaptif &amp; Kreatif (AI Sesuaikan Mapel &amp; Usia
+                        Siswa)</option>
+                      <option value="cobalt-pop">01 · ⚡ Cobalt Editorial Pop (Cream, Biru Cobalt · Anton + Jakarta Sans)
+                      </option>
+                      <option value="sticker-retro">02 · 🧸 Playful Sticker Retro (Kuning Madu, Mint, Cokelat · Fredoka
+                        + Space Mono)</option>
+                      <option value="earthy-olive">03 · 🌿 Earthy Olive Botanical (Ivory, Terracotta, Olive · Instrument
+                        Serif + Montserrat)</option>
+                      <option value="terracotta-sea">04 · 🏺 Terracotta &amp; Sea Editorial (Ivory, Terracotta, Biru
+                        Laut · Playfair + Inter)</option>
+                      <option value="espresso-dark">05 · 🔥 Espresso Dark Editorial (Gelap Hangat, Krim, Bata · Fraunces
+                        + Inter)</option>
+                      <option value="literary-plum">06 · 📖 Literary Plum &amp; Lilac (Lilac, Plum, Kertas · Cormorant
+                        Garamond + DM Sans)</option>
+                      <option value="neon-kinetic">07 · 🚀 Neon Kinetic Energy (Lime, Cyan, Ungu, Hitam · Space Grotesk)
+                      </option>
+                      <option value="fresh-emerald">08 · 🌱 Fresh Emerald Clean (Putih, Hijau Zamrud, Biru · Be Vietnam
+                        Pro)</option>
+                      <option value="ai-mono">09 · 🤖 AI Tech Mono &amp; Sky (Putih, Hitam, Biru Langit · Space Mono +
+                        Inter)</option>
+                      <option value="orange-navy">10 · 🧡 Vibrant Orange &amp; Navy (Oranye Cerah, Peach, Navy · Outfit)
+                      </option>
+                      <option value="pop-arcade">11 · 🎨 Pop Arcade Vibrant (Kuning, Violet, Pink, Mint · Fredoka +
+                        Nunito)</option>
+                      <option value="bio-violet">12 · 🔮 Cyber Bio-Violet (Putih, Lilac, Indigo, Midnight · DM Sans)
+                      </option>
+                      <option value="yellow-studio">13 · ⭐ Bold Yellow Studio (Kuning Terang, Hitam Pekat, Abu · Syne +
+                        Inter)</option>
+                    </select>
+                  </label>
+                  <div class="style-swatch-bar" id="mpi-style-preview" aria-live="polite"></div>
+                  <label class="fld full"><span>Suara / Audio Efek</span>
+                    <select id="mpi-audio">
+                      <option
+                        value="efek suara sintetis ringan Web Audio API (klik, benar, salah, selesai) tanpa file MP3 + tombol Mute"
+                        selected>Web Audio + Tombol Mute</option>
+                      <option
+                        value="efek suara Web Audio + Text-to-Speech Bahasa Indonesia yang bisa dinyalakan/dimatikan">
+                        Audio + Suara Baca (TTS ID)</option>
+                      <option value="tanpa suara (hening, hanya umpan balik visual & animasi)">Hening (Visual Saja)
+                      </option>
+                    </select>
+                  </label>
+                  <label class="fld full"><span>Permintaan Khusus Tambahan (Opsional)</span>
+                    <input id="mpi-tema">
+                  </label>
+                </div>
+              </details>
+            </form>
+          </div>
+
+          <div class="racik-right">
+            <div class="racik-out-head">
+              <span>Pratinjau Prompt Otomatis</span>
+              <span class="racik-badge" id="mpi-badge-lbl">01 · Game / Kuis</span>
+            </div>
+            <pre class="racik-out" id="mpi-out" aria-label="Pratinjau Prompt MPI"></pre>
+            <div class="racik-btns">
+              <button type="button" class="chip solid" data-copy-el="mpi-out">Salin Prompt MPI</button>
+              <a class="chip chip-next" id="mpi-demo-link" href="examples/01-game-kuis.html" target="_blank"
+                rel="noopener">Contoh MPI ↗</a>
+              <button type="button" class="chip" id="mpi-reset">Reset</button>
+            </div>
+            <div class="racik-links">
+              <a class="chip chip-sm" href="https://claude.ai/new" target="_blank" rel="noopener">Claude ↗</a>
+              <a class="chip chip-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
+              <a class="chip chip-sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: DEMO, UJI & REVISI -->
+      <section id="demo-uji" class="mint">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">Praktik 04 · Microteaching &amp; Uji Coba Karya Bersama di PID</p>
+        <h2><i>Microteaching</i> &amp; Cek 4 Hal di Layar PID</h2>
+        <div class="checks">
+          <div class="check rise d1">
+            <div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="#FFFFFF" stroke-width="2.2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8" />
+                <path d="M12 17v4" />
+              </svg></div>
+            <div class="txt">
+              <h3>1. Praktik Mengajar Singkat &amp; Tampilan PID</h3>
+              <p>Peserta maju memperagakan RPM &amp; MPI di layar PID; rekan lain berperan sebagai murid mengecek
+                keterbacaan dari belakang.</p>
+            </div>
+          </div>
+          <div class="check rise d2">
+            <div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="#FFFFFF" stroke-width="2.2">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg></div>
+            <div class="txt">
+              <h3>2. Validasi Materi &amp; Umpan Balik Rekan</h3>
+              <p>Cek bersama ketepatan konsep mata pelajaran, kunci jawaban, serta kesesuaian bahasa dengan usia siswa.
+              </p>
+            </div>
+          </div>
+          <div class="check rise d3">
+            <div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="#FFFFFF" stroke-width="2.2">
+                <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+                <path
+                  d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg></div>
+            <div class="txt">
+              <h3>3. Uji Sentuh &amp; Multi-Touch Bersama</h3>
+              <p>Pastikan tombol sentuh, fitur seret (<i>drag-and-drop</i>), dan mode <i>split-screen</i> bekerja mulus
+                saat dicoba bersama.</p>
+            </div>
+          </div>
+          <div class="check rise d4">
+            <div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="#FFFFFF" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg></div>
+            <div class="txt">
+              <h3>4. Revisi Cepat &amp; Simpan Berkas Offline</h3>
+              <p>Sempurnakan catatan hasil microteaching, lalu simpan MPI (.html) &amp; RPM (.docx/.pdf) agar siap
+                diunggah ke Drive.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="say">
+          <div class="bubble good">
+            <p class="who">Prompt Revisi Cepat (Jika Ada yang Kurang Pas)</p>
+            <p class="q" id="revisi-prompt-text">Perbesar ukuran tombol dan teks agar jelas terbaca di layar Perangkat
+              Interaktif Digital (PID) dari jarak jauh, tambahkan mode klik-pilih selain geser (drag-and-drop) agar
+              nyaman di layar sentuh, dan pertahankan bagian lain yang sudah berfungsi.</p>
+          </div>
+        </div>
+
+        <div class="actions"><button type="button" class="chip solid" data-copy-el="revisi-prompt-text">Salin Prompt
+            Revisi PID</button></div>
+      </section>
+
+      <!-- SLIDE 12: UNGGAH KARYA & RTL -->
+      <section id="unggah-rtl" class="dark">
+        <div class="gm-panel" aria-hidden="true"></div>
+        <p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
+        <p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
+        <div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png"
+            alt="Logo SMKN 1 Air Naningan">
+          <div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div>
+        </div>
+        <div class="gm-best">
+          <p class="hash">#</p>
+          <div class="words">
+            <p>DIGITALISASI PEMBELAJARAN</p>
+          </div>
+        </div>
+        <div class="gm-foot mine">
+          <div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank"
+              rel="noopener">
+              <p>IG: @za.kiatun</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li"
+              href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">
+              <p>LinkedIn: zakiatunnufus</p>
+            </a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa"
+              href="https://wa.me/6281273790050" target="_blank" rel="noopener">
+              <p>WA: 0812-7379-0050</p>
+            </a></div>
+        </div>
+
+        <p class="eyebrow">Tagihan Karya &amp; Tindak Lanjut</p>
+        <h2>Unggah RPM &amp; MPI, Lalu Lengkapi <i>Form RTL</i></h2>
+        <div class="cards cards-rtl">
+          <div class="card ex-card rise d1">
+            <div class="ex-qr"><img src="assets/qr-drive.svg" alt="QR Code Folder Google Drive Unggah Karya"></div>
+            <h3>Folder Unggah Karya</h3>
+            <p class="desc">Unggah <b>Dokumen Analisis TP/ATP</b>, <b>RPM / Modul Ajar</b> &amp; <b>MPI
+                (.html)</b><br>Format nama: <i>NamaGuru_AsalSekolah_Mapel</i></p>
+            <a class="chip solid"
+              href="https://drive.google.com/drive/folders/1pdt7CZ2fxOhYMZwJZaaFGh6gnDyYJS8H?usp=drive_link"
+              target="_blank" rel="noopener">Buka Google Drive ↗</a>
+          </div>
+
+          <div class="card rtl-card rise d2">
+            <div>
+              <span class="tag tag-indigo">Rencana Tindak Lanjut (RTL)</span>
+              <h3>Komitmen Implementasi di Sekolah Asal</h3>
+              <p class="desc rtl-intro">Unduh file Word siap edit atau buka versi cetak A4 (bisa diketik di layar maupun
+                dicetak kosong untuk ditulis tangan):</p>
+            </div>
+            <table class="sheet">
+              <tr>
+                <td class="k">1. Identitas</td>
+                <td>Nama lengkap, NIP/NUPTK, Mapel/Kelas, dan Asal Sekolah &amp; Jenjang.</td>
+              </tr>
+              <tr>
+                <td class="k">2. Aksi Kelas</td>
+                <td>Jadwal uji coba RPM &amp; MPI pada perangkat PID di kelas masing-masing.</td>
+              </tr>
+              <tr>
+                <td class="k">3. Pengimbasan</td>
+                <td>Rencana berbagi praktik baik ke rekan sejawat / Komunitas Belajar (Kombel) sekolah.</td>
+              </tr>
+              <tr>
+                <td class="k">4. Komitmen</td>
+                <td>Tanda tangan peserta sendiri (simpel 1 halaman A4) sebagai komitmen tindak lanjut.</td>
+              </tr>
+            </table>
+            <div class="racik-btns" style="margin-top:6px">
+              <a class="chip solid" href="Form_RTL_Pengimbasan_Digitalisasi_PID_AI.docx" download>⬇ Unduh Form RTL
+                (.docx)</a>
+              <a class="chip" href="examples/form-rtl.html" target="_blank" rel="noopener">🖨 Buka / Cetak Form RTL
+                ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: PENUTUP -->
+      <section id="penutup" class="brand-cover">
+        <div class="end-bg-left" aria-hidden="true"></div>
+        <div class="end-qr-box">
+          <div class="end-qr-frame"><img src="assets/qr-drive.svg" alt="QR Code Folder Google Drive Unggah Karya"></div>
+          <p>Pindai untuk Unggah RPM &amp; MPI</p>
+        </div>
+
+        <div class="end-content">
+          <p class="rise d1 end-kicker">#DIGITALISASI PEMBELAJARAN · SMKN 1 AIR NANINGAN</p>
+          <h1 class="rise d2 end-title">Terima Kasih</h1>
+          <p class="rise d3 end-sub">Selamat berkarya bersama <b>Gemini, ChatGPT &amp; Claude</b> untuk menghidupkan PID
+            di ruang kelas semua jenjang!</p>
+
+          <div class="rise d4 end-speaker">
+            <p class="end-speaker-name">Zakiatun Nufus, S.Kom.</p>
+            <p class="end-speaker-meta">SMKN 1 Air Naningan · Kamis, 10 Desember 2026</p>
+            <div class="end-links">
+              <a class="plink plink-light" href="https://www.instagram.com/za.kiatun/" target="_blank"
+                rel="noopener">Instagram: @za.kiatun ↗</a>
+              <a class="plink plink-light" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank"
+                rel="noopener">LinkedIn: zakiatunnufus ↗</a>
+              <a class="plink plink-sand" href="https://wa.me/6281273790050" target="_blank" rel="noopener">WhatsApp:
+                0812-7379-0050 ↗</a>
+            </div>
+          </div>
+
+          <div class="end-btns">
+            <a class="chip solid"
+              href="https://drive.google.com/drive/folders/1pdt7CZ2fxOhYMZwJZaaFGh6gnDyYJS8H?usp=drive_link"
+              target="_blank" rel="noopener">Buka Folder Google Drive ↗</a>
+            <button type="button" class="chip" data-go="beranda">Kembali ke Beranda</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </div>
 
-  <div class="racik-right">
-    <div class="racik-out-head">
-      <span>Pratinjau Prompt Otomatis</span>
-      <span class="racik-badge">Tahap 2 · Dokumen RPM Utuh</span>
+  <div id="prog" aria-hidden="true"></div>
+  <div id="notes" aria-live="polite">
+    <div class="notes-head">
+      <h4>Catatan Pemateri</h4>
+      <button type="button" id="notes-close" aria-label="Tutup catatan pemateri">×</button>
     </div>
-    <pre class="racik-out" id="rpm-out" aria-label="Pratinjau Prompt RPM"></pre>
-    <div class="racik-btns">
-      <button type="button" class="chip solid" data-copy-el="rpm-out">Salin Prompt RPM</button>
-      <button type="button" class="chip" id="rpm-reset">Reset</button>
-    </div>
-    <div class="racik-links">
-      <a class="chip chip-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
-      <a class="chip chip-sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
-      <a class="chip chip-sm" href="https://claude.ai" target="_blank" rel="noopener">Claude ↗</a>
-    </div>
+    <div id="notes-t"></div>
   </div>
-</div>
-</section>
 
-<!-- SLIDE 11: RACIK PROMPT MPI (PEMANFAATAN PID) -->
-<section id="racik-mpi">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
+  <nav id="bar" aria-label="Navigasi presentasi">
+    <button type="button" class="nb" id="b-home" title="Beranda (Home)"><svg aria-hidden="true" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <path d="M9 22V12h6v10" />
+      </svg><span class="lbl">Beranda</span></button>
+    <button type="button" class="nb" id="b-prev" title="Kembali (←)"><svg aria-hidden="true" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg><span class="lbl">Kembali</span></button>
+    <button type="button" id="info" title="Pilih slide cepat (G)" aria-haspopup="dialog"><b id="i-title"></b><span
+        id="i-num"></span></button>
+    <button type="button" class="nb big" id="b-next" title="Lanjut (→)"><span class="lbl">Lanjut</span><svg
+        aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg></button>
+    <button type="button" class="nb" id="b-notes" title="Catatan pemateri (N)"><svg aria-hidden="true"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M8 13h8" />
+        <path d="M8 17h5" />
+      </svg><span class="lbl">Catatan</span></button>
+    <button type="button" class="nb" id="b-help" title="Petunjuk penggunaan (?)"><svg aria-hidden="true"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+        <path d="M12 17h.01" />
+      </svg><span class="lbl">Petunjuk</span></button>
+    <button type="button" class="nb hide-xs" id="b-full" title="Layar penuh (F)"><svg aria-hidden="true"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+        <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+        <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+        <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+      </svg><span class="lbl" id="b-full-lbl">Layar penuh</span></button>
+  </nav>
 
-<p class="eyebrow">Praktik 03 · Media Pembelajaran Interaktif (MPI) untuk PID</p>
-<h2>Racik <i>Prompt</i> MPI Spesifik Sesuai Jenisnya</h2>
-<div class="racik">
-  <div class="racik-form-card">
-    <form class="fgrid" id="mpi-form" autocomplete="off">
-      <div class="fld full">
-        <span>1 · Pilih Jenis MPI (Pilih 1 untuk Fokus, atau Centang 2+ untuk MPI Gabungan Bertab)</span>
-        <div class="pills mpi-kind-pills" id="mpi-jenis-pills">
-          <label class="pill"><input type="checkbox" name="mpijenis" value="game-kuis" checked><b>01 · Game / Kuis</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="simulasi"><b>02 · Simulasi</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="modul-slide"><b>03 · Modul / Slide</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="tutorial"><b>04 · Tutorial</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="drill"><b>05 · Latihan / Drill</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="infografis"><b>06 · Infografis</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="flashcard"><b>07 · Flashcard 3D</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="lab-virtual"><b>08 · Lab Virtual</b></label>
-          <label class="pill"><input type="checkbox" name="mpijenis" value="board-game"><b>09 · Papan Permainan</b></label>
-        </div>
+  <div class="modal" id="m-help" role="dialog" aria-modal="true" aria-labelledby="h-help">
+    <div class="box">
+      <h3 id="h-help">Petunjuk Penggunaan Presentasi</h3>
+      <p class="sub">Slide deck interaktif skala 16:9 dengan generator prompt otomatis dan simpan otomatis.</p>
+      <div class="help">
+        <div class="k"><kbd>→</kbd><kbd>Spasi</kbd></div>
+        <div><b>Lanjut</b> ke slide berikutnya atau gunakan tombol <span class="tag2">Lanjut</span>.</div>
+        <div class="k"><kbd>←</kbd></div>
+        <div><b>Kembali</b> ke slide sebelumnya.</div>
+        <div class="k"><kbd>Home</kbd></div>
+        <div><b>Beranda</b> untuk melompat cepat ke bagian materi mana pun.</div>
+        <div class="k"><kbd>G</kbd></div>
+        <div><b>Daftar Slide</b> (atau klik judul slide di bilah bawah) untuk melompat langsung ke slide tertentu.</div>
+        <div class="k"><span class="tag2">Salin Prompt</span></div>
+        <div>Klik tombol salin pada slide <b>Racik Prompt CP → TP</b>, <b>RPM</b>, atau <b>MPI</b>, lalu tempel di
+          Gemini / ChatGPT / Claude dengan <kbd>Ctrl</kbd> + <kbd>V</kbd>. Isian formulir tersimpan otomatis di
+          peramban.</div>
+        <div class="k"><kbd>N</kbd></div>
+        <div><b>Catatan pemateri</b> menampilkan panduan penyampaian lisan untuk tiap slide.</div>
+        <div class="k"><kbd>F</kbd></div>
+        <div><b>Layar penuh</b> agar tampil optimal di proyektor atau layar PID.</div>
       </div>
-      <div class="mpi-kind-preview" id="mpi-kind-preview" aria-live="polite"></div>
-
-      <div class="mpi-dynamic-row" id="mpi-dynamic-row">
-        <label class="fld" id="wrap-mpi-papan" hidden><span>Bentuk Papan Permainan</span>
-          <select id="mpi-papan">
-            <option value="Roda Putar (Spin Wheel) warna-warni yang memicu kartu tantangan dari RPM" selected>Roda Putar (Spin Wheel)</option>
-            <option value="Papan Jalur Petak Bernomor lengkap dadu digital dan bidak bergerak mandiri di tiap kolom pemain">Papan Jalur Petak &amp; Bidak</option>
-            <option value="Papan Klasifikasi Drag-and-Drop / Tap-to-Place untuk menyusun konsep ke zona yang tepat">Papan Drag-and-Drop / Klasifikasi</option>
-          </select>
-        </label>
-        <label class="fld" id="wrap-mpi-jumlah"><span id="mpi-jumlah-lbl">Jumlah Soal Kuis</span>
-          <select id="mpi-jumlah"></select>
-        </label>
-        <label class="fld" id="wrap-mpi-mode"><span>Mode Pemain (Split-Screen PID)</span>
-          <select id="mpi-mode">
-            <option value="Dual Mode: tersedia pilihan 1 Pemain (layar penuh) atau 2, 3, hingga 4 Pemain/Tim SERENTAK dalam tampilan Split-Screen (layar terbelah menjadi 2/3/4 kolom sejajar sesuai jumlah pemain agar semua bermain bersamaan tanpa bergantian)" selected>Dual Mode (1 Pemain &amp; Split-Screen 2–4 Pemain)</option>
-            <option value="Mode Multi-Pemain Split-Screen: pilih 2, 3, atau 4 Pemain/Tim di layar awal; layar PID langsung terbelah menjadi 2/3/4 kolom sejajar dengan area tantangan, tombol sentuh, dan skor mandiri yang dimainkan SERENTAK tanpa menunggu giliran">Split-Screen 2–4 Pemain Serentak</option>
-            <option value="Mode 1 Pemain (tampilan 1 kolom layar penuh di layar PID)">Mode 1 Pemain (Layar Penuh)</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="fld full"><span>2 · Sumber Materi Pembelajaran</span>
-        <div class="pills seg-pills">
-          <label class="pill"><input type="radio" name="mpi-sumber-opt" value="lampir" checked><b>Lampirkan File RPM / Modul (.docx/.pdf)</b></label>
-          <label class="pill"><input type="radio" name="mpi-sumber-opt" value="teks"><b>Tanpa File (Tulis Jenjang, Mapel &amp; Materi Langsung)</b></label>
-        </div>
-      </div>
-
-      <label class="fld full"><span id="mpi-ref-label">Catatan Fokus Materi / Jenjang (Opsional jika File Dilampirkan)</span>
-        <textarea id="mpi-rpm-ref" rows="2">SMA / MA Kelas X (Fase E) · Mata Pelajaran Matematika — Topik: Fungsi Eksponen, Pertumbuhan &amp; Peluruhan dalam Kehidupan Nyata.</textarea>
-      </label>
-
-      <div class="fld full"><span>3 · Pilih AI Pembuat MPI</span>
-        <div class="pills seg-pills">
-          <label class="pill"><input type="radio" name="mpi-ai-opt" value="Claude (buat dalam bentuk Artifact HTML tunggal)" checked><b>Claude (Artifact)</b></label>
-          <label class="pill"><input type="radio" name="mpi-ai-opt" value="Google Gemini (buat dalam satu file HTML lengkap siap pratinjau Canvas)"><b>Gemini (Canvas)</b></label>
-          <label class="pill"><input type="radio" name="mpi-ai-opt" value="ChatGPT (buat dalam satu file HTML lengkap siap pratinjau Canvas)"><b>ChatGPT (Canvas)</b></label>
-        </div>
-      </div>
-
-      <details class="adv-box">
-        <summary>
-          <span class="adv-lbl">⚙ Tampilan &amp; Audio (Opsional)</span>
-          <span class="adv-hint">Tema Warna · Suara Efek · Permintaan Khusus</span>
-        </summary>
-        <div class="adv-grid">
-          <label class="fld full"><span>Tema Warna / Gaya Desain</span>
-            <select id="mpi-gaya">
-              <option value="adaptif" selected>00 · Adaptif &amp; Kreatif (AI Bebas Sesuaikan Mapel &amp; Usia Siswa — Anti Monoton)</option>
-              <option value="Editorial Modern Kontras Tinggi: latar #F9FAFB bergrid halus 48px, kartu putih #FFFFFF rounded 24px berborder tipis #E7E7E7, teks obsidian #0D0C0C, aksen utama oranye cerah #FF8800, serta permukaan pastel lembut (#FFF7ED peach, #ECFDF3 mint, #F4F3FF lavender) yang tajam terbaca dari bangku belakang">01 · Editorial Modern (Putih Grid, Oranye &amp; Pastel)</option>
-              <option value="Dark Tech / Lab Modern: latar gelap elegan #0D0C0C bergrid halus, kartu #18181B berborder tipis rgba(255,255,255,0.12), teks putih bersih #FFFFFF, dan aksen oranye #FF8800 + cyan lembut #38BDF8">02 · Dark Tech / Lab Modern (Obsidian &amp; Cyan)</option>
-              <option value="Ceria & Playful Ramah Anak: latar krem hangat #FFFBF5, kartu putih rounded besar dengan aksen oranye #FF8800, kuning madu #FEC463, hijau mint #12B76A, dan biru langit #0EA5E9 (cocok untuk PAUD/SD & gamifikasi)">03 · Ceria &amp; Playful (PAUD / SD &amp; Gamifikasi)</option>
-              <option value="Minimalis Akademik: latar putih bersih #FFFFFF, kartu #F9FAFB berborder halus #E5E7EB, teks gelap #111827, dan aksen biru dongker #1E3A8A + emas hangat #D97706 yang tenang dan fokus">04 · Minimalis Akademik (Putih Bersih &amp; Navy)</option>
-              <option value="Alam & Sains Hijau Segar: latar putih mint lembut #F0FDF4, kartu putih berborder #BBF7D0, teks gelap #14532D, aksen hijau zamrud #059669 dan kuning matahari #F59E0B (cocok untuk IPA, Biologi, Geografi & Pertanian)">05 · Alam &amp; Sains Hijau (Mint &amp; Zamrud)</option>
-              <option value="Samudra & Langit Cerah: latar biru es lembut #F0F9FF, kartu putih berborder #BAE6FD, teks navy #0C4A6E, aksen biru laut #0284C7 dan koral cerah #FB7185 yang segar dan modern">06 · Samudra &amp; Langit Cerah (Biru Laut &amp; Koral)</option>
-              <option value="Pastel Estetik Lavender: latar putih lilac lembut #FAF5FF, kartu putih berborder #E9D5FF, teks gelap #1F1235, aksen ungu modern #7C3AED dan merah muda lembut #EC4899">07 · Pastel Estetik (Lavender &amp; Berry)</option>
-              <option value="Retro Pop / Komik Edukasi (Neo-Brutalism Ringan): latar krem cerah #FFFBEB, kartu putih dengan border hitam tegas 2.5px #0D0C0C dan bayangan solid, aksen kuning #FACC15, oranye #FF8800, dan biru cerah #2563EB (seru untuk game & papan permainan)">08 · Retro Pop / Komik (Border Tegas &amp; Seru)</option>
-              <option value="Nusantara & Budaya Hangat: latar gading hangat #FDF8F3, kartu putih krem berborder #E7D5C4, teks cokelat tua #3B1F0E, aksen cokelat batik #9A3412 dan emas #D97706 (cocok untuk Sejarah, IPS, PPKn & Seni Budaya)">09 · Nusantara &amp; Budaya (Gading, Batik &amp; Emas)</option>
-              <option value="Papan Tulis Klasik (Chalkboard Modern): latar hijau papan tulis #143326, panel hijau gelap #1B4332 berborder halus rgba(255,255,255,0.2), teks putih kapur #F8FAFC, aksen kuning kapur #FDE047 dan oranye lembut #FB923C">10 · Papan Tulis Klasik (Hijau Kapur Modern)</option>
-              <option value="Religi & Islami Elegan: latar krem gading bersih #FAF9F5, kartu putih berborder #D1E7DD, teks gelap #0F291E, aksen hijau zamrud tua #065F46 dan emas hangat #B45309 yang teduh dan berwibawa">11 · Religi &amp; Elegan (Zamrud Tua &amp; Emas)</option>
-              <option value="Kontras Ekstra Tinggi (Ramah Aksesibilitas & Ruangan Terang): latar putih murni #FFFFFF, teks hitam pekat #000000, border 2px tegas, aksen biru tua #1D4ED8 dan kuning sorot #FDE047 dengan huruf ekstra jelas (ideal untuk SLB atau layar silau)">12 · Kontras Ekstra Tinggi (Ramah Aksesibilitas / SLB)</option>
-            </select>
-          </label>
-          <label class="fld full"><span>Suara / Audio Efek</span>
-            <select id="mpi-audio">
-              <option value="efek suara sintetis ringan Web Audio API (klik, benar, salah, selesai) tanpa file MP3 + tombol Mute" selected>Web Audio + Tombol Mute</option>
-              <option value="efek suara Web Audio + Text-to-Speech Bahasa Indonesia yang bisa dinyalakan/dimatikan">Audio + Suara Baca (TTS ID)</option>
-              <option value="tanpa suara (hening, hanya umpan balik visual & animasi)">Hening (Visual Saja)</option>
-            </select>
-          </label>
-          <label class="fld full"><span>Permintaan Khusus Tambahan (Opsional)</span>
-            <input id="mpi-tema">
-          </label>
-        </div>
-      </details>
-    </form>
-  </div>
-
-  <div class="racik-right">
-    <div class="racik-out-head">
-      <span>Pratinjau Prompt Otomatis</span>
-      <span class="racik-badge" id="mpi-badge-lbl">01 · Game / Kuis</span>
-    </div>
-    <pre class="racik-out" id="mpi-out" aria-label="Pratinjau Prompt MPI"></pre>
-    <div class="racik-btns">
-      <button type="button" class="chip solid" data-copy-el="mpi-out">Salin Prompt MPI</button>
-      <a class="chip chip-next" id="mpi-demo-link" href="examples/01-game-kuis.html" target="_blank" rel="noopener">Contoh MPI ↗</a>
-      <button type="button" class="chip" id="mpi-reset">Reset</button>
-    </div>
-    <div class="racik-links">
-      <a class="chip chip-sm" href="https://claude.ai/new" target="_blank" rel="noopener">Claude ↗</a>
-      <a class="chip chip-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
-      <a class="chip chip-sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- SLIDE 11: DEMO, UJI & REVISI -->
-<section id="demo-uji" class="mint">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">Praktik 04 · Microteaching &amp; Uji Coba Karya Bersama di PID</p>
-<h2><i>Microteaching</i> &amp; Cek 4 Hal di Layar PID</h2>
-<div class="checks">
-  <div class="check rise d1"><div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><div class="txt"><h3>1. Praktik Mengajar Singkat &amp; Tampilan PID</h3><p>Peserta maju memperagakan RPM &amp; MPI di layar PID; rekan lain berperan sebagai murid mengecek keterbacaan dari belakang.</p></div></div>
-  <div class="check rise d2"><div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div class="txt"><h3>2. Validasi Materi &amp; Umpan Balik Rekan</h3><p>Cek bersama ketepatan konsep mata pelajaran, kunci jawaban, serta kesesuaian bahasa dengan usia siswa.</p></div></div>
-  <div class="check rise d3"><div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div><div class="txt"><h3>3. Uji Sentuh &amp; Multi-Touch Bersama</h3><p>Pastikan tombol sentuh, fitur seret (<i>drag-and-drop</i>), dan mode <i>split-screen</i> bekerja mulus saat dicoba bersama.</p></div></div>
-  <div class="check rise d4"><div class="box" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="txt"><h3>4. Revisi Cepat &amp; Simpan Berkas Offline</h3><p>Sempurnakan catatan hasil microteaching, lalu simpan MPI (.html) &amp; RPM (.docx/.pdf) agar siap diunggah ke Drive.</p></div></div>
-</div>
-
-<div class="say">
-  <div class="bubble good">
-    <p class="who">Prompt Revisi Cepat (Jika Ada yang Kurang Pas)</p>
-    <p class="q" id="revisi-prompt-text">Perbesar ukuran tombol dan teks agar jelas terbaca di layar Perangkat Interaktif Digital (PID) dari jarak jauh, tambahkan mode klik-pilih selain geser (drag-and-drop) agar nyaman di layar sentuh, dan pertahankan bagian lain yang sudah berfungsi.</p>
-  </div>
-</div>
-
-<div class="actions"><button type="button" class="chip solid" data-copy-el="revisi-prompt-text">Salin Prompt Revisi PID</button></div>
-</section>
-
-<!-- SLIDE 12: UNGGAH KARYA & RTL -->
-<section id="unggah-rtl" class="dark">
-<div class="gm-panel" aria-hidden="true"></div>
-<p class="gm-top gm-top-left">SMKN 1 Air Naningan · Pengimbasan Digitalisasi</p>
-<p class="gm-top gm-top-right">Kamis, 10 Desember 2026</p>
-<div class="gm-badge-school"><img class="gm-logo-img" src="assets/logo-smkn1.png" alt="Logo SMKN 1 Air Naningan"><div class="gm-school-text"><b>SMKN 1 AIR NANINGAN</b><span>Zakiatun Nufus, S.Kom.</span></div></div>
-<div class="gm-best"><p class="hash">#</p><div class="words"><p>DIGITALISASI PEMBELAJARAN</p></div></div>
-<div class="gm-foot mine"><div class="gm-group"><a class="sl" data-k="ig" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener"><p>IG: @za.kiatun</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="li" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener"><p>LinkedIn: zakiatunnufus</p></a><span class="sl-sep" aria-hidden="true">·</span><a class="sl" data-k="wa" href="https://wa.me/6281273790050" target="_blank" rel="noopener"><p>WA: 0812-7379-0050</p></a></div></div>
-
-<p class="eyebrow">Tagihan Karya &amp; Tindak Lanjut</p>
-<h2>Unggah RPM &amp; MPI, Lalu Lengkapi <i>Form RTL</i></h2>
-<div class="cards cards-rtl">
-  <div class="card ex-card rise d1">
-    <div class="ex-qr"><img src="assets/qr-drive.svg" alt="QR Code Folder Google Drive Unggah Karya"></div>
-    <h3>Folder Unggah Karya</h3>
-    <p class="desc">Unggah <b>Dokumen Analisis TP/ATP</b>, <b>RPM / Modul Ajar</b> &amp; <b>MPI (.html)</b><br>Format nama: <i>NamaGuru_AsalSekolah_Mapel</i></p>
-    <a class="chip solid" href="https://drive.google.com/drive/folders/1pdt7CZ2fxOhYMZwJZaaFGh6gnDyYJS8H?usp=drive_link" target="_blank" rel="noopener">Buka Google Drive ↗</a>
-  </div>
-
-  <div class="card rtl-card rise d2">
-    <div>
-      <span class="tag tag-indigo">Rencana Tindak Lanjut (RTL)</span>
-      <h3>Komitmen Implementasi di Sekolah Asal</h3>
-      <p class="desc rtl-intro">Unduh file Word siap edit atau buka versi cetak A4 (bisa diketik di layar maupun dicetak kosong untuk ditulis tangan):</p>
-    </div>
-    <table class="sheet">
-      <tr><td class="k">1. Identitas</td><td>Nama lengkap, NIP/NUPTK, Mapel/Kelas, dan Asal Sekolah &amp; Jenjang.</td></tr>
-      <tr><td class="k">2. Aksi Kelas</td><td>Jadwal uji coba RPM &amp; MPI pada perangkat PID di kelas masing-masing.</td></tr>
-      <tr><td class="k">3. Pengimbasan</td><td>Rencana berbagi praktik baik ke rekan sejawat / Komunitas Belajar (Kombel) sekolah.</td></tr>
-      <tr><td class="k">4. Komitmen</td><td>Tanda tangan peserta sendiri (simpel 1 halaman A4) sebagai komitmen tindak lanjut.</td></tr>
-    </table>
-    <div class="racik-btns" style="margin-top:6px">
-      <a class="chip solid" href="Form_RTL_Pengimbasan_Digitalisasi_PID_AI.docx" download>⬇ Unduh Form RTL (.docx)</a>
-      <a class="chip" href="examples/form-rtl.html" target="_blank" rel="noopener">🖨 Buka / Cetak Form RTL ↗</a>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- SLIDE 13: PENUTUP -->
-<section id="penutup" class="brand-cover">
-<div class="end-bg-left" aria-hidden="true"></div>
-<div class="end-qr-box">
-  <div class="end-qr-frame"><img src="assets/qr-drive.svg" alt="QR Code Folder Google Drive Unggah Karya"></div>
-  <p>Pindai untuk Unggah RPM &amp; MPI</p>
-</div>
-
-<div class="end-content">
-  <p class="rise d1 end-kicker">#DIGITALISASI PEMBELAJARAN · SMKN 1 AIR NANINGAN</p>
-  <h1 class="rise d2 end-title">Terima Kasih</h1>
-  <p class="rise d3 end-sub">Selamat berkarya bersama <b>Gemini, ChatGPT &amp; Claude</b> untuk menghidupkan PID di ruang kelas semua jenjang!</p>
-
-  <div class="rise d4 end-speaker">
-    <p class="end-speaker-name">Zakiatun Nufus, S.Kom.</p>
-    <p class="end-speaker-meta">SMKN 1 Air Naningan · Kamis, 10 Desember 2026</p>
-    <div class="end-links">
-      <a class="plink plink-light" href="https://www.instagram.com/za.kiatun/" target="_blank" rel="noopener">Instagram: @za.kiatun ↗</a>
-      <a class="plink plink-light" href="https://www.linkedin.com/in/zakiatunnufus/" target="_blank" rel="noopener">LinkedIn: zakiatunnufus ↗</a>
-      <a class="plink plink-sand" href="https://wa.me/6281273790050" target="_blank" rel="noopener">WhatsApp: 0812-7379-0050 ↗</a>
+      <div class="foot"><button type="button" class="btn pri" data-close>Mengerti</button></div>
     </div>
   </div>
 
-  <div class="end-btns">
-    <a class="chip solid" href="https://drive.google.com/drive/folders/1pdt7CZ2fxOhYMZwJZaaFGh6gnDyYJS8H?usp=drive_link" target="_blank" rel="noopener">Buka Folder Google Drive ↗</a>
-    <button type="button" class="chip" data-go="beranda">Kembali ke Beranda</button>
+  <div class="modal" id="m-slides" role="dialog" aria-modal="true" aria-labelledby="h-slides">
+    <div class="box box-wide">
+      <h3 id="h-slides">Daftar Slide Presentasi</h3>
+      <p class="sub">Pilih slide untuk melompat langsung (tekan <kbd>Esc</kbd> untuk menutup).</p>
+      <div class="slide-picker" id="slide-picker"></div>
+      <div class="foot"><button type="button" class="btn pri" data-close>Tutup</button></div>
+    </div>
   </div>
-</div>
-</section>
 
-</div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-<div id="prog" aria-hidden="true"></div>
-<div id="notes" aria-live="polite">
-  <div class="notes-head">
-    <h4>Catatan Pemateri</h4>
-    <button type="button" id="notes-close" aria-label="Tutup catatan pemateri">×</button>
-  </div>
-  <div id="notes-t"></div>
-</div>
-
-<nav id="bar" aria-label="Navigasi presentasi">
-<button type="button" class="nb" id="b-home" title="Beranda (Home)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="lbl">Beranda</span></button>
-<button type="button" class="nb" id="b-prev" title="Kembali (←)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Kembali</span></button>
-<button type="button" id="info" title="Pilih slide cepat (G)" aria-haspopup="dialog"><b id="i-title"></b><span id="i-num"></span></button>
-<button type="button" class="nb big" id="b-next" title="Lanjut (→)"><span class="lbl">Lanjut</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-<button type="button" class="nb" id="b-notes" title="Catatan pemateri (N)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg><span class="lbl">Catatan</span></button>
-<button type="button" class="nb" id="b-help" title="Petunjuk penggunaan (?)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="lbl">Petunjuk</span></button>
-<button type="button" class="nb hide-xs" id="b-full" title="Layar penuh (F)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span class="lbl" id="b-full-lbl">Layar penuh</span></button>
-</nav>
-
-<div class="modal" id="m-help" role="dialog" aria-modal="true" aria-labelledby="h-help"><div class="box">
-<h3 id="h-help">Petunjuk Penggunaan Presentasi</h3>
-<p class="sub">Slide deck interaktif skala 16:9 dengan generator prompt otomatis dan simpan otomatis.</p>
-<div class="help">
-<div class="k"><kbd>→</kbd><kbd>Spasi</kbd></div><div><b>Lanjut</b> ke slide berikutnya atau gunakan tombol <span class="tag2">Lanjut</span>.</div>
-<div class="k"><kbd>←</kbd></div><div><b>Kembali</b> ke slide sebelumnya.</div>
-<div class="k"><kbd>Home</kbd></div><div><b>Beranda</b> untuk melompat cepat ke bagian materi mana pun.</div>
-<div class="k"><kbd>G</kbd></div><div><b>Daftar Slide</b> (atau klik judul slide di bilah bawah) untuk melompat langsung ke slide tertentu.</div>
-<div class="k"><span class="tag2">Salin Prompt</span></div><div>Klik tombol salin pada slide <b>Racik Prompt CP → TP</b>, <b>RPM</b>, atau <b>MPI</b>, lalu tempel di Gemini / ChatGPT / Claude dengan <kbd>Ctrl</kbd> + <kbd>V</kbd>. Isian formulir tersimpan otomatis di peramban.</div>
-<div class="k"><kbd>N</kbd></div><div><b>Catatan pemateri</b> menampilkan panduan penyampaian lisan untuk tiap slide.</div>
-<div class="k"><kbd>F</kbd></div><div><b>Layar penuh</b> agar tampil optimal di proyektor atau layar PID.</div>
-</div>
-<div class="foot"><button type="button" class="btn pri" data-close>Mengerti</button></div>
-</div></div>
-
-<div class="modal" id="m-slides" role="dialog" aria-modal="true" aria-labelledby="h-slides"><div class="box box-wide">
-<h3 id="h-slides">Daftar Slide Presentasi</h3>
-<p class="sub">Pilih slide untuk melompat langsung (tekan <kbd>Esc</kbd> untuk menutup).</p>
-<div class="slide-picker" id="slide-picker"></div>
-<div class="foot"><button type="button" class="btn pri" data-close>Tutup</button></div>
-</div></div>
+  <script src="script.js?v=26" defer></script>
+</body>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=23" defer></script>
+<script src="script.js?v=28" defer></script>
 </body>
 </html>

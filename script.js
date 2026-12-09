@@ -1,5 +1,5 @@
 (() => {
-const STORAGE_KEY = 'pid_ai_pengimbasan_v12_forms';
+const STORAGE_KEY = 'pid_ai_pengimbasan_v13_forms';
 
 const NOTES = {
   "cover": "Sapa hangat bapak/ibu guru peserta dari berbagai jenjang dan mata pelajaran. Perkenalkan diri sebagai Zakiatun Nufus, S.Kom. dari SMKN 1 Air Naningan. Sampaikan bahwa hari ini kita akan belajar memanfaatkan Perangkat Interaktif Digital (PID) bersama AI secara praktis dan fleksibel sesuai kebutuhan kelas masing-masing.",
@@ -210,6 +210,133 @@ const RADIO_DEF = {
   'rpm-file-opt': 'dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak',
   'mpi-ai-opt': 'Claude (buat dalam bentuk Artifact HTML tunggal)',
   'mpi-sumber-opt': 'lampir'
+};
+
+const MPI_STYLE_PRESETS = {
+  'adaptif': {
+    label: 'Adaptif & Kreatif',
+    swatches: ['#FF8800', '#1A3DFF', '#00A859', '#7C2CF3', '#FFC845'],
+    fontLabel: 'AI Pilih 2 Google Fonts Sesuai Mapel',
+    emojis: '✨🎯📚💡🏆',
+    palette: null
+  },
+  'cobalt-pop': {
+    label: 'Cobalt Editorial Pop',
+    swatches: ['#1A3DFF', '#111111', '#DCE0FB', '#F4F3EE', '#9FA8F8'],
+    fontLabel: 'Anton / Oswald + Plus Jakarta Sans',
+    emojis: '⚡💡🎯📘✨',
+    palette: 'latar Cream bersih #F7F6F2 & #EFECE6, teks Ink hitam tegas #111111, aksen utama Cobalt Blue #1A3DFF, aksen lembut Haze #DCE0FB & Soft Periwinkle #9FA8F8',
+    typo: 'judul utama huruf kapital padat & tegas pakai Google Fonts "Anton" (atau "Oswald" ExtraBold) dengan warna Cobalt Blue #1A3DFF, dipadukan teks isi geometris bersih "Plus Jakarta Sans"',
+    vibe: 'editorial ilustrasi garis hitam bersih dengan garis aksen biru dinamis, kartu bersih sudut membulat, terasa cerdas dan modern'
+  },
+  'sticker-retro': {
+    label: 'Playful Sticker Retro',
+    swatches: ['#F7C95B', '#8BE48B', '#5C3D2E', '#FDF9EF', '#EF4444'],
+    fontLabel: 'Fredoka + Space Mono / Nunito',
+    emojis: '🧸🌟✏️📚🎉',
+    palette: 'latar Cream hangat #FDF9EF, teks Cokelat Kopi #5C3D2E, kartu utama Kuning Madu #F7C95B berborder cokelat tebal 3px #5C3D2E, sorotan stabilo teks Hijau Mint #8BE48B & Persik #F9BD60, tombol aksi Hijau #22C55E & Merah #EF4444',
+    typo: 'judul membulat gemas pakai Google Fonts "Fredoka" Bold, dipadukan teks bergaya catatan/mesin tik ramah "Space Mono" atau "Nunito" dengan kata kunci diberi sorotan stabilo warna pastel',
+    vibe: 'scrapbook / stiker retro lucu dengan outline cokelat tebal, sudut membulat besar, dan badge ceria yang bikin siswa betah'
+  },
+  'earthy-olive': {
+    label: 'Earthy Olive Botanical',
+    swatches: ['#FDFDFB', '#F7F5F0', '#D7A48F', '#B9A367', '#615726'],
+    fontLabel: 'Instrument Serif + Montserrat',
+    emojis: '🌿🍃🌻🪴📖',
+    palette: 'latar Ivory #FDFDFB, permukaan Linen lembut #F7F5F0, aksen Terracotta Soft #D7A48F, Ochre Gold #B9A367, dan teks/aksen utama Olive Tua #615726',
+    typo: 'judul anggun editorial pakai Google Fonts "Instrument Serif" (warna Olive #615726), dipadukan teks isi & tombol rapi "Montserrat"',
+    vibe: 'tenang, organik, bersih dengan garis pemisah horizontal tipis berwarna #D7A48F dan ruang napas luas'
+  },
+  'terracotta-sea': {
+    label: 'Terracotta & Sea Editorial',
+    swatches: ['#FDF8F1', '#E2795F', '#2E2E2E', '#7CA7B7', '#FFFFFF'],
+    fontLabel: 'Playfair Display + Inter',
+    emojis: '🏺🌊🧭🗺️✨',
+    palette: 'latar Ivory hangat #FDF8F1, kartu putih #FFFFFF, aksen Terracotta #E2795F, teks Charcoal #2E2E2E, dan aksen pendukung Sea Blue #7CA7B7',
+    typo: 'judul berkelas pakai Google Fonts "Playfair Display" (Regular, Medium & Italic), dipadukan teks isi & UI super bersih "Inter"',
+    vibe: 'hangat, editorial modern, ramah dibaca dengan kartu putih berbayangan halus dan badge warna Terracotta & Sea Blue'
+  },
+  'espresso-dark': {
+    label: 'Espresso Dark Editorial',
+    swatches: ['#191512', '#A68A73', '#F5F0E9', '#D85B38', '#26201B'],
+    fontLabel: 'Fraunces + Inter',
+    emojis: '🔥✨🏆📜🎯',
+    palette: 'latar Dark Espresso #191512, panel/kartu gelap hangat #241E1A berborder tipis rgba(245,240,233,0.14), teks Canvas Cream #F5F0E9, aksen Signature Taupe #A68A73, dan tombol sorotan Terracotta Flavor #D85B38',
+    typo: 'judul serif hangat berkarakter pakai Google Fonts "Fraunces" (tebal & miring), dipadukan teks terang tajam "Inter"',
+    vibe: 'mode gelap hangat, fokus, premium dan nyaman di mata pada ruang kelas dengan pencahayaan redup atau layar PID besar'
+  },
+  'literary-plum': {
+    label: 'Literary Plum & Lilac',
+    swatches: ['#4E2547', '#A884A2', '#F4EFE9', '#241D22', '#DED3DC'],
+    fontLabel: 'Cormorant Garamond + DM Sans',
+    emojis: '📖✒️🌸🔖💭',
+    palette: 'latar Lilac lembut #EAE2E8 & Paper #F4EFE9, teks Ink gelap #241D22, aksen utama Chapter Deep Plum #4E2547, dan aksen sekunder Bookmark Mauve #A884A2',
+    typo: 'judul puitis elegan pakai Google Fonts "Cormorant Garamond" (Bold & Italic), dipadukan UI modern bersih "DM Sans"',
+    vibe: 'nuansa buku/sastra modern yang lembut namun tegas karakternya, cocok untuk bahasa, literasi, sejarah, dan bacaan'
+  },
+  'neon-kinetic': {
+    label: 'Neon Kinetic Energy',
+    swatches: ['#0D0E12', '#C7F500', '#22E3DF', '#7C2CF3', '#E8E8E4'],
+    fontLabel: 'Space Grotesk',
+    emojis: '🚀⚡🎮🏅💥',
+    palette: 'latar Stone terang #E8E8E4 & putih #FFFFFF, teks Ink pekat #0D0E12, serta blok aksen energik Lime #C7F500, Motion Cyan #22E3DF, dan Focus Purple #7C2CF3 (jaga kontras teks tetap tajam!)',
+    typo: 'tipografi geometris tegas tight-tracking pakai Google Fonts "Space Grotesk" (Bold & ExtraBold untuk judul, Medium untuk isi)',
+    vibe: 'dinamis, sporty, penuh energi untuk kuis cepat, kompetisi split-screen, dan gim interaktif'
+  },
+  'fresh-emerald': {
+    label: 'Fresh Emerald Clean',
+    swatches: ['#00A859', '#E8F7F0', '#4094F7', '#FEB241', '#252C32'],
+    fontLabel: 'Be Vietnam Pro',
+    emojis: '🌱✅🧪📊🎯',
+    palette: 'latar bersih #EFF1F2 & kartu putih #FFFFFF, permukaan mint #E8F7F0, aksen utama Emerald Green #00A859, pendukung Sky Blue #4094F7, Warm Yellow #FEB241, Coral #EF4444, dan teks Slate #252C32',
+    typo: 'seluruh judul dan teks antarmuka memakai Google Fonts "Be Vietnam Pro" (Regular, Medium, Bold) yang ekstra jernih dan modern',
+    vibe: 'bersih seperti aplikasi belajar SaaS modern, sangat rapi untuk simulasi, drill, dan laboratorium virtual'
+  },
+  'ai-mono': {
+    label: 'AI Tech Mono & Sky',
+    swatches: ['#FFFFFF', '#14191F', '#0EA5E9', '#2563EB', '#E0F2FE'],
+    fontLabel: 'Space Mono + Inter',
+    emojis: '🤖💻⚙️🧠⚡',
+    palette: 'latar putih murni #FFFFFF, teks gelap tajam #14191F, aksen Electric Sky Blue #0EA5E9 & Royal Blue #2563EB, serta sorotan biru lembut #E0F2FE',
+    typo: 'judul tegas beraksen italic biru pakai Google Fonts "Space Mono" (Bold & Bold Italic), dipadukan teks isi super bersih "Inter"',
+    vibe: 'modern minimalis ala produk AI & teknologi, tombol pil biru bercahaya lembut, sangat jernih di layar PID'
+  },
+  'orange-navy': {
+    label: 'Vibrant Orange & Navy',
+    swatches: ['#F96A27', '#FFD5C1', '#FFFFFF', '#475467', '#101828'],
+    fontLabel: 'Outfit / Plus Jakarta Sans',
+    emojis: '🧡🎯🏗️🛠️⭐',
+    palette: 'latar putih bersih #FFFFFF, aksen utama Oranye Cerah #F96A27, Soft Peach #FFD5C1, Slate Netral #98A2B3 & #475467, serta teks/header Deep Navy #101828',
+    typo: 'tipografi geometris bulat & ramah mata pakai Google Fonts "Outfit" (atau "Plus Jakarta Sans" Bold/Medium — setara Gilroy)',
+    vibe: 'profesional, energik, ramah di mata, sangat kontras dan tegas dibaca dari seluruh ruangan kelas'
+  },
+  'pop-arcade': {
+    label: 'Pop Arcade Vibrant',
+    swatches: ['#FFC845', '#5B3DF5', '#FF6FB5', '#00B87C', '#1A103D'],
+    fontLabel: 'Fredoka + Nunito',
+    emojis: '🎨🎈🎲👑🌈',
+    palette: 'latar terang bersih dengan header/blok Kuning Cerah #FFC845, aksen Electric Violet #5B3DF5, Bubblegum Pink #FF6FB5, Fresh Mint #00B87C, dan teks gelap kontras #1A103D',
+    typo: 'judul tebal playful pakai Google Fonts "Fredoka" Bold, dipadukan teks ramah membulat "Nunito" Bold/SemiBold',
+    vibe: 'ceria ala gim arcade edukatif dengan bentuk gelombang/titik dekoratif yang seru untuk anak & gim beregu'
+  },
+  'bio-violet': {
+    label: 'Cyber Bio-Violet',
+    swatches: ['#EADDFA', '#BA78E5', '#5358E1', '#0E114C', '#484972'],
+    fontLabel: 'DM Sans / Plus Jakarta Sans',
+    emojis: '🔮🧬✨🪐💫',
+    palette: 'latar putih bersih #FFFFFF dengan aksen soft glass Lilac #EADDFA, Orchid #BA78E5, Electric Indigo #5358E1, Muted Indigo #484972, dan teks Deep Midnight #0E114C',
+    typo: 'tipografi neo-grotesque halus & futuristik pakai Google Fonts "DM Sans" (atau "Plus Jakarta Sans" — setara PP Mori)',
+    vibe: 'halus, berkilau lembut (glassmorphism ringan), sangat elegan untuk sains, biologi, astronomi, dan simulasi'
+  },
+  'yellow-studio': {
+    label: 'Bold Yellow Studio',
+    swatches: ['#FEF066', '#000000', '#9E9E9E', '#F3F5EF', '#FFFFFF'],
+    fontLabel: 'Syne + Inter',
+    emojis: '⭐⚡📣🏆🎯',
+    palette: 'latar Off-White #F3F5EF & kartu putih #FFFFFF, aksen utama Kuning Terang #FEF066, teks & tombol Hitam Pekat #000000, serta abu netral #9E9E9E',
+    typo: 'judul lebar ultra-tebal pakai Google Fonts "Syne" ExtraBold (setara Druk Wide), dipadukan teks & UI super bersih "Inter" (setara SF Pro)',
+    vibe: 'editorial berani dengan kontras hitam-kuning yang sangat kuat dan langsung terbaca jelas dari bangku paling belakang'
+  }
 };
 
 const MPI_DEMO_URL = {
@@ -701,12 +828,25 @@ function buildMpiPrompt() {
   const papanLine = usesPapan ? `\n- Mekanik Papan Pilihan: ${g('mpi-papan')}.` : '';
   const catatanExtra = g('mpi-tema') ? `\n- Permintaan Khusus: ${g('mpi-tema')}.` : '';
   const gayaVal = g('mpi-gaya') || 'adaptif';
+  const sp = MPI_STYLE_PRESETS[gayaVal] || MPI_STYLE_PRESETS['adaptif'];
+
+  const stylePrevEl = document.getElementById('mpi-style-preview');
+  if (stylePrevEl) {
+    const dots = sp.swatches.map(hex => `<span class="sw-dot" style="background:${hex}" title="${hex}"></span>`).join('');
+    stylePrevEl.innerHTML = `<span class="sw-dots">${dots}</span><span class="sw-font">${sp.fontLabel}</span><span class="sw-emojis" title="Contoh emoji & stiker tematik">${sp.emojis}</span>`;
+  }
+
+  const stickerRule =
+    `- Aksen Ikon & Emoji Secukupnya (WAJIB RAPI, JANGAN RAMAI): Gunakan emoji atau ikon vektor SVG lucu bergaya clean game-badge **hanya di bagian penting** — misalnya 1 aksen di layar mulai/judul, lencana skor/podium pemenang, serta umpan balik benar/salah (referensi nuansa aksen: ${sp.emojis}). JANGAN menaruh emoji di setiap tombol pilihan jawaban, setiap tab, atau setiap kalimat agar tampilan tetap bersih, modern, dan fokus pada materi!`;
+
   const desainSpec = gayaVal === 'adaptif'
-    ? `- Palet Warna & Atmosfer Orisinal (ANTI-MONOTON): Rancang sendiri palet warna harmonis (latar bersih, teks kontras tinggi, 1 aksen utama tegas, dan 1–2 warna pendukung lembut) yang PALING MENCERMINKAN karakter mata pelajaran, topik materi, dan usia peserta didik (misalnya nuansa botani segar untuk IPA/Biologi, geometris modern untuk Matematika, nuansa hangat berkarakter untuk Sejarah/Bahasa, ilustratif ceria untuk PAUD/SD, atau lab modern untuk SMK/Teknologi). JANGAN gunakan template warna generik yang seragam!\n` +
+    ? `- Palet Warna & Atmosfer Orisinal (ANTI-MONOTON): Rancang sendiri palet warna harmonis (latar bersih, teks kontras tinggi, 1 aksen utama tegas, dan 1–2 warna pendukung lembut) yang PALING MENCERMINKAN karakter mata pelajaran, topik materi, dan usia peserta didik. JANGAN gunakan template warna generik yang seragam!\n` +
       `- Tipografi Kreatif & Terkurasi: Pilih sendiri pasangan 2 Google Fonts yang paling serasi dengan karakter mata pelajaran (1 font judul yang ekspresif/berkarakter + 1 font sans-serif modern yang tajam untuk tombol & teks isi), lengkap fallback font sistem saat dibuka offline.\n` +
-      `- Elemen Visual & Tata Letak Unik: Sertakan ilustrasi SVG/Canvas tematik, ikon, dan komposisi tata letak orisinal yang relevan dengan topik agar hasil terasa unik, modern, dan hidup (bukan tampilan template kaku).`
-    : `- Palet Warna Pilihan: ${gayaVal}.\n` +
-      `- Tipografi & Ilustrasi Tematik: Pilih pasangan 2 Google Fonts modern yang serasi dengan gaya warna dan karakter mata pelajaran (1 font judul berkarakter + 1 font sans-serif bersih untuk isi/tombol, lengkap fallback offline), serta tambahkan ilustrasi SVG/elemen visual tematik yang unik sesuai topik agar tidak terasa seperti template seragam.`;
+      `${stickerRule}`
+    : `- Gaya Visual "${sp.label}": ${sp.palette}.\n` +
+      `- Tipografi Wajib: ${sp.typo} (sertakan tautan Google Fonts + fallback font sistem agar tetap rapi saat dibuka offline).\n` +
+      `- Karakter & Suasana UI: ${sp.vibe}.\n` +
+      `${stickerRule}`;
 
   const introLine = isMulti
     ? `Buatkan 1 Media Pembelajaran Interaktif (MPI) GABUNGAN (Multi-Modul dalam 1 Berkas HTML) yang memadukan **${keys.length} jenis MPI** berikut dalam navigasi Tab / Menu Utama yang bersih dan terpisah rapi: ${bps.map((b, i) => `(${i + 1}) ${b.name}`).join(', ')}.`
