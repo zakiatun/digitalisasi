@@ -489,6 +489,14 @@ const valOf = id => {
   return el ? el.value.trim() : '';
 };
 
+function syncFilledStates() {
+  document.querySelectorAll('.racik-form-card .fld').forEach(fld => {
+    const inp = fld.querySelector('input:not([type="radio"]):not([type="checkbox"]), textarea');
+    if (!inp) return;
+    fld.classList.toggle('is-filled', inp.value.trim().length > 0);
+  });
+}
+
 /* ---------- Racik Prompt CP BSKAP -> Dokumen Analisis Materi Esensial, TP & ATP ---------- */
 function buildCpPrompt() {
   const g = valOf;
@@ -519,6 +527,7 @@ function buildCpPrompt() {
     `3. Rumusan ${g('cp-jumlah')} yang spesifik, operasional, terukur (memuat kompetensi + lingkup materi), serta diberi Kode TP yang jelas agar guru bebas memilih 1 TP atau mengelompokkan beberapa TP sekaligus saat menyusun RPM / Modul Ajar sesuai kebutuhan kelas.\n` +
     `4. Tabel Alur Tujuan Pembelajaran (ATP) lengkap & berurutan dari mudah ke kompleks (memuat Kode TP, Elemen CP, Rumusan TP, Materi Esensial Kontekstual, Distribusi Alokasi JP yang totalnya sesuai ${g('cp-jp') || 'alokasi waktu'}, dan Ide Aktivitas PID yang sesuai jenjang & mata pelajaran).\n\n` +
     formatInstruksi;
+  syncFilledStates();
 }
 
 document.getElementById('cp-form').addEventListener('input', () => { buildCpPrompt(); saveFormState(); });
@@ -582,6 +591,7 @@ function buildRpmPrompt() {
     `3. Perangkat asesmen lengkap sesuai pilihan (${asesTxt}) — sertakan instrumen/butir soal utuh beserta kunci jawaban/panduan penskoran, rubrik penilaian berbentuk tabel rapi, dan Lembar Kerja Peserta Didik (LKPD) utuh siap cetak yang bahasanya pas untuk jenjang ${g('rpm-jenjang')}.\n` +
     `4. Sesuaikan kedalaman bahasa, contoh konkret, serta akomodasi belajar dengan jenjang ${g('rpm-jenjang')} dan karakter mata pelajaran ${g('rpm-mapel') || 'terkait'}, serta pastikan materi inti, skenario PID, dan asesmen konsisten agar mudah diturunkan menjadi Media Pembelajaran Interaktif (MPI).\n\n` +
     formatInstruksi;
+  syncFilledStates();
 }
 
 document.getElementById('rpm-form').addEventListener('input', () => { buildRpmPrompt(); saveFormState(); });
@@ -695,6 +705,7 @@ function buildMpiPrompt() {
     `- Sesuaikan tingkat bahasa, visual, dan kerumitan interaksi dengan jenjang/usia siswa serta karakter mata pelajaran (misalnya bahasa ramah anak & visual ceria untuk PAUD/SD, eksplorasi aktif & studi kasus kontekstual untuk SMP/SMA/SMK, serta kontras jelas & ramah aksesibilitas untuk SLB).\n` +
     `- Tampilkan identitas singkat (Judul, Mapel, Jenjang/Kelas) di header/layar awal secara ringkas, tombol sentuh besar ≥48px, dukung multi-touch serentak (Pointer Events) dan klik-pilih (tap-to-select) selain drag, sediakan tombol Reset & Layar Penuh (Fullscreen).\n` +
     `- Rasio 16:9 muat 1 layar di PID/Laptop tanpa scroll berlebih serta tetap responsif di HP; 100% mandiri dalam 1 berkas HTML offline berbahasa Indonesia (tanpa aset eksternal, tanpa login, dan bebas error JavaScript).`;
+  syncFilledStates();
 }
 
 document.getElementById('mpi-form').addEventListener('input', () => { buildMpiPrompt(); saveFormState(); });
