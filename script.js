@@ -1,5 +1,5 @@
 (() => {
-const STORAGE_KEY = 'pid_ai_pengimbasan_v10_forms';
+const STORAGE_KEY = 'pid_ai_pengimbasan_v11_forms';
 
 const NOTES = {
   "cover": "Sapa hangat bapak/ibu guru peserta dari berbagai jenjang dan mata pelajaran. Perkenalkan diri sebagai Zakiatun Nufus, S.Kom. dari SMKN 1 Air Naningan. Sampaikan bahwa hari ini kita akan belajar memanfaatkan Perangkat Interaktif Digital (PID) bersama AI secara praktis dan fleksibel sesuai kebutuhan kelas masing-masing.",
@@ -201,7 +201,7 @@ const MPI_DEF = {
   'mpi-papan': 'Roda Putar (Spin Wheel) warna-warni yang memicu kartu tantangan dari RPM',
   'mpi-rpm-ref': 'SMA / MA Kelas X (Fase E) · Mata Pelajaran Matematika — Topik: Fungsi Eksponen, Pertumbuhan & Peluruhan dalam Kehidupan Nyata.',
   'mpi-mode': 'Dual Mode: tersedia pilihan 1 Pemain (layar penuh) atau 2, 3, hingga 4 Pemain/Tim SERENTAK dalam tampilan Split-Screen (layar terbelah menjadi 2/3/4 kolom sejajar sesuai jumlah pemain agar semua bermain bersamaan tanpa bergantian)',
-  'mpi-gaya': 'Editorial Modern Kontras Tinggi: latar #F9FAFB bergrid halus 48px, kartu putih #FFFFFF rounded 24px berborder tipis #E7E7E7, teks obsidian #0D0C0C, aksen utama oranye cerah #FF8800, serta permukaan pastel lembut (#FFF7ED peach, #ECFDF3 mint, #F4F3FF lavender) yang tajam terbaca dari bangku belakang',
+  'mpi-gaya': 'adaptif',
   'mpi-audio': 'efek suara sintetis ringan Web Audio API (klik, benar, salah, selesai) tanpa file MP3 + tombol Mute',
   'mpi-tema': ''
 };
@@ -687,20 +687,26 @@ function buildMpiPrompt() {
   const modeLine = bp.usesMode ? `\n- Mode Kelas: ${g('mpi-mode')}.` : '';
   const papanLine = bp.usesPapan ? `\n- Mekanik Papan Pilihan: ${g('mpi-papan')}.` : '';
   const catatanExtra = g('mpi-tema') ? `\n- Permintaan Khusus: ${g('mpi-tema')}.` : '';
+  const gayaVal = g('mpi-gaya') || 'adaptif';
+  const desainSpec = gayaVal === 'adaptif'
+    ? `- Palet Warna & Atmosfer Orisinal (ANTI-MONOTON): Rancang sendiri palet warna harmonis (latar bersih, teks kontras tinggi, 1 aksen utama tegas, dan 1–2 warna pendukung lembut) yang PALING MENCERMINKAN karakter mata pelajaran, topik materi, dan usia peserta didik (misalnya nuansa botani segar untuk IPA/Biologi, geometris modern untuk Matematika, nuansa hangat berkarakter untuk Sejarah/Bahasa, ilustratif ceria untuk PAUD/SD, atau lab modern untuk SMK/Teknologi). JANGAN gunakan template warna generik yang seragam!\n` +
+      `- Tipografi Kreatif & Terkurasi: Pilih sendiri pasangan 2 Google Fonts yang paling serasi dengan karakter mata pelajaran (1 font judul yang ekspresif/berkarakter + 1 font sans-serif modern yang tajam untuk tombol & teks isi), lengkap fallback font sistem saat dibuka offline.\n` +
+      `- Elemen Visual & Tata Letak Unik: Sertakan ilustrasi SVG/Canvas tematik, ikon, dan komposisi tata letak orisinal yang relevan dengan topik agar hasil terasa unik, modern, dan hidup (bukan tampilan template kaku).`
+    : `- Palet Warna Pilihan: ${gayaVal}.\n` +
+      `- Tipografi & Ilustrasi Tematik: Pilih pasangan 2 Google Fonts modern yang serasi dengan gaya warna dan karakter mata pelajaran (1 font judul berkarakter + 1 font sans-serif bersih untuk isi/tombol, lengkap fallback offline), serta tambahkan ilustrasi SVG/elemen visual tematik yang unik sesuai topik agar tidak terasa seperti template seragam.`;
 
   document.getElementById('mpi-out').textContent =
     `Berperanlah sebagai desainer UI/UX pendidikan dan pengembang web interaktif untuk semua jenjang.\n` +
-    `Buatkan 1 Media Pembelajaran Interaktif (MPI) yang FOKUS, RINGKAS, dan KHAS berjenis: **${bp.name}**.\n\n` +
+    `Buatkan 1 Media Pembelajaran Interaktif (MPI) yang FOKUS, RINGKAS, ORISINAL, dan KHAS berjenis: **${bp.name}**.\n\n` +
     `SUMBER MATERI & KONTEKS BELAJAR:\n${sumberInstruksi}\n\n` +
     `ARSITEKTUR KHAS "${bp.name.toUpperCase()}" (WAJIB DIIKUTI AGAR TIDAK SERAGAM):\n${bp.focus}\n\n` +
     `PENGATURAN SPESIFIK:\n` +
     `- Target Keluaran: ${aiTarget}.${papanLine}\n` +
     `- ${bp.qtyLabel}: ${g('mpi-jumlah')}.${modeLine}\n` +
     `- Audio: ${g('mpi-audio')}.${catatanExtra}\n\n` +
-    `STANDAR DESAIN, TIPOGRAFI & WARNA PREMIUM (WAJIB RAPI & MODERN):\n` +
-    `- Palet & Gaya Visual: ${g('mpi-gaya')}.\n` +
-    `- Tipografi Editorial Modern: Padukan Google Fonts "Playfair Display" (tebal & miring/italic pada kata kunci judul, skor sorotan, dan tajuk kartu) dengan "Plus Jakarta Sans" (bersih, geometris, dan tajam untuk tombol, label, serta teks isi), lengkap fallback font sistem agar tetap rapi saat dibuka offline.\n` +
-    `- Tata Letak & Polish UI: Gunakan header atas ringkas (badge jenis MPI + judul + tombol Suara/Reset/Layar Penuh), kartu bersih sudut membulat (border-radius 20–28px) dengan bayangan halus dan ruang napas lega, tombol pil (border-radius 999px), serta warna umpan balik yang jelas (hijau #12B76A di atas #ECFDF3 untuk benar, merah #F04438 di atas #FEF3F2 untuk keliru). Hindari tampilan kaku, warna neon menyilaukan, atau gradasi acak berlebihan.\n\n` +
+    `PRINSIP DESAIN MODERN, ORISINAL & RAMAH PID:\n` +
+    `${desainSpec}\n` +
+    `- Standar Kerapian UI: Header ringkas (judul, badge singkat, tombol Suara/Reset/Layar Penuh), ruang napas (whitespace) lega, kontras tajam terbaca dari bangku belakang, serta warna umpan balik benar/salah yang jelas tanpa warna neon menyilaukan.\n\n` +
     `ADAPTASI JENJANG, MAPEL & STANDAR LAYAR SENTUH PID:\n` +
     `- Sesuaikan tingkat bahasa, visual, dan kerumitan interaksi dengan jenjang/usia siswa serta karakter mata pelajaran (misalnya bahasa ramah anak & visual ceria untuk PAUD/SD, eksplorasi aktif & studi kasus kontekstual untuk SMP/SMA/SMK, serta kontras jelas & ramah aksesibilitas untuk SLB).\n` +
     `- Tampilkan identitas singkat (Judul, Mapel, Jenjang/Kelas) di header/layar awal secara ringkas, tombol sentuh besar ≥48px, dukung multi-touch serentak (Pointer Events) dan klik-pilih (tap-to-select) selain drag, sediakan tombol Reset & Layar Penuh (Fullscreen).\n` +
