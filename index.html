@@ -741,7 +741,7 @@
                     TP &amp; ATP Bertingkat (Dasar – Mahir)</option>
                 </select>
               </label>
-              <div class="fld full"><span>Format File Unduhan (A4 Portrait · Times New Roman · Ink-Friendly)</span>
+              <div class="fld full"><span>Format File Unduhan (A4 Portrait · Siap Cetak)</span>
                 <div class="pills seg-pills">
                   <label class="pill"><input type="radio" name="cp-file-opt"
                       value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" checked><b>Word
@@ -753,6 +753,17 @@
                       (.docx &amp; .pdf)</b></label>
                 </div>
               </div>
+              <label class="fld full"><span>Gaya &amp; Tampilan Dokumen (Tersinkron CP &amp; RPM)</span>
+                <select id="cp-style" data-sync="docstyle">
+                  <option value="formal-klasik" selected>01 · Formal Dinas Klasik (Times New Roman · Hemat Tinta)</option>
+                  <option value="modern-navy">02 · Modern Akademik Navy (Calibri/Arial · Aksen Biru Lembut)</option>
+                  <option value="clean-emerald">03 · Editorial Hijau Zamrud (Cambria + Calibri · Segar &amp; Rapi)</option>
+                  <option value="warm-terracotta">04 · Hangat &amp; Kreatif (Calibri · Aksen Oranye/Krem)</option>
+                  <option value="ceria-paud-sd">05 · Ramah Anak / PAUD–SD (Arial/Century Gothic · Ceria)</option>
+                  <option value="minimalis-hitam-putih">06 · Minimalis Hitam-Putih Murni (Ultra-Hemat Tinta)</option>
+                </select>
+              </label>
+              <div class="style-swatch-bar" id="cp-style-preview" aria-live="polite"></div>
               <div class="doc-meta-row">
                 <label class="fld"><span>Nama Sekolah</span><input id="cp-sekolah" data-sync="sekolah"></label>
                 <label class="fld"><span>Kota/Kab. &amp; Tanggal TTD</span><input id="cp-ttd" data-sync="ttd"></label>
@@ -907,7 +918,7 @@
                     &amp; Eksploratif (PAUD / SD)</option>
                 </select>
               </label>
-              <div class="fld full"><span>Format File Unduhan (A4 Portrait · Times New Roman · Ink-Friendly)</span>
+              <div class="fld full"><span>Format File Unduhan (A4 Portrait · Siap Cetak)</span>
                 <div class="pills seg-pills">
                   <label class="pill"><input type="radio" name="rpm-file-opt"
                       value="dokumen Microsoft Word (.docx) utuh siap unduh, siap edit, dan siap cetak" checked><b>Word
@@ -919,6 +930,17 @@
                       (.docx &amp; .pdf)</b></label>
                 </div>
               </div>
+              <label class="fld full"><span>Gaya &amp; Tampilan Dokumen (Tersinkron CP &amp; RPM)</span>
+                <select id="rpm-style" data-sync="docstyle">
+                  <option value="formal-klasik" selected>01 · Formal Dinas Klasik (Times New Roman · Hemat Tinta)</option>
+                  <option value="modern-navy">02 · Modern Akademik Navy (Calibri/Arial · Aksen Biru Lembut)</option>
+                  <option value="clean-emerald">03 · Editorial Hijau Zamrud (Cambria + Calibri · Segar &amp; Rapi)</option>
+                  <option value="warm-terracotta">04 · Hangat &amp; Kreatif (Calibri · Aksen Oranye/Krem)</option>
+                  <option value="ceria-paud-sd">05 · Ramah Anak / PAUD–SD (Arial/Century Gothic · Ceria)</option>
+                  <option value="minimalis-hitam-putih">06 · Minimalis Hitam-Putih Murni (Ultra-Hemat Tinta)</option>
+                </select>
+              </label>
+              <div class="style-swatch-bar" id="rpm-style-preview" aria-live="polite"></div>
               <div class="doc-meta-row">
                 <label class="fld"><span>Nama Sekolah</span><input id="rpm-sekolah" data-sync="sekolah"></label>
                 <label class="fld"><span>Kota/Kab. &amp; Tanggal TTD</span><input id="rpm-ttd" data-sync="ttd"></label>
@@ -1498,6 +1520,6 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=30" defer></script>
+<script src="script.js?v=31" defer></script>
 </body>
 </html>

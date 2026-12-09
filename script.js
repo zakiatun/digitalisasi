@@ -169,6 +169,7 @@ const CP_DEF = {
   'cp-konteks': 'Siswa kelas X dengan tingkat kemampuan numerasi beragam, terbiasa menggunakan ponsel, dan lebih cepat memahami konsep abstrak melalui visualisasi grafik serta kasus nyata pertumbuhan/keuangan sehari-hari.',
   'cp-jumlah': '3 sampai 5 Tujuan Pembelajaran (TP) yang disusun menjadi Alur Tujuan Pembelajaran (ATP) berurutan dari mudah ke kompleks (1 Elemen / 1 Bab)',
   'cp-fokus': 'mengaitkan materi dengan kehidupan sehari-hari, lingkungan sekitar, dan pengalaman nyata peserta didik',
+  'cp-style': 'formal-klasik',
   'cp-catatan': '',
   'cp-sekolah': '',
   'cp-ttd': '',
@@ -186,6 +187,7 @@ const RPM_DEF = {
   'rpm-tp': '1) Peserta didik mampu menggeneralisasi sifat-sifat bilangan berpangkat dan fungsi eksponen; 2) Peserta didik mampu memodelkan dan menyelesaikan masalah kontekstual pertumbuhan serta peluruhan menggunakan eksponen.',
   'rpm-siswa': 'Peserta didik kelas X memiliki kesiapan numerasi beragam, aktif saat mengeksplorasi grafik interaktif dan berdiskusi kelompok di depan layar sentuh PID.',
   'rpm-model': 'Pembelajaran Mendalam (Deep Learning: Berkesadaran, Bermakna, Menggembirakan)',
+  'rpm-style': 'formal-klasik',
   'rpm-media': 'Perangkat Interaktif Digital (PID), MPI interaktif, papan tulis, LKPD cetak, alat tulis & grafik',
   'rpm-sekolah': '',
   'rpm-ttd': '',
@@ -581,7 +583,67 @@ function loadFormState() {
   } catch (e) {}
 }
 
-/* ---------- Standar Format Dokumen Word / PDF Utuh Siap Cetak (Clean, Stylish & Ink-Friendly) ---------- */
+/* ---------- Preset Gaya Dokumen Utuh Siap Cetak (Analisis CP & RPM) ---------- */
+const DOC_STYLE_PRESETS = {
+  'formal-klasik': {
+    label: 'Formal Dinas Klasik',
+    swatches: ['#FFFFFF', '#111827', '#E5E7EB', '#4B5563'],
+    fontLabel: 'Times New Roman 12 pt · Hemat Tinta',
+    badge: '📄 Resmi',
+    typo: 'Gunakan font formal standar kedinasan Indonesia yaitu Times New Roman, ukuran teks isi 12 pt, judul/subjudul 14 pt tebal dengan spasi rapi (1,15–1,5).',
+    design: 'Klasik resmi, rapi & hemat tinta — dominan latar putih bersih dengan teks hitam pekat, garis aksen tipis/ganda di bawah judul & subbab, shading header tabel abu-abu sangat muda (5–10%), garis batas tabel halus, serta ruang kosong (whitespace) lega. Hindari blok latar gelap agar tetap tajam saat dicetak hitam-putih maupun difotokopi.'
+  },
+  'modern-navy': {
+    label: 'Modern Akademik Navy',
+    swatches: ['#FFFFFF', '#1E3A5F', '#DBEAFE', '#475569'],
+    fontLabel: 'Calibri / Arial 11 pt · Biru Navy',
+    badge: '📘 Modern',
+    typo: 'Gunakan font sans-serif modern bersih yaitu Calibri (atau Arial), ukuran teks isi 11 pt hitam gelap (#1E293B), judul utama 15 pt tebal Biru Navy (#1E3A5F), dan subjudul 12–13 pt tebal dengan spasi 1,15–1,3.',
+    design: 'Elegan, modern & tetap hemat tinta (ink-friendly) — dominan latar putih bersih, garis aksen horizontal dan judul berwarna Biru Navy (#1E3A5F), shading header tabel biru sangat lembut (#EFF6FF / #DBEAFE) dengan teks gelap kontras, serta kotak sorotan berborder kiri Biru Navy untuk poin penting seperti TP dan Pemahaman Bermakna.'
+  },
+  'clean-emerald': {
+    label: 'Editorial Hijau Zamrud',
+    swatches: ['#FFFFFF', '#0F766E', '#CCFBF1', '#334155'],
+    fontLabel: 'Cambria / Georgia + Calibri 11 pt',
+    badge: '🌿 Editorial',
+    typo: 'Gunakan paduan editorial rapi — judul & subbab memakai Cambria (atau Georgia) 13–15 pt tebal hijau zamrud tua (#0F766E), teks isi memakai Calibri 11 pt hitam arang (#1F2937) dengan spasi 1,15–1,35.',
+    design: 'Segar, terstruktur & hemat tinta — latar putih bersih dengan garis pemisah tipis hijau zamrud (#0F766E), shading header tabel mint sangat tipis (#F0FDFA) berteks gelap tegas, garis tabel halus, serta ruang napas (whitespace) lega sehingga sangat nyaman dibaca.'
+  },
+  'warm-terracotta': {
+    label: 'Hangat & Kreatif',
+    swatches: ['#FFFFFF', '#C2410C', '#FFEDD5', '#292524'],
+    fontLabel: 'Calibri / Segoe UI 11 pt · Oranye Hangat',
+    badge: '🧡 Kreatif',
+    typo: 'Gunakan font modern ramah baca yaitu Calibri (atau Segoe UI / Plus Jakarta Sans), teks isi 11 pt abu gelap hangat (#292524), judul utama 15 pt tebal terracotta/oranye tua (#C2410C), dan subbab bernomor jelas dengan spasi 1,15–1,35.',
+    design: 'Hangat, kekinian & tetap hemat tinta — dominan latar putih bersih, garis aksen dan nomor bagian warna oranye/terracotta (#C2410C), shading header tabel krem/persik sangat muda (#FFF7ED) berteks gelap kontras, cocok untuk modul ajar inovatif dan LKPD.'
+  },
+  'ceria-paud-sd': {
+    label: 'Ramah Anak (PAUD / SD)',
+    swatches: ['#FFFFFF', '#2563EB', '#FEF3C7', '#16A34A'],
+    fontLabel: 'Century Gothic / Arial 12 pt · Ceria',
+    badge: '🎨 PAUD/SD',
+    typo: 'Gunakan font membulat jelas & mudah dibaca anak yaitu Century Gothic (atau Arial), ukuran isi 12 pt, judul 16 pt tebal, dengan spasi lega (1,3–1,5) dan kalimat yang singkat serta ramah usia anak.',
+    design: 'Ceria, bersahabat namun tetap hemat tinta cetak — dominan latar putih bersih, bingkai/garis aksen tipis warna biru cerah (#2563EB) dan hijau (#16A34A), shading kotak/header tabel kuning pastel sangat muda (#FEFCE8) berteks gelap, penanda bagian yang jelas, serta ruang tulis jawaban yang luas dan lega pada bagian LKPD.'
+  },
+  'minimalis-hitam-putih': {
+    label: 'Minimalis Hitam-Putih Murni',
+    swatches: ['#FFFFFF', '#000000', '#F3F4F6', '#6B7280'],
+    fontLabel: 'Times New Roman / Arial · 100% B&W',
+    badge: '🖨 Ultra-Hemat',
+    typo: 'Gunakan font standar universal Times New Roman 12 pt (atau Arial 11 pt) berwarna hitam pekat murni (#000000) tanpa aksen warna.',
+    design: 'Ultra-hemat tinta & super tajam saat difotokopi — 100% hitam-putih polos di atas latar putih bersih tanpa blok shading gelap, memanfaatkan hierarki ukuran huruf, cetak tebal/miring, penomoran sistematis, dan garis batas tabel tipis 0,5 pt agar biaya cetak minimal namun tetap sangat rapi.'
+  }
+};
+
+function renderDocStylePreview(elId, styleKey) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const ds = DOC_STYLE_PRESETS[styleKey] || DOC_STYLE_PRESETS['formal-klasik'];
+  const dots = ds.swatches.map(hex => `<span class="sw-dot" style="background:${hex}" title="${hex}"></span>`).join('');
+  el.innerHTML = `<span class="sw-dots">${dots}</span><span class="sw-font">${ds.fontLabel}</span><span class="sw-font">${ds.badge}</span>`;
+}
+
+/* ---------- Standar Format Dokumen Word / PDF Utuh Siap Cetak ---------- */
 function buildDocFormatSpec(fileFormat, docName, meta) {
   const sekolah = meta.sekolah || '[Nama Satuan Pendidikan]';
   const penulis = meta.penulis || '[Nama Guru Penyusun & NIP/NUPTK]';
@@ -589,13 +651,15 @@ function buildDocFormatSpec(fileFormat, docName, meta) {
   const ttd = meta.ttd || '[Kota/Kabupaten, Tanggal]';
   const semester = meta.semester || valOf('cp-semester') || 'Ganjil (Semester 1)';
   const tahun = meta.tahun || valOf('cp-tahun') || '2026/2027';
+  const ds = DOC_STYLE_PRESETS[meta.style] || DOC_STYLE_PRESETS['formal-klasik'];
 
   return (
     `PENTING — FORMAT KELUARAN DOKUMEN UTUH SIAP CETAK:\n` +
     `Jangan hanya menuliskan ringkasan atau isi di kolom chat! Langsung buatkan dan hasilkan tautan unduhan berupa ${fileFormat} sebagai "${docName}" yang UTUH, LENGKAP, dan LANGSUNG SIAP DICETAK guru (atau ekspor lewat fitur Canvas/Code Execution) dengan ketentuan wajib berikut:\n` +
     `- Kertas & Orientasi: Ukuran A4 Portrait dengan margin standar rapi (2,5 cm di semua sisi).\n` +
-    `- Tipografi: Gunakan font formal standar dokumen sekolah yaitu Times New Roman, ukuran teks isi 12 pt (12px standar dokumen), dan judul/subjudul 14 pt tebal dengan spasi rapi (1,15–1,5).\n` +
-    `- Desain Stylish, Clean & Ink-Friendly: Tetap hemat tinta cetak namun tampil elegan dan modern — dominan latar putih bersih dengan teks hitam pekat, garis aksen tipis/ganda di bawah judul & subbab, shading header tabel sangat lembut/tipis (abu-abu atau biru muda 5–10%), garis batas tabel halus, serta ruang kosong (whitespace) yang lega. Hindari blok latar warna gelap penuh agar tetap hemat tinta dan estetik saat dicetak hitam-putih maupun warna.\n` +
+    `- Gaya Visual Pilihan (${ds.label}):\n` +
+    `  • Tipografi: ${ds.typo}\n` +
+    `  • Tata Letak & Warna: ${ds.design}\n` +
     `- Kebersihan & Kerapian File (WAJIB): File harus 100% rapi siap cetak tanpa ada satu pun tag HTML (<br>, <b>, <p>, <ul>, dll.) atau tanda Markdown mentah (**, ###, ---) yang nyangkut di dalam paragraf maupun sel tabel! Gunakan format asli dokumen (tebal/miring, daftar bernomor/poin, baris baru/paragraf, dan tabel native), jaga agar tabel dan blok tanda tangan tidak terpotong canggung antarhalaman.\n` +
     `- Info Penyusun (Bagian Awal): Sertakan tabel identitas dokumen & penyusun yang rapi berisi Satuan Pendidikan: ${sekolah}, Guru Penyusun: ${penulis}, Mata Pelajaran, Jenjang/Fase, Semester: ${semester}, dan Tahun Ajaran: ${tahun}.\n` +
     `- Blok Pengesahan / TTD (Bagian Akhir): Wajib sertakan blok tanda tangan 2 kolom yang sejajar — sisi kiri "Mengetahui, Kepala Sekolah" (ruang TTD, ${ks}) dan sisi kanan "${ttd}" + "Guru Mata Pelajaran / Penyusun" (ruang TTD, ${penulis}).`
@@ -633,13 +697,16 @@ function syncFilledStates() {
 /* ---------- Racik Prompt CP BSKAP -> Dokumen Analisis Materi Esensial, TP & ATP ---------- */
 function buildCpPrompt() {
   const g = valOf;
+  const docStyle = g('cp-style') || 'formal-klasik';
+  renderDocStylePreview('cp-style-preview', docStyle);
   const formatInstruksi = buildDocFormatSpec(getRadioVal('cp-file-opt'), 'Dokumen Analisis Materi Esensial, TP, dan ATP', {
     sekolah: g('cp-sekolah'),
     ttd: g('cp-ttd'),
     penulis: g('cp-penulis'),
     ks: g('cp-ks'),
     semester: g('cp-semester'),
-    tahun: g('cp-tahun')
+    tahun: g('cp-tahun'),
+    style: docStyle
   });
   const catatanLine = g('cp-catatan') ? `\n- Catatan Khusus Tambahan: ${g('cp-catatan')}` : '';
 
@@ -688,13 +755,16 @@ function buildRpmPrompt() {
   const ases = [...document.querySelectorAll('input[name="rpmases"]:checked')].map(c => c.value);
   const asesTxt = ases.length ? ases.join('; ') : 'Asesmen Formatif, Rubrik Penilaian, dan LKPD utuh siap cetak';
 
+  const docStyle = g('rpm-style') || 'formal-klasik';
+  renderDocStylePreview('rpm-style-preview', docStyle);
   const formatInstruksi = buildDocFormatSpec(getRadioVal('rpm-file-opt'), 'Rencana Pembelajaran Mendalam (RPM) / Modul Ajar', {
     sekolah: g('rpm-sekolah'),
     ttd: g('rpm-ttd'),
     penulis: g('rpm-penulis'),
     ks: g('rpm-ks'),
     semester: g('cp-semester'),
-    tahun: g('cp-tahun')
+    tahun: g('cp-tahun'),
+    style: docStyle
   });
 
   document.getElementById('rpm-out').textContent =
