@@ -1918,7 +1918,7 @@ section.dark .chip.solid { background: var(--orange); border-color: var(--orange
   text-overflow: ellipsis;
   color: var(--white);
 }
-#info span { font-size: 12.5px; color: #A1A1AA; }
+#info span { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: #F4F4F5; }
 #info span::after { content: " ▾"; color: var(--orange); }
 
 #notes {

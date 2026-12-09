@@ -26,18 +26,17 @@ let cur = 0;
 
 const titleOf = s => {
   if (s.id === 'cover') return 'Sampul';
+  if (s.id === 'berteman') return 'Berteman dengan AI';
   if (s.id === 'penutup') return 'Terima Kasih';
   const h = s.querySelector('h2');
   if (h) return h.textContent.trim();
-  const eb = s.querySelector('.eyebrow');
-  return eb ? eb.textContent.trim() : s.id;
+  return s.id;
 };
 
 const eyebrowOf = s => {
   if (s.id === 'cover') return 'Pembuka';
   if (s.id === 'penutup') return 'Penutup';
-  const eb = s.querySelector('.eyebrow');
-  return eb ? eb.textContent.trim() : '';
+  return '';
 };
 
 function isFluidMode() {
@@ -72,7 +71,7 @@ function buildSlidePicker() {
     const title = titleOf(s);
     btn.innerHTML =
       `<span class="sp-num">${num}</span>` +
-      `<span class="sp-meta"><span class="sp-eb">${eb}</span><span class="sp-t">${title}</span></span>`;
+      `<span class="sp-meta">${eb ? `<span class="sp-eb">${eb}</span>` : ''}<span class="sp-t">${title}</span></span>`;
     pickerEl.appendChild(btn);
   });
 }
@@ -98,8 +97,9 @@ function go(i) {
   s.classList.add('active');
   if (isFluidMode()) vp.scrollTop = 0;
 
-  document.getElementById('i-title').textContent = titleOf(s);
-  document.getElementById('i-num').textContent = `Slide ${cur + 1} dari ${slides.length}`;
+  const iTitle = document.getElementById('i-title');
+  if (iTitle) iTitle.textContent = titleOf(s);
+  document.getElementById('i-num').textContent = `${cur + 1} / ${slides.length}`;
   document.getElementById('prog').style.width = ((cur + 1) / slides.length * 100) + '%';
   document.getElementById('notes-t').textContent = NOTES[s.id] || 'Tidak ada catatan untuk slide ini.';
   document.getElementById('b-prev').disabled = cur === 0;
