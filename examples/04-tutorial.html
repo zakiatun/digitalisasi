@@ -41,6 +41,7 @@ main{flex:1;max-width:1020px;width:100%;margin:0 auto;padding:20px;display:flex;
 .btn{height:48px;padding:0 22px;border-radius:999px;border:none;background:var(--orange);color:#fff;font:800 15px var(--sans);cursor:pointer}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .hbtn{height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);font:700 14px var(--sans);cursor:pointer}
+.hbtn:disabled{opacity:.35;cursor:not-allowed}
 .msg{font-size:15px;font-weight:700;min-height:22px}
 </style>
 </head>
@@ -84,8 +85,9 @@ main{flex:1;max-width:1020px;width:100%;margin:0 auto;padding:20px;display:flex;
       <div class="hint-box" id="hint"></div>
       <div class="msg" id="msg"></div>
       <div class="row">
+        <button class="hbtn" id="btn-prev" title="Langkah Sebelumnya (←)" disabled>← Kembali</button>
         <button class="hbtn" id="btn-hint">💡 Petunjuk (Hint)</button>
-        <button class="btn" id="btn-next" disabled>Lanjut Langkah Berikutnya →</button>
+        <button class="btn" id="btn-next" title="Langkah Berikutnya (→)" disabled>Lanjut Langkah Berikutnya →</button>
       </div>
     </div>
   </div>
@@ -99,42 +101,65 @@ const STEPS = [
   { label:"4. Keliling", title:"Tantangan Akhir: <i>Keliling</i>", desc:"Keliling adalah jumlah seluruh sisi pinggirnya: 2 × (p + l). Berapakah keliling persegi panjang ini?", opts:["18 cm","12 cm","24 cm"], a:0, hint:"Jumlahkan dulu p + l = 6 + 3 = 9, lalu kalikan 2 → 2 × 9 = 18 cm." }
 ];
 let cur=0, solved=false;
+const doneSteps=new Set();
 function render(){
-  solved=false;
+  solved=doneSteps.has(cur);
   const st=document.getElementById('stepper');
-  st.innerHTML=STEPS.map((s,i)=>`<div class="st ${i<cur?'done':(i===cur?'cur':'')}">${i<cur?'✓ ':''}${s.label}</div>`).join('');
+  st.innerHTML=STEPS.map((s,i)=>`<div class="st ${i===cur?'cur':(doneSteps.has(i)?'done':'')}">${doneSteps.has(i)?'✓ ':''}${s.label}</div>`).join('');
   const s=STEPS[cur];
   document.getElementById('kicker').textContent=`LANGKAH ${cur+1} DARI ${STEPS.length}`;
   document.getElementById('title').innerHTML=s.title;
   document.getElementById('desc').textContent=s.desc;
   document.getElementById('hint').textContent='💡 '+s.hint;
   document.getElementById('hint').classList.remove('show');
-  document.getElementById('msg').textContent='';
+  const prev=document.getElementById('btn-prev');
+  prev.disabled=(cur===0);
   const nxt=document.getElementById('btn-next');
-  nxt.disabled=true;
+  nxt.disabled=!solved;
   nxt.textContent=cur<STEPS.length-1?'Lanjut Langkah Berikutnya →':'Selesai & Ulangi 🎉';
+  const msgEl=document.getElementById('msg');
+  if(solved){
+    msgEl.style.color='#065F46';
+    msgEl.textContent='✅ Tepat! Langkah ini selesai — klik tombol Lanjut atau tekan panah kanan (→).';
+  } else {
+    msgEl.textContent='';
+  }
   const ch=document.getElementById('choices'); ch.innerHTML='';
   s.opts.forEach((o,i)=>{
     const b=document.createElement('button'); b.className='cbtn'; b.textContent=o;
+    if(solved && i===s.a) b.classList.add('ok');
     b.onclick=()=>{
       document.querySelectorAll('.cbtn').forEach(x=>x.classList.remove('ok','no'));
       if(i===s.a){
-        b.classList.add('ok'); solved=true; nxt.disabled=false;
-        document.getElementById('msg').style.color='#065F46';
-        document.getElementById('msg').textContent='✅ Tepat! Langkah ini selesai — silakan klik tombol Lanjut.';
+        b.classList.add('ok'); solved=true; doneSteps.add(cur); nxt.disabled=false;
+        msgEl.style.color='#065F46';
+        msgEl.textContent='✅ Tepat! Langkah ini selesai — klik tombol Lanjut atau tekan panah kanan (→).';
       } else {
         b.classList.add('no');
-        document.getElementById('msg').style.color='#912018';
-        document.getElementById('msg').textContent='❌ Belum pas, coba lagi atau buka tombol Petunjuk (Hint).';
+        msgEl.style.color='#912018';
+        msgEl.textContent='❌ Belum pas, coba lagi atau buka tombol Petunjuk (Hint).';
       }
     };
     ch.appendChild(b);
   });
 }
+document.getElementById('btn-prev').onclick=()=>{ if(cur>0){ cur--; render(); } };
 document.getElementById('btn-hint').onclick=()=>document.getElementById('hint').classList.toggle('show');
-document.getElementById('btn-next').onclick=()=>{ if(cur<STEPS.length-1){ cur++; render(); } else { cur=0; render(); } };
-document.getElementById('btn-reset').onclick=()=>{ cur=0; render(); };
+document.getElementById('btn-next').onclick=()=>{ if(cur<STEPS.length-1){ cur++; render(); } else { cur=0; doneSteps.clear(); render(); } };
+document.getElementById('btn-reset').onclick=()=>{ cur=0; doneSteps.clear(); render(); };
 document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(['input','textarea','select'].includes(tag)||e.target.isContentEditable) return;
+  if(e.key==='ArrowLeft'){
+    const p=document.getElementById('btn-prev');
+    if(!p.disabled){ e.preventDefault(); p.click(); }
+  } else if(e.key==='ArrowRight'){
+    const n=document.getElementById('btn-next');
+    if(!n.disabled){ e.preventDefault(); n.click(); }
+  }
+});
 render();
 </script>
 </body>

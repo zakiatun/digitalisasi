@@ -129,9 +129,9 @@ main{flex:1;max-width:1080px;width:100%;margin:0 auto;padding:18px 20px;display:
   </div>
 
   <div class="nav">
-    <button class="nbtn" id="prev">← Sebelumnya</button>
+    <button class="nbtn" id="prev" title="Sebelumnya (←)">← Sebelumnya</button>
     <span id="pg" style="font-weight:800;font-size:15px;color:var(--soft)">Slide 1 / 5</span>
-    <button class="nbtn pri" id="next">Berikutnya →</button>
+    <button class="nbtn pri" id="next" title="Berikutnya (→)">Berikutnya →</button>
   </div>
 </main>
 
@@ -155,6 +155,18 @@ function go(i){
 }
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(['input','textarea','select'].includes(tag)||e.target.isContentEditable) return;
+  if(e.key==='ArrowLeft'){
+    const p=document.getElementById('prev');
+    if(!p.disabled){ e.preventDefault(); p.click(); }
+  } else if(e.key==='ArrowRight'){
+    const n=document.getElementById('next');
+    if(!n.disabled){ e.preventDefault(); n.click(); }
+  }
+});
 function cek(b,ok){
   document.querySelectorAll('.cbtn').forEach(x=>x.classList.remove('ok','no'));
   b.classList.add(ok?'ok':'no');

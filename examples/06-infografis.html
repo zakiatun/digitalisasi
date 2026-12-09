@@ -146,12 +146,15 @@ const NODES = {
   limpasan:{ num:'TAHAP 5 · DI DARATAN', title:'<i>Aliran Permukaan</i> (Run-off)', tag:'Darat → Laut', txt:'Sebagian air hujan mengalir di atas permukaan tanah dari pegunungan melalui selokan dan sungai hingga kembali ke laut.', ex:'🏞️ Contoh nyata: Sungai yang mengalir deras menuju muara laut setelah hujan turun.', rel:'🔗 Menutup siklus dengan membawa air kembali ke laut untuk Evaporasi.' },
   infiltrasi:{ num:'TAHAP 6 · DI DARATAN', title:'<i>Infiltrasi</i> (Peresapan Tanah)', tag:'Permukaan → Air Tanah', txt:'Sebagian air hujan meresap melalui pori-pori tanah dan akar pohon menjadi cadangan air tanah yang mengisi sumur dan mata air.', ex:'💧 Contoh nyata: Sumur warga tetap memiliki air bersih bahkan saat musim kemarau.', rel:'🔗 Diperkuat oleh pepohonan agar tanah tidak banjir dan tetap subur.' }
 };
+const NODE_KEYS=Object.keys(NODES);
+let curId='evaporasi';
 const chips=document.getElementById('chips');
 Object.entries(NODES).forEach(([k,v],i)=>{
   const b=document.createElement('button'); b.className='c'; b.dataset.id=k; b.textContent=`${i+1}. ${k[0].toUpperCase()+k.slice(1)}`;
   b.onclick=()=>select(k); chips.appendChild(b);
 });
 function select(id){
+  curId=id;
   const n=NODES[id];
   document.getElementById('d-num').textContent=n.num;
   document.getElementById('d-title').innerHTML=n.title;
@@ -168,6 +171,14 @@ document.querySelectorAll('.tbtn[data-f]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.hs').forEach(g=>g.classList.toggle('dim',f!=='all' && g.dataset.cat!==f));
 });
 document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(['input','textarea','select'].includes(tag)||e.target.isContentEditable) return;
+  const idx=NODE_KEYS.indexOf(curId);
+  if(e.key==='ArrowLeft' && idx>0){ e.preventDefault(); select(NODE_KEYS[idx-1]); }
+  else if(e.key==='ArrowRight' && idx<NODE_KEYS.length-1){ e.preventDefault(); select(NODE_KEYS[idx+1]); }
+});
 select('evaporasi');
 </script>
 </body>

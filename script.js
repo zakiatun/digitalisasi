@@ -399,7 +399,7 @@ const MPI_BLUEPRINTS = {
     ],
     focus:
       `- Bentuk Utama: Salindia/modul ajar interaktif ringkas (1 konsep kunci per slide).\n` +
-      `- Komponen Utama: Navigasi tombol Sebelumnya/Berikutnya + menu lompat bab, kartu/tab ringkas agar teks tidak menumpuk, **toolbar anotasi stylus bawaan (pena warna, stabilo, penghapus, bersihkan coretan)** langsung di atas slide, dan 1 cek pemahaman singkat di slide terakhir.\n` +
+      `- Komponen Utama: Navigasi tombol Sebelumnya/Berikutnya (wajib juga bisa dikontrol dengan tombol panah Kiri ← dan Kanan → di keyboard) + menu lompat bab, kartu/tab ringkas agar teks tidak menumpuk, **toolbar anotasi stylus bawaan (pena warna, stabilo, penghapus, bersihkan coretan)** langsung di atas slide, dan 1 cek pemahaman singkat di slide terakhir.\n` +
       `- Batasan Anti-Penuh: Jaga teks tetap padat (maksimal 3–4 poin pendek per slide)—JANGAN membuat tembok teks panjang.`
   },
   'tutorial': {
@@ -875,6 +875,7 @@ function buildMpiPrompt() {
     `ADAPTASI JENJANG, MAPEL & STANDAR LAYAR SENTUH PID:\n` +
     `- Sesuaikan tingkat bahasa, visual, dan kerumitan interaksi dengan jenjang/usia siswa serta karakter mata pelajaran (misalnya bahasa ramah anak & visual ceria untuk PAUD/SD, eksplorasi aktif & studi kasus kontekstual untuk SMP/SMA/SMK, serta kontras jelas & ramah aksesibilitas untuk SLB).\n` +
     `- Tampilkan identitas singkat (Judul, Mapel, Jenjang/Kelas) di header/layar awal secara ringkas, tombol sentuh besar ≥48px, dukung multi-touch serentak (Pointer Events) dan klik-pilih (tap-to-select) selain drag, sediakan tombol Reset & Layar Penuh (Fullscreen).\n` +
+    `- Navigasi Keyboard (WAJIB): Setiap kali MPI memiliki tombol navigasi seperti Kembali/Sebelumnya dan Lanjut/Berikutnya (pada slide, langkah tutorial, soal latihan, maupun perpindahan tahap/halaman), WAJIB bisa dioperasikan memakai tombol panah Kiri (ArrowLeft) dan Kanan (ArrowRight) di keyboard — pastikan otomatis nonaktif saat pengguna sedang mengetik di kolom input/textarea serta menghormati tombol yang sedang nonaktif (disabled).\n` +
     `- Rasio 16:9 muat 1 layar di PID/Laptop tanpa scroll berlebih serta tetap responsif di HP; 100% mandiri dalam 1 berkas HTML offline berbahasa Indonesia (tanpa aset eksternal, tanpa login, dan bebas error JavaScript).`;
   syncFilledStates();
 }

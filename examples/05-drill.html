@@ -79,7 +79,7 @@ main{flex:1;max-width:920px;width:100%;margin:0 auto;padding:22px 20px;display:f
     <div class="box-info box-exp" id="exp"></div>
     <div class="foot">
       <button class="btn sec" id="btn-hint">💡 Petunjuk</button>
-      <button class="btn" id="btn-next" style="display:none">Soal Berikutnya →</button>
+      <button class="btn" id="btn-next" title="Lanjut (→)" style="display:none">Soal Berikutnya →</button>
     </div>
   </div>
 </main>
@@ -168,6 +168,15 @@ document.querySelectorAll('.lbtn').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('btn-reset').onclick=()=>{ document.querySelector('.lbtn[data-l="Semua"]').click(); };
 document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(['input','textarea','select'].includes(tag)||e.target.isContentEditable) return;
+  if(e.key==='ArrowRight'){
+    const n=document.getElementById('btn-next');
+    if(n && n.style.display!=='none' && !n.disabled){ e.preventDefault(); n.click(); }
+  }
+});
 render();
 </script>
 </body>
