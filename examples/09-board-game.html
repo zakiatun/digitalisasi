@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>09 · Papan Permainan Split-Screen — Roda Putar Nusantara</title>
+<title>09 · Papan Permainan Split-Screen — Roda Putar &amp; Drag-and-Drop</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 :root{--white:#fff;--bg:#F9FAFB;--ink:#0D0C0C;--soft:#52525B;--line:#E7E7E7;--orange:#FF8800;--orange-h:#E67600;--orange-ink:#C95B00;--peach:#FFF7ED;--peach-b:#FFD7AA;--mint:#ECFDF3;--mint-b:#C3F0D6;--lav:#F4F3FF;--lav-b:#DCD9FE;--disp:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;}
@@ -16,18 +16,20 @@ header{background:var(--white);border-bottom:1.5px solid var(--line);padding:10p
 .brand h1 i{color:var(--orange);font-style:italic}
 .meta{font-size:12.5px;font-weight:700;color:var(--soft)}
 .tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sep{width:1.5px;height:22px;background:var(--line);margin:0 2px}
 .tbtn{height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:700 13px var(--sans);color:var(--ink);cursor:pointer;touch-action:manipulation}
 .tbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.tbtn.mode-on{background:var(--orange);color:#fff;border-color:var(--orange)}
+main{flex:1;width:100%;max-width:1540px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
 
 .split{flex:1;display:grid;gap:14px;align-items:stretch}
 .split[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .split[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .split[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1020px){.split[data-cols="3"],.split[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1040px){.split[data-cols="3"],.split[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.split[data-cols="2"],.split[data-cols="3"],.split[data-cols="4"]{grid-template-columns:1fr}}
 
-.lane{background:var(--white);border:2px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 12px 30px rgba(13,12,12,.05);display:flex;flex-direction:column;gap:12px;align-items:center}
+.lane{background:var(--white);border:2px solid var(--line);border-radius:24px;padding:15px;box-shadow:0 12px 30px rgba(13,12,12,.05);display:flex;flex-direction:column;gap:11px;align-items:center}
 .lane.l0{border-top:6px solid var(--orange)}
 .lane.l1{border-top:6px solid var(--ink)}
 .lane.l2{border-top:6px solid #12B76A}
@@ -41,18 +43,18 @@ main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px;display:flex;
 .lane.l2 .lscore{background:#12B76A}
 .lane.l3 .lscore{background:#6366F1}
 
-.wheel-wrap{position:relative;width:210px;height:210px;flex:none}
-.split[data-cols="3"] .wheel-wrap{width:180px;height:180px}
-.split[data-cols="4"] .wheel-wrap{width:155px;height:155px}
+/* Mode 1: Spin Wheel */
+.wheel-wrap{position:relative;width:200px;height:200px;flex:none}
+.split[data-cols="3"] .wheel-wrap{width:172px;height:172px}
+.split[data-cols="4"] .wheel-wrap{width:150px;height:150px}
 .ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--ink);z-index:4}
 .wsvg{width:100%;height:100%;transition:transform 2.4s cubic-bezier(.16,.86,.18,1)}
 .spin-btn{height:44px;padding:0 22px;border-radius:999px;border:none;background:var(--orange);color:#fff;font:800 14.5px var(--sans);cursor:pointer;touch-action:manipulation;box-shadow:0 6px 16px rgba(255,136,0,.26)}
-.lane.l1 .spin-btn{background:var(--ink);box-shadow:0 6px 16px rgba(13,12,12,.22)}
-.lane.l2 .spin-btn{background:#12B76A;box-shadow:0 6px 16px rgba(18,183,106,.24)}
-.lane.l3 .spin-btn{background:#6366F1;box-shadow:0 6px 16px rgba(99,102,241,.24)}
+.lane.l1 .spin-btn{background:var(--ink)}
+.lane.l2 .spin-btn{background:#12B76A}
+.lane.l3 .spin-btn{background:#6366F1}
 .spin-btn:disabled{opacity:.4;cursor:not-allowed}
-
-.czone{width:100%;flex:1;min-height:175px;padding:14px;border-radius:18px;background:var(--lav);border:1.5px solid var(--lav-b);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.czone{width:100%;flex:1;min-height:170px;padding:14px;border-radius:18px;background:var(--lav);border:1.5px solid var(--lav-b);display:flex;flex-direction:column;justify-content:center;gap:8px}
 .lane.l0 .czone{background:var(--peach);border-color:var(--peach-b)}
 .lane.l2 .czone{background:var(--mint);border-color:var(--mint-b)}
 .ck{font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--orange-ink)}
@@ -66,6 +68,24 @@ main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px;display:flex;
 .copt.no{background:#FEF3F2;border-color:#F04438;color:#912018}
 .cmsg{font-size:13px;font-weight:700;min-height:18px}
 
+/* Mode 2: Multi-Touch Drag-and-Drop Board */
+.dd-pool{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:66px;padding:10px;border-radius:16px;background:var(--bg);border:1.5px dashed #D4D4D8}
+.dd-card{padding:9px 14px;border-radius:999px;background:var(--white);border:2px solid var(--ink);font:800 14px var(--sans);color:var(--ink);cursor:grab;touch-action:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 10px rgba(13,12,12,.08);transition:transform .12s,border-color .12s}
+.dd-card:active{cursor:grabbing}
+.dd-card.sel{border-color:var(--orange);background:var(--peach);transform:scale(1.05)}
+.split[data-cols="4"] .dd-card{font-size:12.5px;padding:7px 10px}
+.dd-zones{width:100%;flex:1;display:grid;grid-template-columns:1fr;gap:9px}
+.dd-zone{padding:11px 12px;border-radius:16px;border:2px dashed var(--line);background:var(--mint);border-color:var(--mint-b);display:flex;flex-direction:column;gap:6px;transition:.14s;min-height:74px}
+.dd-zone[data-cat="karnivora"]{background:var(--peach);border-color:var(--peach-b)}
+.dd-zone[data-cat="omnivora"]{background:var(--lav);border-color:var(--lav-b)}
+.dd-zone.over{border-style:solid;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,136,0,.2);transform:scale(1.01)}
+.dd-zh{font-family:var(--disp);font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.dd-zh span{font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--soft)}
+.dd-dropped{display:flex;flex-wrap:wrap;gap:6px}
+.dd-chip{padding:4px 10px;border-radius:999px;background:var(--white);border:1.5px solid #12B76A;color:#065F46;font-size:12.5px;font-weight:800}
+.dd-ghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-50%) scale(1.08) rotate(-2deg);padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;border:2px solid var(--orange);font:800 14.5px var(--sans);box-shadow:0 16px 34px rgba(13,12,12,.28)}
+.dd-msg{width:100%;font-size:13px;font-weight:700;text-align:center;min-height:18px;color:var(--soft)}
+
 .podium-bar{display:none;background:var(--ink);color:#fff;border-radius:20px;padding:16px 24px;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .podium-bar.show{display:flex}
 .podium-bar b{font-family:var(--disp);font-size:24px;color:var(--orange);font-style:italic}
@@ -76,11 +96,14 @@ main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px;display:flex;
   <div class="brand">
     <span class="badge">09 · PAPAN PERMAINAN SPLIT-SCREEN</span>
     <div>
-      <h1>Roda Putar: <i>Tantangan Nusantara</i></h1>
-      <div class="meta">Contoh MPI Interaktif · Setiap Pemain Punya Roda &amp; Kolom Sendiri (Main Serentak di PID)</div>
+      <h1>Papan Permainan: <i>Roda Putar &amp; Drag-Drop</i></h1>
+      <div class="meta">Contoh MPI Interaktif · Seret Kartu / Putar Roda Serentak 2–4 Pemain di Layar PID</div>
     </div>
   </div>
   <div class="tools">
+    <button class="tbtn mode-on" data-m="drag">🧩 Papan Drag-Drop</button>
+    <button class="tbtn" data-m="wheel">🎯 Roda Putar</button>
+    <span class="sep"></span>
     <button class="tbtn on" data-n="2">2 Pemain</button>
     <button class="tbtn" data-n="3">3 Pemain</button>
     <button class="tbtn" data-n="4">4 Pemain</button>
@@ -92,7 +115,7 @@ main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px;display:flex;
 <main>
   <div class="podium-bar" id="podium">
     <div>🏆 <b id="win-txt">Juara 1!</b></div>
-    <button class="tbtn" style="background:var(--orange);border-color:var(--orange);color:#fff" onclick="initBoard(numPlayers)">Main Lagi ↺</button>
+    <button class="tbtn" style="background:var(--orange);border-color:var(--orange);color:#fff" onclick="initBoard()">Main Lagi ↺</button>
   </div>
   <div class="split" id="split" data-cols="2"></div>
 </main>
@@ -106,10 +129,162 @@ const SEGS = [
   { label:'Lampung', col:'#F4F3FF', txt:'#0D0C0C', q:'Kain tradisional khas Provinsi Lampung bersulam emas disebut...', o:['Ulos','Tapis','Tenun Ikat'], a:1 },
   { label:'Bonus +30', col:'#FEC463', txt:'#0D0C0C', q:'Semboyan persatuan bangsa Indonesia adalah...', o:['Bhinneka Tunggal Ika','Tut Wuri Handayani','Garuda Pancasila'], a:0, pts:30 }
 ];
+const DRAG_ITEMS = [
+  { id:'sapi', label:'🐄 Sapi', cat:'herbivora' },
+  { id:'kelinci', label:'🐇 Kelinci', cat:'herbivora' },
+  { id:'harimau', label:'🐅 Harimau', cat:'karnivora' },
+  { id:'elang', label:'🦅 Elang', cat:'karnivora' },
+  { id:'ayam', label:'🐓 Ayam', cat:'omnivora' },
+  { id:'beruang', label:'🐻 Beruang', cat:'omnivora' }
+];
 const MAX_ROUNDS = 5;
 const PNAMES = ['Pemain 1','Pemain 2','Pemain 3','Pemain 4'];
-let numPlayers = 2, lanes = [];
+let gameMode = 'drag', numPlayers = 2, lanes = [];
 
+function shuffle(a){ const r=[...a]; for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+
+function initBoard(){
+  document.getElementById('podium').classList.remove('show');
+  const split=document.getElementById('split');
+  split.dataset.cols=String(numPlayers);
+  if(gameMode==='drag') initDragBoard(split);
+  else initWheelBoard(split);
+}
+
+/* ===== MODE 1: MULTI-TOUCH DRAG-AND-DROP (SPLIT-SCREEN 2-4 PEMAIN) ===== */
+function initDragBoard(split){
+  lanes=Array.from({length:numPlayers},(_,i)=>({
+    id:i, name:PNAMES[i], score:0, placed:0, done:false, selected:null, items:shuffle(DRAG_ITEMS)
+  }));
+  split.innerHTML=lanes.map(l=>`
+    <div class="lane l${l.id}" id="lane-${l.id}">
+      <div class="lhead">
+        <span class="lname">${l.name}</span>
+        <div class="lmeta">
+          <span class="lrd" id="rd-${l.id}">0/${DRAG_ITEMS.length}</span>
+          <span class="lscore" id="sc-${l.id}">0</span>
+        </div>
+      </div>
+      <div class="dd-pool" id="pool-${l.id}"></div>
+      <div class="dd-zones">
+        <div class="dd-zone" data-lane="${l.id}" data-cat="herbivora">
+          <div class="dd-zh">🌿 Herbivora <span>Pemakan Tumbuhan</span></div>
+          <div class="dd-dropped" id="dz-${l.id}-herbivora"></div>
+        </div>
+        <div class="dd-zone" data-lane="${l.id}" data-cat="karnivora">
+          <div class="dd-zh">🥩 Karnivora <span>Pemakan Daging</span></div>
+          <div class="dd-dropped" id="dz-${l.id}-karnivora"></div>
+        </div>
+        <div class="dd-zone" data-lane="${l.id}" data-cat="omnivora">
+          <div class="dd-zh">🍽️ Omnivora <span>Pemakan Segala</span></div>
+          <div class="dd-dropped" id="dz-${l.id}-omnivora"></div>
+        </div>
+      </div>
+      <div class="dd-msg" id="dm-${l.id}">Seret kartu hewan ke zona yang tepat (atau ketuk kartu lalu ketuk zona)!</div>
+    </div>
+  `).join('');
+
+  lanes.forEach(l=>{
+    const pool=document.getElementById(`pool-${l.id}`);
+    const myZones=[...document.querySelectorAll(`.dd-zone[data-lane="${l.id}"]`)];
+
+    // Tap-to-place fallback on zones
+    myZones.forEach(z=>{
+      z.addEventListener('pointerdown', e=>{
+        if(!l.selected) return;
+        e.preventDefault();
+        tryDrop(l, l.selected.item, l.selected.el, z);
+        l.selected=null;
+      });
+    });
+
+    l.items.forEach(item=>{
+      const card=document.createElement('div');
+      card.className='dd-card';
+      card.textContent=item.label;
+      card.addEventListener('pointerdown', e=>{
+        e.preventDefault();
+        const pid=e.pointerId, sx=e.clientX, sy=e.clientY;
+        let moved=false, ghost=null;
+
+        const onMove = ev=>{
+          if(ev.pointerId!==pid) return;
+          if(!moved && Math.hypot(ev.clientX-sx, ev.clientY-sy) > 7){
+            moved=true;
+            ghost=document.createElement('div');
+            ghost.className='dd-ghost';
+            ghost.textContent=item.label;
+            document.body.appendChild(ghost);
+          }
+          if(ghost){
+            ghost.style.left=ev.clientX+'px';
+            ghost.style.top=ev.clientY+'px';
+            myZones.forEach(z=>{
+              const r=z.getBoundingClientRect();
+              z.classList.toggle('over', ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom);
+            });
+          }
+        };
+        const onUp = ev=>{
+          if(ev.pointerId!==pid) return;
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          myZones.forEach(z=>z.classList.remove('over'));
+          if(ghost){
+            ghost.remove(); ghost=null;
+            const hit=myZones.find(z=>{
+              const r=z.getBoundingClientRect();
+              return ev.clientX>=r.left && ev.clientX<=r.right && ev.clientY>=r.top && ev.clientY<=r.bottom;
+            });
+            if(hit) tryDrop(l, item, card, hit);
+          } else {
+            // Tap-select toggle
+            pool.querySelectorAll('.dd-card').forEach(c=>c.classList.remove('sel'));
+            card.classList.add('sel');
+            l.selected={ item, el:card };
+            document.getElementById(`dm-${l.id}`).textContent=`Terpilih ${item.label} — sekarang ketuk zona yang tepat!`;
+          }
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+      pool.appendChild(card);
+    });
+  });
+}
+
+function tryDrop(l, item, cardEl, zoneEl){
+  const cat=zoneEl.dataset.cat;
+  const msg=document.getElementById(`dm-${l.id}`);
+  if(item.cat===cat){
+    cardEl.remove();
+    const chip=document.createElement('span');
+    chip.className='dd-chip';
+    chip.textContent=item.label;
+    document.getElementById(`dz-${l.id}-${cat}`).appendChild(chip);
+    l.score+=20; l.placed++;
+    msg.style.color='#065F46';
+    msg.textContent=`✅ Tepat! ${item.label} adalah ${cat} (+20 poin)`;
+    document.getElementById(`sc-${l.id}`).textContent=l.score;
+    document.getElementById(`rd-${l.id}`).textContent=`${l.placed}/${DRAG_ITEMS.length}`;
+    if(l.placed>=DRAG_ITEMS.length){
+      l.done=true;
+      const finCount=lanes.filter(x=>x.done).length;
+      if(finCount===1){ l.score+=10; document.getElementById(`sc-${l.id}`).textContent=l.score; }
+      document.getElementById(`pool-${l.id}`).innerHTML=`<b style="color:#065F46;font-size:15px">🎉 Selesai Urutan #${finCount}! ${finCount===1?'(Bonus Cepat +10)':''}</b>`;
+      checkAllDone();
+    }
+  } else {
+    l.score=Math.max(0, l.score-5);
+    document.getElementById(`sc-${l.id}`).textContent=l.score;
+    msg.style.color='#912018';
+    msg.textContent=`❌ ${item.label} bukan ${cat} (-5). Coba seret ke zona lain!`;
+  }
+}
+
+/* ===== MODE 2: SPIN WHEEL (SPLIT-SCREEN 2-4 PEMAIN) ===== */
 function buildWheelSvg(svg){
   const n=SEGS.length, step=360/n;
   svg.innerHTML='';
@@ -135,12 +310,8 @@ function buildWheelSvg(svg){
   svg.appendChild(hub);
 }
 
-function initBoard(n){
-  numPlayers=n;
-  document.getElementById('podium').classList.remove('show');
-  const split=document.getElementById('split');
-  split.dataset.cols=String(n);
-  lanes=Array.from({length:n},(_,i)=>({ id:i, name:PNAMES[i], score:0, round:0, rot:0, busy:false, done:false }));
+function initWheelBoard(split){
+  lanes=Array.from({length:numPlayers},(_,i)=>({ id:i, name:PNAMES[i], score:0, round:0, rot:0, busy:false, done:false }));
   split.innerHTML=lanes.map(l=>`
     <div class="lane l${l.id}">
       <div class="lhead">
@@ -172,8 +343,7 @@ function initBoard(n){
 function spin(l){
   if(l.busy || l.done) return;
   l.busy=true;
-  const spBtn=document.getElementById(`sp-${l.id}`);
-  spBtn.disabled=true;
+  document.getElementById(`sp-${l.id}`).disabled=true;
   const pick=Math.floor(Math.random()*SEGS.length);
   const step=360/SEGS.length;
   const target=360-(pick+0.5)*step;
@@ -183,7 +353,6 @@ function spin(l){
   document.getElementById(`cq-${l.id}`).textContent='Tunggu tantangan muncul...';
   document.getElementById(`co-${l.id}`).innerHTML='';
   document.getElementById(`cm-${l.id}`).textContent='';
-
   setTimeout(()=>{ showCard(l,SEGS[pick]); },2450);
 }
 
@@ -232,13 +401,19 @@ function checkAllDone(){
   document.getElementById('podium').classList.add('show');
 }
 
-document.querySelectorAll('.tbtn[data-n]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tbtn[data-n]').forEach(x=>x.classList.toggle('on',x===b));
-  initBoard(+b.dataset.n);
+document.querySelectorAll('.tbtn[data-m]').forEach(b=>b.onclick=()=>{
+  gameMode=b.dataset.m;
+  document.querySelectorAll('.tbtn[data-m]').forEach(x=>x.classList.toggle('mode-on',x===b));
+  initBoard();
 });
-document.getElementById('btn-reset').onclick=()=>initBoard(numPlayers);
+document.querySelectorAll('.tbtn[data-n]').forEach(b=>b.onclick=()=>{
+  numPlayers=+b.dataset.n;
+  document.querySelectorAll('.tbtn[data-n]').forEach(x=>x.classList.toggle('on',x===b));
+  initBoard();
+});
+document.getElementById('btn-reset').onclick=initBoard;
 document.getElementById('btn-fs').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.(); };
-initBoard(2);
+initBoard();
 </script>
 </body>
 </html>
